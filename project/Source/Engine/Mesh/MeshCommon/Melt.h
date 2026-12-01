@@ -9,4 +9,6 @@ struct Melt
     float meltTime;
     float thickness;
 
+    float endPos;
+    float padding[3];
 };

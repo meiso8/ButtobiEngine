@@ -811,6 +811,7 @@ void DebugUI::CheckMeltData(Melt& melt, const char* label)
         ImGui::DragFloat("size", &melt.size, 0.03f);
         ImGui::DragFloat("meltTime", &melt.meltTime, 0.03f, 0.0f, 100.0f);
         ImGui::DragFloat("thickness", &melt.thickness, 0.03f, 0.0f, 10.0f);
+        ImGui::DragFloat("endPos", &melt.endPos, 0.03f, -100.0f, 100.0f);
         ImGui::TreePop();
     }
 #endif

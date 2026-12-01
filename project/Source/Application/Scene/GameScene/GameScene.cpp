@@ -95,6 +95,12 @@ void GameScene::Initialize() {
     auto* stageManager = StageManager::GetInstance();
     //インフォメーションステージに設定する
     stageManager->SetNextStage("InformationStage", false);
+
+#ifdef _DEVELOP
+    //インフォメーションステージに設定する
+    stageManager->SetNextStage("DebugAnubisStage", false);
+#endif
+
     stageManager->Initialize();
     //現在のステージの初期化
     stageManager->TransitionStage();

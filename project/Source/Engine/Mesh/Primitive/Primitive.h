@@ -59,6 +59,7 @@ public:
     UINT GetVertexCount() const{ return vertexCount_; };
     const D3D_PRIMITIVE_TOPOLOGY& GetTopology() const{ return topology_; }
     const std::string& GetMeshName() const{ return meshName_; };
+    const float GetMinY()const { return minY_; };
 protected:
     UINT vertexCount_ = 0;
     CResource<VertexData> vertexResource_;
@@ -73,5 +74,6 @@ private:
 
     //トポロジータイプ
     TopologyType topologyType_ = TopologyType::kTriangle;
-
+    //最小Y値
+    float minY_= 0.0f;
 };
