@@ -77,10 +77,10 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "directoryPath": "Resource/Models/Cat",
+            "directoryPath": "Resource/Models/Glass",
             "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "cat.obj",
+            "environmentCoefficient": 1.0,
+            "file_name": "glass.obj",
             "glassFactor": 0.0,
             "isLocked": false,
             "isUseOutLine": false,
@@ -88,23 +88,23 @@
             "name": "Object",
             "nextStageName": "",
             "openFlagName": "",
-            "shininess": 0.0,
+            "shininess": 368.4763488769531,
             "temperature": 0.0,
             "transform": {
                 "rotate": {
                     "x": -3.1415908336639404,
-                    "y": -0.4366150498390198,
+                    "y": -0.4366133511066437,
                     "z": 3.1415908336639404
                 },
                 "scale": {
-                    "x": 0.9999999403953552,
+                    "x": 1.0,
                     "y": 1.0,
-                    "z": 0.9999999403953552
+                    "z": 1.0
                 },
                 "translate": {
-                    "x": 2.7373929023742676,
-                    "y": -3.039836883544922e-06,
-                    "z": -0.7812289595603943
+                    "x": -3.175722599029541,
+                    "y": 0.1268341988325119,
+                    "z": 0.002214287407696247
                 }
             },
             "type": "MESH"
@@ -402,7 +402,7 @@
             "transform": {
                 "rotate": {
                     "x": 0.0,
-                    "y": 4.955509185791016,
+                    "y": 0.31423720717430115,
                     "z": 0.0
                 },
                 "scale": {
@@ -411,9 +411,9 @@
                     "z": 1.0
                 },
                 "translate": {
-                    "x": 3.25,
-                    "y": -5343.35205078125,
-                    "z": -3.25
+                    "x": 2.5061287879943848,
+                    "y": -2730.61962890625,
+                    "z": -3.345688581466675
                 }
             },
             "type": "EMPTY"

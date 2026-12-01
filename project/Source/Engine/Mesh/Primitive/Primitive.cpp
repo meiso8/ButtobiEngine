@@ -1,3 +1,4 @@
+#define NOMINMAX
 #include "Primitive.h"
 #include"DirectXCommon.h"
 #include"PSO.h"
@@ -902,6 +903,18 @@ void Primitive::Create(const MeshData& meshData)
         indexResource_.Map();
         std::memcpy(indexResource_.data, meshData.indices.data(), indexBufferSize);
         indexResource_.UnMap();
+    }
+
+    // 初期値は float の最大値にしておく
+    minY_ = std::numeric_limits<float>::max();
+
+    for (const auto& vertex : meshData.vertices) {
+        minY_ = std::min(minY_, vertex.position.y);
+    }
+
+    // 頂点が1つもなかった場合の安全対策（必要であれば）
+    if (meshData.vertices.empty()) {
+        minY_ = 0.0f;
     }
 }
 

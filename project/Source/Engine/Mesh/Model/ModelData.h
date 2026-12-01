@@ -25,6 +25,8 @@ struct MeshData {
     // デフォルトは三角ポリゴン
     D3D_PRIMITIVE_TOPOLOGY topology = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
     std::string meshName = "unKnown";
+    //最小値Y
+    float minY = 0.0f;
 };
 
 struct MeshSection {

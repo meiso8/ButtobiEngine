@@ -75,18 +75,20 @@ void Object3d::InitMeltData()
 {
 
     if (meltResource_.data) {
+
         meltResource_.data->size = 2.0f;
         meltResource_.data->time = 0.0f;
         meltResource_.data->meltTime = 5.0f;
         meltResource_.data->thickness = 0.1f;
-       
+        meltResource_.data->endPos = 0.0f;
     }
+
 }
 
 void Object3d::Draw(const BlendMode& blendMode,
     const CullMode& cullMode,
     const MaskMode maskMode,
-    const bool usePSOKey, 
+    const bool usePSOKey,
     const TextureFactory::Handle skyBoxTexture,
     const TextureFactory::Handle dissolveTexture,
     const bool useObjectManagerDraw
@@ -251,7 +253,13 @@ void Object3d::SetMeshAndMaterial(const Primitive* mesh)
     primitive_ = mesh;
     //メッシュが無かったらアサート
     assert(primitive_);
-    
+
+    if (meltResource_.data) {
+        //Primitiveでモデルデータがあれば最小値を取得する
+        meltResource_.data->endPos = primitive_->GetMinY();
+    }
+
+
     if (auto model = dynamic_cast<const Model*>(primitive_)) {
         //一旦マテリアル0
 
