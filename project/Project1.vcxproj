@@ -177,6 +177,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.cpp" />
     <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.cpp" />
     <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryOne\FirstStoryOne.cpp" />
     <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\ExitEnemy\ExitEnemy.cpp" />
@@ -205,7 +206,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Source\Application\GameObject\Gate\Gate.cpp" />
     <ClCompile Include="Source\Application\GameObject\GateSensor\GateSensor.cpp" />
     <ClCompile Include="Source\Application\GameObject\InformationRoom\InformationRoom.cpp" />
-    <ClCompile Include="Source\Application\Stage\Entrance\Entrance.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\Scarab\Scarab.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\Glass\Glass.cpp" />
     <ClCompile Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.cpp" />
@@ -529,6 +529,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Source\Application\System\VoiceSystem\VoiceSystem.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.h" />
     <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.h" />
     <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryOne\FirstStoryOne.h" />
     <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\ExitEnemy\ExitEnemy.h" />
@@ -554,7 +555,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Source\Application\GameObject\Gate\Gate.h" />
     <ClInclude Include="Source\Application\GameObject\GateSensor\GateSensor.h" />
     <ClInclude Include="Source\Application\GameObject\InformationRoom\InformationRoom.h" />
-    <ClInclude Include="Source\Application\Stage\Entrance\Entrance.h" />
     <ClInclude Include="Source\Application\GameObject\Item\Scarab\Scarab.h" />
     <ClInclude Include="Source\Application\GameObject\Item\Glass\Glass.h" />
     <ClInclude Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.h" />
