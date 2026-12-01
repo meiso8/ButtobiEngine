@@ -20,7 +20,7 @@ void DebugStage::StageTransitionInitialize()
 {
 
     GetMemoManager()->GenerateAllMemo();
-    // ミイラ前に移動
+
     GetPlayer()->Init({ 3.25f, 0.0f, -3.25f });
 
     GetItemManager()->GenerateItems({});
@@ -29,8 +29,6 @@ void DebugStage::StageTransitionInitialize()
 void DebugStage::Update()
 {
     GetMemoManager()->Debug();
-
-    
 }
 
 void DebugStage::Draw()

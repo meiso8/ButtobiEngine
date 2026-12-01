@@ -181,7 +181,6 @@
     <ClCompile Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\Glass\Glass.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\Scarab\Scarab.cpp" />
-    <ClCompile Include="Source\Application\Stage\Entrance\Entrance.cpp" />
     <ClCompile Include="Source\Application\Stage\InformationStage\InformationStage.cpp" />
     <ClCompile Include="Source\Application\GameObject\InformationRoom\InformationRoom.cpp" />
     <ClCompile Include="Source\Application\GameObject\Gate\Gate.cpp" />
@@ -213,6 +212,7 @@
     <ClCompile Include="Source\Application\System\VoiceSystem\VoiceSystem.cpp" />
     <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryOne\FirstStoryOne.cpp" />
     <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.cpp" />
+    <ClCompile Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Engine\ComputeShaderPSO\ComputeShaderPSO.h" />
@@ -424,7 +424,6 @@
     <ClInclude Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.h" />
     <ClInclude Include="Source\Application\GameObject\Item\Glass\Glass.h" />
     <ClInclude Include="Source\Application\GameObject\Item\Scarab\Scarab.h" />
-    <ClInclude Include="Source\Application\Stage\Entrance\Entrance.h" />
     <ClInclude Include="Source\Application\Stage\InformationStage\InformationStage.h" />
     <ClInclude Include="Source\Application\GameObject\InformationRoom\InformationRoom.h" />
     <ClInclude Include="Source\Application\GameObject\Gate\Gate.h" />
@@ -456,6 +455,7 @@
     <ClInclude Include="Source\Application\System\VoiceSystem\VoiceSystem.h" />
     <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryOne\FirstStoryOne.h" />
     <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.h" />
+    <ClInclude Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Resources\numbers.png" />

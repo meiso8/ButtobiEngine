@@ -29,7 +29,9 @@
 #include"../Stage/MeltStage/MeltStage.h"
 #include"../Stage/BastetStage/BastetStage.h"
 
+
 #include"../Stage/DebugStage/DebugStage.h"
+#include"../Stage/DebugAnubisStage/DebugAnubisStage.h"
 
 #include"ObjectManager/ObjectManager.h"
 #include"RaySprite/RaySprite.h"
@@ -285,6 +287,7 @@ void GameScene::SetStages()
     stageManager->SetMap("BastetStage", std::move(std::make_unique<BastetStage>()));
 
     stageManager->SetMap("DebugStage", std::move(std::make_unique<DebugStage>()));
+    stageManager->SetMap("DebugAnnubisStage", std::move(std::make_unique<DebugAnubisStage>()));
 
 }
 
