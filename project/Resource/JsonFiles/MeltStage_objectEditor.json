@@ -2,6 +2,21 @@
     "name": "GameScene",
     "objects": [
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -12,12 +27,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Cube",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object1111111",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
-            "textureHandle": 29,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 20,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -38,6 +56,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -48,12 +81,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Plane",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object2222222",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.20000000298023224,
-            "textureHandle": 54,
+            "textureFilePath": "Resource/Textures/arrow.png",
+            "textureHandle": 44,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -74,6 +110,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -84,12 +135,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Plane",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object3333333",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.20000000298023224,
-            "textureHandle": 57,
+            "textureFilePath": "Resource/Textures/normalGlass.png",
+            "textureHandle": 47,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -110,6 +164,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -120,12 +189,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Plane",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object4444444",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
-            "temperature": 0.0,
-            "textureHandle": 22,
+            "temperature": 1.0,
+            "textureFilePath": "Resource/Textures/sm.png",
+            "textureHandle": 17,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -146,6 +218,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -156,12 +243,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Plane",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object5555555",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 1.0,
-            "textureHandle": 56,
+            "textureFilePath": "Resource/Textures/meltGlass.png",
+            "textureHandle": 46,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -180,58 +270,6 @@
                 }
             },
             "type": "MESH"
-        },
-      {
-        
-          "collider": {
-            "center": {
-              "x": 0.0,
-              "y": 0.0,
-              "z": 0.0
-            },
-            "maskTag": 4294508547,
-            "size": {
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
-            },
-            "tag": "Wall",
-            "type": "AABB"
-          },
-          "color": {
-            "w": 1.0,
-            "x": 1.0,
-            "y": 1.0,
-            "z": 1.0
-          },
-          "disabled": false,
-          "environmentCoefficient": 0.0,
-          "file_name": "Cube",
-          "glassFactor": 0.0,
-          "lightMode": 2,
-          "name": "Object97776",
-          "nextStageName": "",
-          "shininess": 368.4763488769531,
-          "temperature": 0.0,
-          "textureHandle": 29,
-          "transform": {
-            "rotate": {
-              "x": 0.0,
-              "y": -0.0,
-              "z": 0.0
-            },
-            "scale": {
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
-            },
-            "translate": {
-              "x": 8.496278762817383,
-              "y": 0.5022550821304321,
-              "z": -5.006439208984375
-            }
-          },
-          "type": "MESH"
         },
         {
             "collider": {
@@ -259,12 +297,69 @@
             "environmentCoefficient": 0.0,
             "file_name": "Cube",
             "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Object97776",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 368.4763488769531,
+            "temperature": 0.0,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 20,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": -0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 8.496278762817383,
+                    "y": 0.5022550821304321,
+                    "z": -5.006439208984375
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294508547,
+                "size": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "tag": "Wall",
+                "type": "AABB"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "Cube",
+            "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object108887",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
-            "textureHandle": 29,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 20,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -285,6 +380,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -295,12 +405,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Cube",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object11998",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
-            "textureHandle": 25,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 113,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -321,6 +434,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -331,12 +459,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Cube",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object1210109",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
-            "textureHandle": 29,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 20,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -356,43 +487,60 @@
             },
             "type": "MESH"
         },
-      {
-
-        "color": {
-          "w": 1.0,
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "Cube",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Object13111110",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 114,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.9929179549217224,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 0.26789090037345886,
+                    "y": 1.0,
+                    "z": 3.2440059185028076
+                },
+                "translate": {
+                    "x": -10.141114234924316,
+                    "y": -0.22568875551223755,
+                    "z": -0.10545645654201508
+                }
+            },
+            "type": "MESH"
         },
-        "disabled": false,
-        "environmentCoefficient": 0.0,
-        "file_name": "Cube",
-        "glassFactor": 0.0,
-        "lightMode": 2,
-        "name": "Object13111110",
-        "nextStageName": "",
-        "shininess": 250.0,
-        "temperature": 0.0,
-        "textureHandle": 28,
-        "transform": {
-          "rotate": {
-            "x": 0.0,
-            "y": 0.9929179549217224,
-            "z": 0.0
-          },
-          "scale": {
-            "x": 0.26789090037345886,
-            "y": 1.0,
-            "z": 3.2440059185028076
-          },
-          "translate": {
-            "x": -10.141114234924316,
-            "y": -0.22568875551223755,
-            "z": -0.10545645654201508
-          }
-        },
-        "type": "MESH"
-      },
         {
             "collider": {
                 "center": {
@@ -419,12 +567,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Cube",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object141211",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
-            "textureHandle": 29,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 20,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -445,6 +596,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 0.4156862795352936,
@@ -456,9 +622,11 @@
             "environmentCoefficient": 0.0,
             "file_name": "GlassCup.obj",
             "glassFactor": 1.0,
+            "isLocked": false,
             "lightMode": 1,
             "name": "Object151312",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 100.0,
             "temperature": 0.0,
             "transform": {
@@ -481,6 +649,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -491,12 +674,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Cube",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object121413",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
-            "textureHandle": 29,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 20,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -517,6 +703,21 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -527,12 +728,15 @@
             "environmentCoefficient": 0.0,
             "file_name": "Cube",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object131514",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
-            "textureHandle": 28,
+            "textureFilePath": "Resource/Textures/none.png",
+            "textureHandle": 114,
             "transform": {
                 "rotate": {
                     "x": 3.1415839195251465,
@@ -553,6 +757,220 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294508547,
+                "size": {
+                    "x": 6.180190563201904,
+                    "y": 6.180190563201904,
+                    "z": 6.180190563201904
+                },
+                "tag": "Wall",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Fountain",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "Fountain.obj",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Fountain",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": -0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": -10.025607109069824,
+                    "y": 0.25578248500823975,
+                    "z": 0.0
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "Cube",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Object17",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "textureFilePath": "Resource/Textures/puzzleNum.png",
+            "textureHandle": 22,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": -0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": -10.127548217773438,
+                    "y": -0.13944251835346222,
+                    "z": -2.361088991165161e-05
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/HeadObj",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "headObj.obj",
+            "glassFactor": 1.0,
+            "isLocked": false,
+            "lightMode": 1,
+            "name": "Object20",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": 2.891838788986206,
+                    "y": -0.4135594964027405,
+                    "z": -3.0394372940063477
+                },
+                "scale": {
+                    "x": 4.3900017738342285,
+                    "y": 4.389998435974121,
+                    "z": 4.3900017738342285
+                },
+                "translate": {
+                    "x": 12.011425971984863,
+                    "y": 1.3135473728179932,
+                    "z": -5.021933555603027
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294705155,
+                "size": {
+                    "x": 8.0,
+                    "y": 8.0,
+                    "z": 8.0
+                },
+                "tag": "Fire",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "Cube",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Object17",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "textureFilePath": "Resource/Textures/white1x1.png",
+            "textureHandle": 0,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": -0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": -10.127548217773438,
+                    "y": -0.13944251835346222,
+                    "z": -2.361088991165161e-05
+                }
+            },
+            "type": "MESH"
+        },
+        {
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -564,9 +982,30 @@
             "environmentCoefficient": 0.0,
             "file_name": "UpStairs.obj",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
             "name": "Object15",
-            "nextStageName": "AmenStage",
+            "nextStageName": "AmenEasyStage",
+            "openFlagName": "",
+            "playerSpawnData": {
+                "transform": {
+                    "rotate": {
+                        "x": 0.0,
+                        "y": -3.144131660461426,
+                        "z": 0.0
+                    },
+                    "scale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    },
+                    "translate": {
+                        "x": -0.14606936275959015,
+                        "y": -0.016878148540854454,
+                        "z": 4.658664703369141
+                    }
+                }
+            },
             "shininess": 250.0,
             "temperature": 0.0,
             "transform": {
@@ -600,15 +1039,17 @@
             "environmentCoefficient": 0.0,
             "file_name": "player.gltf",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
-            "name": "Player6",
+            "name": "Player",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
             "transform": {
                 "rotate": {
                     "x": 0.0,
-                    "y": 0.8978520631790161,
+                    "y": -3.144131660461426,
                     "z": 0.0
                 },
                 "scale": {
@@ -617,150 +1058,50 @@
                     "z": 1.0
                 },
                 "translate": {
-                    "x": 3.8151791095733643,
-                    "y": 0.0,
-                    "z": -6.872626781463623
+                    "x": -0.14606936275959015,
+                    "y": -0.016878148540854454,
+                    "z": 4.658664703369141
                 }
             },
             "type": "EMPTY"
         },
-      {
-        "collider": {
-          "center": {
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.0
-          },
-          "maskTag": 4294508547,
-          "size": {
-            "x": 6.180190563201904,
-            "y": 6.180190563201904,
-            "z": 6.180190563201904
-          },
-          "tag": "Wall",
-          "type": "Sphere"
-        },
-        "color": {
-          "w": 1.0,
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0
-        },
-        "directoryPath": "Resource/Models/Fountain",
-        "disabled": false,
-        "environmentCoefficient": 0.0,
-        "file_name": "Fountain.obj",
-        "glassFactor": 0.0,
-        "lightMode": 2,
-        "name": "Fountain",
-        "nextStageName": "",
-        "shininess": 250.0,
-        "temperature": 0.0,
-        "transform": {
-          "rotate": {
-            "x": 0.0,
-            "y": -0.0,
-            "z": 0.0
-          },
-          "scale": {
-            "x": 1.0,
-            "y": 1.0,
-            "z": 1.0
-          },
-          "translate": {
-            "x": -10.025607109069824,
-            "y": 0.25578248500823975,
-            "z": 0.0
-          }
-        },
-        "type": "MESH"
-      },
-      {
-        "collider": {
-          "center": {
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.0
-          },
-          "maskTag": 4294705155,
-          "size": {
-            "x": 8.0,
-            "y": 8.0,
-            "z": 8.0
-          },
-          "tag": "Fire",
-          "type": "Sphere"
-        },
-        "color": {
-          "w": 1.0,
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0
-        },
-        "disabled": false,
-        "environmentCoefficient": 0.0,
-        "file_name": "Cube",
-        "glassFactor": 0.0,
-        "lightMode": 2,
-        "name": "Object17",
-        "nextStageName": "",
-        "shininess": 250.0,
-        "temperature": 0.0,
-        "textureHandle": 31,
-        "transform": {
-          "rotate": {
-            "x": 0.0,
-            "y": -0.0,
-            "z": 0.0
-          },
-          "scale": {
-            "x": 1.0,
-            "y": 1.0,
-            "z": 1.0
-          },
-          "translate": {
-            "x": -10.127548217773438,
-            "y": -0.13944251835346222,
-            "z": -2.361088991165161e-05
-          }
-        },
-        "type": "MESH"
-      },
-      {
-        "color": {
-          "w": 1.0,
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0
-        },
-        "directoryPath": "Resource/Models/HeadObj",
-        "disabled": false,
-        "environmentCoefficient": 0.0,
-        "file_name": "headObj.obj",
-        "glassFactor": 1.0,
-        "lightMode": 1,
-        "name": "Object20",
-        "nextStageName": "",
-        "shininess": 250.0,
-        "temperature": 0.0,
-        "transform": {
-          "rotate": {
-            "x": 2.891838788986206,
-            "y": -0.4135594964027405,
-            "z": -3.0394372940063477
-          },
-          "scale": {
-            "x": 4.3900017738342285,
-            "y": 4.389998435974121,
-            "z": 4.3900017738342285
-          },
-          "translate": {
-            "x": 12.011425971984863,
-            "y": 1.3135473728179932,
-            "z": -5.021933555603027
-          }
-        },
-        "type": "MESH"
-      }
+        {
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Glass",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "glass.obj",
+            "glassFactor": 1.0,
+            "isLocked": false,
+            "lightMode": 1,
+            "name": "Glass",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 368.4763488769531,
+            "temperature": 0.20000000298023224,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 8.5,
+                    "y": 1.1109999418258667,
+                    "z": -5.0
+                }
+            },
+            "type": "EMPTY"
+        }
     ]
 }

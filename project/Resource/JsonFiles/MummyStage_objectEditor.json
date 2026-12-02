@@ -9,14 +9,21 @@
                 "z": 1.0
             },
             "disabled": false,
+            "environmentCoefficient": 0.0,
             "file_name": "Plane",
-            "name": "Object611",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Object6",
             "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 0.0,
             "temperature": 1.0,
+            "textureFilePath": "Resource/Textures/sm.png",
             "textureHandle": 22,
             "transform": {
                 "rotate": {
-                    "x": 1.5700000524520874,
+                    "x": 1.5699999332427979,
                     "y": -0.0,
                     "z": 0.0
                 },
@@ -26,7 +33,7 @@
                     "z": 1.0
                 },
                 "translate": {
-                    "x": 0.00418660044670105,
+                    "x": 0.0041866302490234375,
                     "y": 0.6974138617515564,
                     "z": 3.176121234893799
                 }
@@ -40,11 +47,17 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "directoryPath": "Resource/Models/DownStaris",
+            "directoryPath": "Resource/Models/DownStairs",
             "disabled": false,
+            "environmentCoefficient": 0.0,
             "file_name": "DownStairs.obj",
-            "name": "Object2",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Object",
             "nextStageName": "WaterStage",
+            "openFlagName": "",
+            "shininess": 250.0,
             "temperature": 0.0,
             "transform": {
                 "rotate": {
@@ -67,17 +80,24 @@
         },
         {
             "color": {
-                "w": 1.0,
+                "w": 0.0,
                 "x": 1.0,
                 "y": 1.0,
                 "z": 1.0
             },
-            "directoryPath": "Resource/Models/UpStairs",
             "disabled": false,
-            "file_name": "UpStairs.obj",
-            "name": "Object3",
+            "environmentCoefficient": 0.0,
+            "file_name": "Plane",
+            "glassFactor": 0.0,
+            "isLocked": true,
+            "lightMode": 2,
+            "name": "GoToMedjedStage",
             "nextStageName": "MedjedStage",
-            "temperature": 0.0,
+            "openFlagName": "GoMedjedStage",
+            "shininess": 250.0,
+            "temperature": 0.5,
+            "textureFilePath": "Resource/Textures/white1x1.png",
+            "textureHandle": 0,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -86,13 +106,13 @@
                 },
                 "scale": {
                     "x": 1.0,
-                    "y": 1.0,
+                    "y": 1.3730486631393433,
                     "z": 1.0
                 },
                 "translate": {
                     "x": -9.767820358276367,
-                    "y": -1.1920928955078125e-07,
-                    "z": 10.400885581970215
+                    "y": 1.6875855922698975,
+                    "z": 10.427775382995605
                 }
             },
             "type": "StageChangeTrigger"
@@ -104,11 +124,55 @@
                 "y": 1.0,
                 "z": 1.0
             },
+            "directoryPath": "Resource/Models/Player",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "player.gltf",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Player",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": -0.0694512128829956,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -5.0
+                }
+            },
+            "type": "EMPTY"
+        },
+        {
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
             "directoryPath": "Resource/Models/Papyrus",
             "disabled": false,
+            "environmentCoefficient": 0.0,
             "file_name": "Papyrus.obj",
-            "name": "Papyrus4",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "Papyrus",
             "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
             "temperature": 0.0,
             "transform": {
                 "rotate": {
@@ -136,16 +200,22 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "directoryPath": "Resource/Models/player",
+            "directoryPath": "Resource/Models/Medjed",
             "disabled": false,
-            "file_name": "player.obj",
-            "name": "Player5",
+            "environmentCoefficient": 0.0,
+            "file_name": "medjed.gltf",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
+            "name": "FirstMedjed",
             "nextStageName": "",
-            "temperature": 0.0,
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 1.0,
             "transform": {
                 "rotate": {
                     "x": 0.0,
-                    "y": -7.509794235229492,
+                    "y": 3.1415927410125732,
                     "z": 0.0
                 },
                 "scale": {
@@ -154,9 +224,9 @@
                     "z": 1.0
                 },
                 "translate": {
-                    "x": -8.663122177124023,
+                    "x": 0.0,
                     "y": 0.0,
-                    "z": 1.7097939252853394
+                    "z": 0.0
                 }
             },
             "type": "EMPTY"

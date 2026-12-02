@@ -11,10 +11,15 @@
             "disabled": false,
             "environmentCoefficient": 0.0,
             "file_name": "Plane",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "lightMode": 2,
             "name": "Object6111",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 0.0,
             "temperature": 0.5,
+            "textureFilePath": "Resource/Textures/ht.png",
             "textureHandle": 23,
             "transform": {
                 "rotate": {
@@ -46,11 +51,14 @@
             "environmentCoefficient": 0.0,
             "file_name": "Plane",
             "glassFactor": 0.0,
+            "isLocked": true,
             "lightMode": 2,
-            "name": "Object2",
+            "name": "Object",
             "nextStageName": "AnubisStage",
+            "openFlagName": "GetScarab",
             "shininess": 0.0,
             "temperature": 0.5,
+            "textureFilePath": "Resource/Textures/white1x1.png",
             "textureHandle": 0,
             "transform": {
                 "rotate": {
@@ -78,14 +86,16 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "directoryPath": "Resource/Models/DownStaris",
+            "directoryPath": "Resource/Models/DownStairs",
             "disabled": false,
             "environmentCoefficient": 0.0,
             "file_name": "DownStairs.obj",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
-            "name": "Object3",
+            "name": "Object",
             "nextStageName": "WaterStage",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
             "transform": {
@@ -109,36 +119,38 @@
         },
         {
             "color": {
-                "w": 0.0,
+                "w": 1.0,
                 "x": 1.0,
                 "y": 1.0,
                 "z": 1.0
             },
+            "directoryPath": "Resource/Models/UpStairs",
             "disabled": false,
             "environmentCoefficient": 0.0,
-            "file_name": "Plane",
+            "file_name": "UpStairs.obj",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
-            "name": "Object4",
-            "nextStageName": "MeltStage",
+            "name": "Object",
+            "nextStageName": "InformationStage",
+            "openFlagName": "",
             "shininess": 250.0,
-            "temperature": 0.5,
-            "textureHandle": 0,
+            "temperature": 0.0,
             "transform": {
                 "rotate": {
-                    "x": -3.1415908336639404,
-                    "y": 0.0015925478655844927,
-                    "z": -3.1415908336639404
+                    "x": 3.1415908336639404,
+                    "y": 0.0,
+                    "z": 3.1415908336639404
                 },
                 "scale": {
                     "x": 1.0,
-                    "y": 1.2245358228683472,
+                    "y": 1.0,
                     "z": 1.0
                 },
                 "translate": {
-                    "x": -17.931665420532227,
-                    "y": 1.1074283123016357,
-                    "z": -25.398239135742188
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -24.348115921020508
                 }
             },
             "type": "StageChangeTrigger"
@@ -150,14 +162,16 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "directoryPath": "Resource/Models/AmenRa",
+            "directoryPath": "Resource/Models/Amen",
             "disabled": false,
             "environmentCoefficient": 0.0,
-            "file_name": "AmenRa.obj",
+            "file_name": "Amen.obj",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 1,
-            "name": "AmenRa5",
+            "name": "AmenRa",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.10000000149011612,
             "transform": {
@@ -191,15 +205,17 @@
             "environmentCoefficient": 0.0,
             "file_name": "player.gltf",
             "glassFactor": 0.0,
+            "isLocked": false,
             "lightMode": 2,
-            "name": "Player6",
+            "name": "Player",
             "nextStageName": "",
+            "openFlagName": "",
             "shininess": 250.0,
             "temperature": 0.0,
             "transform": {
                 "rotate": {
                     "x": 0.0,
-                    "y": -56.46570587158203,
+                    "y": 0.19917502999305725,
                     "z": 0.0
                 },
                 "scale": {
@@ -208,48 +224,12 @@
                     "z": 1.0
                 },
                 "translate": {
-                    "x": 11.070565223693848,
-                    "y": -6363.697265625,
-                    "z": -3.342984676361084
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -5.0
                 }
             },
             "type": "EMPTY"
-        },
-      {
-        "color": {
-          "w": 1.0,
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0
-        },
-        "directoryPath": "Resource/Models/UpStairs",
-        "disabled": false,
-        "environmentCoefficient": 0.0,
-        "file_name": "UpStairs.obj",
-        "glassFactor": 0.0,
-        "lightMode": 2,
-        "name": "Object5",
-        "nextStageName": "InformationStage",
-        "shininess": 250.0,
-        "temperature": 0.0,
-        "transform": {
-          "rotate": {
-            "x": 3.1415908336639404,
-            "y": 0.0,
-            "z": 3.1415908336639404
-          },
-          "scale": {
-            "x": 1.0,
-            "y": 1.0,
-            "z": 1.0
-          },
-          "translate": {
-            "x": 0.0,
-            "y": 0.0,
-            "z": -24.348115921020508
-          }
-        },
-        "type": "StageChangeTrigger"
-      }
+        }
     ]
 }

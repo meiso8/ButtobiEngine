@@ -1,0 +1,422 @@
+{
+    "name": "GameScene",
+    "objects": [
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/AmenRa",
+            "disabled": false,
+            "environmentCoefficient": 1.0,
+            "file_name": "AmenRa.obj",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Medjed11",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": -3.1415884494781494,
+                    "y": 0.07530871778726578,
+                    "z": -3.1415882110595703
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 6.830639839172363,
+                    "y": -0.029577303677797318,
+                    "z": 0.6048038005828857
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Glass",
+            "disabled": false,
+            "environmentCoefficient": 1.0,
+            "file_name": "glass.obj",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 368.4763488769531,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": -3.1415908336639404,
+                    "y": -0.4366133511066437,
+                    "z": 3.1415908336639404
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": -3.175722599029541,
+                    "y": 0.1268341988325119,
+                    "z": 0.002214287407696247
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Anubis",
+            "disabled": false,
+            "environmentCoefficient": 1.0,
+            "file_name": "Anubis.obj",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": -3.1415908336639404,
+                    "y": 0.19363458454608917,
+                    "z": 3.1415908336639404
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.6887199282646179,
+                    "y": -1.2534284223875147e-06,
+                    "z": 0.13505211472511292
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Player",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "player.gltf",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": -3.1415884494781494,
+                    "y": 0.14069189131259918,
+                    "z": -3.1415908336639404
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": -2.0827226638793945,
+                    "y": -0.12106754630804062,
+                    "z": 1.7768408060073853
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Medjed",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "medjed.gltf",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": -3.1415908336639404,
+                    "y": 0.12012585997581482,
+                    "z": 3.1415908336639404
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": -1.274789571762085,
+                    "y": -7.4111267167609185e-06,
+                    "z": 0.49154481291770935
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Amen",
+            "disabled": false,
+            "environmentCoefficient": 1.0,
+            "file_name": "Amen.obj",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": -3.1415908336639404,
+                    "y": -0.03016817569732666,
+                    "z": 3.1415908336639404
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 4.452524185180664,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Glass",
+            "disabled": false,
+            "environmentCoefficient": 1.0,
+            "file_name": "glass.obj",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 100.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": -0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 5.319999694824219,
+                    "y": 5.319999694824219,
+                    "z": 5.319999694824219
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": 0.5779733061790466,
+                    "z": -2.512148380279541
+                }
+            },
+            "type": "MESH"
+        },
+        {
+            "color": {
+                "w": 2.802596928649634e-45,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Player",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "player.gltf",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Player",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.31423720717430115,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 2.5061287879943848,
+                    "y": -2730.61962890625,
+                    "z": -3.345688581466675
+                }
+            },
+            "type": "EMPTY"
+        }
+    ]
+}
