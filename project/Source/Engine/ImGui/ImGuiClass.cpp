@@ -17,6 +17,7 @@
 #include"DebugUI.h"
 #include"Device/Device.h"
 #include"RenderTargetView.h"
+#include"PathUtility/PathUtility.h"
 
 namespace fs = std::filesystem;
 
@@ -32,9 +33,8 @@ namespace ImGuiLoadFile {
     fs::path FindProjectRoot() {
         // まず現在のカレントディレクトリ（実行位置）を取得
         fs::path currentDir = fs::current_path();
-
         // ルートディレクトリ（C:\ など）に達するまで、上に遡るループ
-        while (currentDir.has_parent_path()) {
+        while (currentDir.has_parent_path() && currentDir != currentDir.parent_path()) {
             // 現在の階層に "project.root" が存在するか確認
             if (fs::exists(currentDir / "project.root")) {
                 return currentDir; // 見つかったらそこがプロジェクトのルート！
@@ -45,7 +45,7 @@ namespace ImGuiLoadFile {
 
         // 万が一見つからなかった場合は、安全のために現在のパスを返す
         std::cerr << "[エラー] project.root が見つかりませんでした。" << std::endl;
-        return fs::current_path();
+        return  PathUtility::GetExeDirectoiry();
     }
 
 }
@@ -215,9 +215,15 @@ void ImGuiClass::HandleDroppedFile() {
 
 
     std::filesystem::path fullPath(ImGuiLoadFile::droppedFilePath);
-
+    std::error_code errorCode;
     //  basePath から見た相対パスに変換する
-    std::filesystem::path relativePath = std::filesystem::relative(fullPath, ImGuiLoadFile::projectPath);
+    std::filesystem::path relativePath = std::filesystem::relative(fullPath, ImGuiLoadFile::projectPath,errorCode);
+    if (errorCode || relativePath.empty() || relativePath.wstring().starts_with(L"..") ){
+        LogFile::Log("Error: Resourceフォルダ内のファイルをドロップしてください。\n");
+        ImGui::TextColored(ImVec4(1, 0, 0, 1), "Please drop a file from the Resource folder.");
+        return;
+    }
+
 
     //  これをベースに分解する
     std::string directoryPath = relativePath.generic_string();
