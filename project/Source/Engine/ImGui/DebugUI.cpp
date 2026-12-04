@@ -951,7 +951,6 @@ void DebugUI::CheckPostEffectMaterial(PostEffectMaterial::MaterialForDissolve& m
 {
 #ifdef USE_IMGUI
     if (ImGui::TreeNode("Dissolve")) {
-        //ImGui::Checkbox("useDissolve", &materialForDissolve_->useDissolve);
         ImGui::DragFloat("maskVal", &material.maskVal, 0.01f, 0.0f, 1.0f);
         ImGui::ColorEdit3("color", &material.rgb.x);
         ImGui::TreePop();
@@ -962,7 +961,6 @@ void DebugUI::CheckPostEffectMaterial(PostEffectMaterial::MaterialForRandom& mat
 {
 #ifdef USE_IMGUI
     if (ImGui::TreeNode("Random")) {
-        //ImGui::Checkbox("useRandom", &materialForRandom_->useRandom);
         ImGui::DragFloat("time", &material.time, 0.01f);
         ImGui::TreePop();
     }

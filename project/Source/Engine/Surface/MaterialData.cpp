@@ -73,18 +73,6 @@ MaterialData LoadMaterial::LoadMaterialFromAssimp(aiMaterial * material, const  
         }
     }
 
-    ////MultiMaterialに対応していく場合などは改造が必要である
-    //{
-    //    aiString path;
-    //    if (material->Get(AI_MATKEY_TEXTURE_DIFFUSE(0), path) == AI_SUCCESS)
-    //    {
-    //        materialData.textureData_[TEXTURE_USAGE_DIFFUSE].textureFilePath = LoadMaterial::Convert(directoryPath, path);
-    //    } else
-    //    {
-    //        materialData.textureData_[TEXTURE_USAGE_DIFFUSE].textureFilePath.clear();
-    //    }
-    //}
-
     // スペキュラーマップ.
     {
         aiString path;

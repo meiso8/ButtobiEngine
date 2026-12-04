@@ -26,7 +26,6 @@ void WaterStage::StageTransitionInitialize()
 {
     //ステージのロード
     LoadAndCreateObject("WaterStage_objectEditor");
-
     //メモ管理
     GetMemoManager()->GenerateMemos({ MemoManager::MEMO2, MemoManager::BOOK2 });
     //プレイヤー管理

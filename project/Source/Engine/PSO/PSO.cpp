@@ -143,9 +143,6 @@ void PSO::CreateALLPSO()
         blendStates[i].Create(kBlendModeNone, 2);
     }
 
-
-
-
     //RasterizerStateの設定を行う
     rasterizerStates.resize(kCountOfCullMode);
     rasterizerStates[kCullModeNone].Create(kCullModeNone, kFillModeSolid);//ソリッドモードカリングなし

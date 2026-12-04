@@ -135,8 +135,3 @@ private:
     Vector2 textureSize = { 100.0f,100.0f };
 
 };
-
-////Fontとposとの当たり判定
-//bool IsCollision(const Vector2& pos, Font& font);
-////Fontとposとの当たり判定
-//bool (Font& font, const Vector2& pos);

@@ -43,9 +43,7 @@ public:
     ID3D12GraphicsCommandList* GetCommandList(const Type type);
 
     const Microsoft::WRL::ComPtr<ID3D12CommandQueue>& GetCommandQueue();
-    //    /// @brief コマンドリストクラスの取得関数
-    ///// @return コマンドリスト
-    //    CommandList* GetCommandListClass(const CommandListType type) { return commandList_[type].get(); };
+
     void SetViewPortAndScissorRect(const Type type = kMain);
 
     /// @brief 次フレームの準備

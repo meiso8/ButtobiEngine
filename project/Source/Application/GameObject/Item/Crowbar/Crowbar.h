@@ -19,6 +19,6 @@ public:
     std::shared_ptr<Item> CombineWith(const std::shared_ptr<Item>& other) override;
 
     void Use() override {
-        //TryOpenNearbyDoor();
+
     }
 };

@@ -470,9 +470,6 @@
     <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\RoundEnemy\RoundEnemy.cpp">
       <Filter>Application\GameObject\Character\Enemy\IEnemy\RoundEnemy</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Application\GameObject\Item\Scarab\Scarab.cpp">
-      <Filter>Application\GameObject\Item\Scarab</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Application\Factory\SceneFactory\SceneFactory.cpp">
       <Filter>Application\Factory\SceneFactory</Filter>
     </ClCompile>
@@ -553,12 +550,6 @@
     </ClCompile>
     <ClCompile Include="Source\Engine\Mesh\Model\Model.cpp">
       <Filter>Engine\Mesh\Model\Model</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Application\GameObject\Item\SunMedal\SunMedal.cpp">
-      <Filter>Application\GameObject\Item\SumMedal</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Application\GameObject\Item\SunRod\SunRod.cpp">
-      <Filter>Application\GameObject\Item\SunRod</Filter>
     </ClCompile>
     <ClCompile Include="Source\Engine\DirectXCommon\SwapChain.cpp">
       <Filter>Engine\DirectXCommon\SwapChain</Filter>

@@ -12,7 +12,6 @@ private:
     std::unique_ptr<BackGround>backGround_ = nullptr;
     std::unique_ptr<Bastet>bastet_ = nullptr;
     std::unique_ptr<PianoBlockMap>bastetBlockMap_ = nullptr;
-    /* std::array<std::unique_ptr<ParticleEmitter>, 2>particleEmitters_;*/
 public:
     BastetStage();
     void Initialize()override;
@@ -20,6 +19,4 @@ public:
     void Update()override;
     void Draw()override;
     void CheckCollision(CollisionManager& collisionManager, RaySprite& raySprite)override;
-private:
-    //void CreateParticle();
 };

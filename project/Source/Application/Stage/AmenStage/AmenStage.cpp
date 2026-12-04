@@ -41,8 +41,6 @@ void AmenStage::StageTransitionInitialize()
     GetPlayer()->Init({0.0f, 0.0f, -5.0f});
 
     GetItemManager()->GenerateItems({});
-    ////アイテムの生成を初期化する
-    isGenerateItem_ = false;
     //スライドパズルシステム
     slidePuzzleSystem_->SetCurrentPtr();
     slidePuzzleSystem_->RegisterObj();
@@ -55,15 +53,9 @@ void AmenStage::Update()
     amenRa_->Update();
     backGround_->Update();
 
-    if (!isGenerateItem_ && slidePuzzleSystem_->GetIsGameEnd()) {
-        //太陽円盤を生成しない
-//        GetItemManager()->GenerateItems({"SolarDisc"});
-
-        //auto item = GetItemManager()->GetItem("SolarDisc");
-        //item->SetTranslate({ -24.0f,0.1f,-24.0f });
-
+    if (slidePuzzleSystem_->GetIsGameEnd()) {
+        //一旦フラグだけtrueにしておく
         FlagManager::SetFlag("ClearAmenPuzzle");
-        isGenerateItem_ = true;
     }
 
 }

@@ -90,7 +90,7 @@ void ObjectManager::RegisterCollider(Collider* collider, Object3d* gameObject)
 void ObjectManager::UnregisterCollider(Object3d* gameObject)
 {
     //colliderMapを削除する
-// コライダーマップから削除する際、コライダー内の object3d_ も解除しておく
+    // コライダーマップから削除する際、コライダー内の object3d_ も解除しておく
     auto itr = colliderMaps_.find(gameObject);
     if (itr != colliderMaps_.end()) {
 

@@ -42,10 +42,8 @@ void DepthTexture::InitializeDepthStencilView(DsvDescriptorHeap* dsvDescriptorHe
     dsvDesc.Format = DXGI_FORMAT_D32_FLOAT;//基本的にはResourceに合わせる。
     dsvDesc.ViewDimension = D3D12_DSV_DIMENSION_TEXTURE2D;//2dTexture
     // DSVHeapの先頭にDSVを作る
-//Deviceが出ちゃってるので何とかする
     assert(device_);
     device_->GetDevice()->CreateDepthStencilView(depthTextureData_.resource.Get(), &dsvDesc, dsvDescriptorHeap->GetDescriptorHeap()->GetCPUDescriptorHandleForHeapStart());
-
     LogFile::Log("Initialize DepthStencilView\n");
 }
 

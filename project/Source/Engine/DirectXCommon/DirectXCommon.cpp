@@ -310,9 +310,7 @@ void DirectXCommon::UpdateRenderTexture(CbvSrvUavDescriptorHeap* srvDescriptorHe
     for (auto& textureData : renderTexture_->GetRenderTextureDatas()) {
         DebugUI::CheckSRVTexture(textureData.resource.srvIndex, srvDescriptorHeap);
     }
-    //for (auto& textureData : renderTextureForSprite_->GetRenderTextureDatas()) {
-    //    DebugUI::CheckSRVTexture(textureData.resource.srvIndex, srvDescriptorHeap);
-    //}
+
     ImGui::End();
 
 #endif

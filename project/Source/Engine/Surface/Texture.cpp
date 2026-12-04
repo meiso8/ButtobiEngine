@@ -217,7 +217,6 @@ void Texture::LoadTexture(const std::filesystem::path& filePath)
     } else {
 
         if (metadata.width > 1 || metadata.height > 1) {
-            //hr = DirectX::GenerateMipMaps(image.GetImages(), image.GetImageCount(), image.GetMetadata(), DirectX::TEX_FILTER_SRGB, 0, mipImages);
             hr = DirectX::GenerateMipMaps(image.GetImages(), image.GetImageCount(), image.GetMetadata(), DirectX::TEX_FILTER_SRGB, 4, mipImages);
             assert(SUCCEEDED(hr));
         } else {

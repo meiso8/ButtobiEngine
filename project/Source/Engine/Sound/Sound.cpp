@@ -348,14 +348,7 @@ void Sound::LoadAndMap(const std::filesystem::path& path, const SoundFactory::TA
 
 void Sound::Load(const std::filesystem::path& path)
 {
-    if (LoadFile(path)) {
-        ////ハンドルとパスをマッピング?
-        //uint32_t handle = (uint32_t)handleToPath_.size();
-        //if (handleToPath_[handle].empty()) {
-        //    handleToPath_[handle] = path;
-        //}
-   
-    };
+    LoadFile(path);
 }
 
 void Sound::Unload(const std::filesystem::path& filePath)

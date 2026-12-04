@@ -5,7 +5,6 @@ ParticleManager* ParticleEmitter::particleManager_ = nullptr;
 
 ParticleEmitter::ParticleEmitter()
 {
-    //Initialize();
 
 }
 
