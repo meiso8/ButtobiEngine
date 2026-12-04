@@ -210,7 +210,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Source\Application\GameObject\Item\Glass\Glass.cpp" />
     <ClCompile Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.cpp" />
     <ClCompile Include="Source\Application\Stage\InformationStage\InformationStage.cpp" />
-    <ClCompile Include="Source\ColliderObject\ColliderObject.cpp" />
     <ClCompile Include="Source\Application\GameObject\PianoBlockMap\PianoBlockMap.cpp" />
     <ClCompile Include="Source\Application\GameObject\Bastet\Bastet.cpp" />
     <ClCompile Include="Source\Application\Stage\BastetStage\BastetStage.cpp" />
@@ -559,7 +558,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Source\Application\GameObject\Item\Glass\Glass.h" />
     <ClInclude Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.h" />
     <ClInclude Include="Source\Application\Stage\InformationStage\InformationStage.h" />
-    <ClInclude Include="Source\ColliderObject\ColliderObject.h" />
     <ClInclude Include="Source\Engine\FreeTypeManager\GlyphRun.h" />
     <ClInclude Include="Source\Engine\Mesh\MeshCommon\Melt.h" />
     <ClInclude Include="Source\Engine\Particle\GPUParticle.h" />
@@ -724,7 +722,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Source\Engine\Math\Structs\Plane.h" />
     <ClInclude Include="Source\Engine\Math\Ray.h" />
     <ClInclude Include="Source\Engine\Math\Segment.h" />
-    <ClInclude Include="Source\Engine\Math\Project.h" />
     <ClInclude Include="Source\Engine\Math\Structs\Sphere.h" />
     <ClInclude Include="Source\Engine\Math\SphericalCoordinate\SphericalCoordinate.h" />
     <ClInclude Include="Source\Engine\Math\Structs\Transform.h" />
@@ -775,28 +772,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ProjectReference Include="externals\DirectXTex\DirectXTex_Desktop_2022_Win10.vcxproj">
       <Project>{371b9fa9-4c90-4ac6-a123-aced756d6c77}</Project>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resource\JsonFiles\AmenEasyStage_objectEditor.json" />
-    <None Include="Resource\JsonFiles\Boss.json" />
-    <None Include="Resource\JsonFiles\config.json" />
-    <None Include="Resource\JsonFiles\memo.json" />
-    <None Include="Resource\JsonFiles\notes.json" />
-    <None Include="Resource\shader\Hlsli\BalloonData.hlsli" />
-    <None Include="Resource\shader\Hlsli\Dissolve.hlsli" />
-    <None Include="Resource\shader\Hlsli\Melt.hlsli" />
-    <None Include="Resource\shader\Hlsli\Object3dCommon.hlsli" />
-    <None Include="Resource\shader\Hlsli\Random.hlsli" />
-    <None Include="Resource\shader\Hlsli\WaveData.hlsli" />
-  </ItemGroup>
-  <ItemGroup>
-    <Image Include="Resources\numbers.png" />
-    <Image Include="Resources\player.png" />
-    <Image Include="Resources\uvChecker.png" />
-    <Image Include="Resources\white1x1.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Font Include="Resource\Fonts\NotoSansEgyptianHieroglyphs-Regular.ttf" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
