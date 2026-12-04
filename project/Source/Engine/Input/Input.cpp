@@ -433,6 +433,11 @@ float Input::GetMouseWheel() {
 }
 
 Input::~Input() {
+
+    keyboard_->Unacquire();
+    keyboard_->Release();
+    keyboard_ = nullptr;
+
     mouse_->Unacquire();
     mouse_->Release();
     mouse_ = nullptr;
