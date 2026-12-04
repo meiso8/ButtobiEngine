@@ -36,6 +36,11 @@ public:
     }
     //メッセージを受け取る処理
     static bool ProcessMessage();
+    /// @brief コマンドをウィンドウ非表示で同期実行する関数
+    /// @param commandLine 小感度ライン
+    /// @param exitCode 終了コード
+    /// @return 成功したかどうか
+    static bool ExecuteCommandHidden(const std::wstring& commandLine, DWORD& exitCode);
 private:
     /// @brief ウィンドウクラス  
     WNDCLASS wc_{};

@@ -71,6 +71,45 @@ bool Window::ProcessMessage()
     return false;
 }
 
+bool Window::ExecuteCommandHidden(const std::wstring& commandLine, DWORD& exitCode)
+{
+
+    STARTUPINFOW startupiInfow{};
+    startupiInfow.cb = sizeof(startupiInfow);
+    startupiInfow.dwFlags = STARTF_USESHOWWINDOW;
+    startupiInfow.wShowWindow = SW_HIDE;
+    PROCESS_INFORMATION processInformation{};
+
+    std::wstring cmd = commandLine;
+
+    BOOL success = CreateProcessW(
+        nullptr,//アプリケーション名
+        cmd.data(),//コマンドライン文字列
+        nullptr,//プロセスセキュリティ属性
+        nullptr,//スレッドセキュリティ属性
+        FALSE,//ハンドルの継承なし
+        CREATE_NO_WINDOW,//コンソールウィンドウを作成しない
+        nullptr,//環境変数
+        nullptr,//カレントディレクトリ
+        &startupiInfow,
+        &processInformation
+    );
+
+    if (!success) {
+        return false;
+    }
+
+    //（std::systemと同じ同期動作）プロセス終了まで待つ
+    WaitForSingleObject(processInformation.hProcess, INFINITE);
+    //終了コードの取得
+    GetExitCodeProcess(processInformation.hProcess, &exitCode);
+    //ハンドルを閉じる
+    CloseHandle(processInformation.hProcess);
+    CloseHandle(processInformation.hThread);
+
+    return true;
+}
+
 Window::Window(const std::wstring& title, const int32_t& clientWidth, const int32_t& clientHeight)
 {
     clientWidth_ = clientWidth;
