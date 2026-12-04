@@ -1,482 +1,2098 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="Source\Engine\ComputeShaderPSO\ComputeShaderPSO.cpp" />
-    <ClCompile Include="Source\Application\Stage\MeltStage\MeltStage.cpp" />
-    <ClCompile Include="Source\Application\GameObject\UI\ButtonSprite\ButtonSprite.cpp" />
-    <ClCompile Include="Source\Engine\PostEffectMaterial\PostEffectMaterial.cpp" />
-    <ClCompile Include="Source\Application\GameObject\AnubisBlockMap\AnubisBlockMap.cpp" />
-    <ClCompile Include="Source\Application\GameObject\BlockMap\BlockMap.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\Item.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\SolarDisc\SolarDisc.cpp" />
-    <ClCompile Include="Source\Application\GameObject\StageChangeTrigger\StageChangeTrigger.cpp" />
-    <ClCompile Include="Source\Engine\SceneManager\BaseScene\BaseScene.cpp" />
-    <ClCompile Include="Source\Application\System\CollisionConfig.cpp" />
-    <ClCompile Include="Source\Engine\DescriptorHeap\DescriptorHandle\DescriptorHandle.cpp" />
-    <ClCompile Include="Source\Engine\DescriptorHeap\RtvDescriptorHeap\RtvDescriptorHeap.cpp" />
-    <ClCompile Include="Source\Engine\DescriptorHeap\BaseDescriptor\BaseDescriptor.cpp" />
-    <ClCompile Include="Source\Engine\DescriptorHeap\DsvDescriptorHeap\DsvDescriptorHeap.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\PrimitiveFactory\PrimitiveFactory.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\Primitive\Primitive.cpp" />
-    <ClCompile Include="Source\Engine\ObjectManager\ObjectCommandManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Fountain\Fountain.cpp" />
-    <ClCompile Include="Source\Application\Stage\AnubisStage\AnubisStage.cpp" />
-    <ClCompile Include="Source\Engine\Object3d\LineObject3d\LineObject3d.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Beam\ShotBeamManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Beam\BeamManager.cpp" />
-    <ClCompile Include="Source\Engine\Object3d\BeamObject3d\BeamObject3d.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Beam\Beam.cpp" />
-    <ClCompile Include="Source\Engine\ObjectManager\ObjectManager.cpp" />
-    <ClCompile Include="Source\Engine\PostProcessManager\PostProcessManager.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\LineMesh\LineMesh.cpp" />
-    <ClCompile Include="Source\Engine\Math\Structs\AABB.cpp" />
-    <ClCompile Include="Source\Engine\LevelEditor\LevelEditor.cpp" />
-    <ClCompile Include="Source\Engine\Object3d\SkyBoxObject3d\SkyboxObject3d.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\Font\Font.cpp" />
-    <ClCompile Include="Source\Application\Scene\FreeTypeScene\FreeTypeScene.cpp" />
-    <ClCompile Include="Source\Application\Factory\SoundFactory\SoundFactory.cpp" />
-    <ClCompile Include="Source\Application\GameObject\UI\CurPos.cpp" />
-    <ClCompile Include="Source\Application\GameObject\DummyMummy\DummyMummy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\MummyRoom\MummyRoom.cpp" />
-    <ClCompile Include="Source\Application\GameObject\UI\PauseScreen.cpp" />
-    <ClCompile Include="Source\Application\GameObject\AmenRa\AmenRa.cpp" />
-    <ClCompile Include="Source\Application\Stage\AmenStage\AmenStage.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Puzzle\PuzzleObj.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Puzzle\SlidePuzzleSystem.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Block\Block.cpp" />
-    <ClCompile Include="Source\Application\Stage\MedjedStage\MedjedStage.cpp" />
-    <ClCompile Include="Source\Application\GameObject\PapyrusWall\PapyrusWall.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Papyrus\Papyrus.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Memo\MemoManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Memo\Memo.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Platform\Platform.cpp" />
-    <ClCompile Include="Source\Application\System\InputBind.cpp" />
-    <ClCompile Include="Source\Application\Stage\MummyStage\MummyStage.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Bullet\RhythmManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Mummy\Mummy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Player\EyePosition.cpp" />
-    <ClCompile Include="Source\Application\GameObject\BackGround\BackGround.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Bullet\RhythmBullet.cpp" />
-    <ClCompile Include="Source\Application\GameObject\RaySprite\RaySprite.cpp" />
-    <ClCompile Include="Source\Application\GameObject\ItemManager\ItemManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\SoundManager\SoundManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\GoldHeart\GoldHeart.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\Crowbar\Crowbar.cpp" />
-    <ClCompile Include="Source\Application\GameObject\ItemSlot\ItemSlot.cpp" />
-    <ClCompile Include="Source\Application\GameObject\MedjedManager\MedjedManager.cpp" />
-    <ClCompile Include="Source\Engine\FreeTypeManager\FreeTypeManager.cpp" />
-    <ClCompile Include="Source\Engine\Math\Structs\Line.cpp" />
-    <ClCompile Include="Source\Application\Factory\ModelFactory\ModelFactory.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\Model\SkinningModel.cpp" />
-    <ClCompile Include="Source\Engine\Animation\Bone.cpp" />
-    <ClCompile Include="Source\Engine\Animation\SkinCluster.cpp" />
-    <ClCompile Include="Source\Engine\Object3d\AnimationObject3d\AnimationObject3d.cpp" />
-    <ClCompile Include="Source\Engine\Animation\Animation.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Puzzle\Puzzle.cpp" />
-    <ClCompile Include="Source\Engine\Math\Quaternion\Quaternion.cpp" />
-    <ClCompile Include="Source\Application\Factory\SceneFactory\SceneFactory.cpp" />
-    <ClCompile Include="Source\Application\System\LightingManager.cpp" />
-    <ClCompile Include="Source\Engine\Input\VibrateManager.cpp" />
-    <ClCompile Include="Source\Engine\Lights\DirectionalLightManager.cpp" />
-    <ClCompile Include="Source\Engine\Lights\PointLightManager.cpp" />
-    <ClCompile Include="Source\Engine\Lights\SpotLightManager.cpp" />
-    <ClCompile Include="Source\Engine\TimeManager\TimeManager.cpp" />
-    <ClCompile Include="Source\Game.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Building\Building.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\BaseMedjed\BaseMedjed.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Medjed\Medjed.cpp" />
-    <ClCompile Include="Source\Application\GameObject\UI\HPIcon.cpp" />
-    <ClCompile Include="Source\Application\GameObject\UI\HPGauge.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Bullet\ShotBulletManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Bullet\BulletManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Bullet\Bullet.cpp" />
-    <ClCompile Include="Source\Application\Scene\ResultScene\ResultScene.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\Enemy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Field\Field.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Player\Player.cpp" />
-    <ClCompile Include="Source\Application\System\Collider.cpp" />
-    <ClCompile Include="Source\Engine\JsonFile\JsonFile.cpp" />
-    <ClCompile Include="Source\Engine\Particle\ParticleEmitter.cpp" />
-    <ClCompile Include="Source\Engine\Object3d\Object3d\Object3d.cpp" />
-    <ClCompile Include="Source\Engine\SceneManager\SceneChange.cpp" />
-    <ClCompile Include="Source\Application\System\CollisionManager.cpp" />
-    <ClCompile Include="Source\Engine\Math\Matrix\Matrix3x3.cpp" />
-    <ClCompile Include="Source\Engine\SceneManager\SceneManager.cpp" />
-    <ClCompile Include="Source\Application\Scene\GameScene\GameScene.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\ModelManager\ModelManager.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\DirectXCommon.cpp" />
-    <ClCompile Include="Source\Engine\Particle\Particle.cpp" />
-    <ClCompile Include="Source\Engine\ButtobiEngine.cpp" />
-    <ClCompile Include="Source\Engine\ImGui\DebugUI.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\Grid\DrawGrid.cpp" />
-    <ClCompile Include="Source\Engine\Math\Collision\Collision.cpp" />
-    <ClCompile Include="Source\Engine\Math\Vector\Vector2.cpp" />
-    <ClCompile Include="Source\Engine\Math\Vector\Vector4.cpp" />
-    <ClCompile Include="Source\Engine\PSO\RootSignature.cpp" />
-    <ClCompile Include="Source\Engine\PSO\InputLayout.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\GPU.cpp" />
-    <ClCompile Include="Source\Engine\ImGui\ImGuiClass.cpp" />
-    <ClCompile Include="Source\Engine\Math\Easing\Easing.cpp" />
-    <ClCompile Include="Source\Engine\Math\Lerp\Lerp.cpp" />
-    <ClCompile Include="Source\Engine\Math\Matrix\Matrix4x4.cpp" />
-    <ClCompile Include="Source\Engine\Math\Vector\Vector3.cpp" />
-    <ClCompile Include="Source\Engine\Math\WorldTransform\WorldTransform.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\ScissorRect.cpp" />
-    <ClCompile Include="Source\Engine\PSO\BlendState.cpp" />
-    <ClCompile Include="Source\Engine\CompileShader\CompileShader.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\Log.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\Fence.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\DebugError.cpp" />
-    <ClCompile Include="Source\Engine\PSO\PSO.cpp" />
-    <ClCompile Include="Source\Engine\PSO\RasterizerState.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\RenderTargetView.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\CommandList.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\CommandQueue.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\DXGIFactory.cpp" />
-    <ClCompile Include="Source\Engine\Camera\Camera.cpp" />
-    <ClCompile Include="Source\Engine\Camera\DebugCamera.cpp" />
     <ClCompile Include="Source\main.cpp" />
-    <ClCompile Include="Source\Engine\Math\Cotangent\cotangent.cpp" />
-    <ClCompile Include="Source\Engine\PSO\Depth.cpp" />
-    <ClCompile Include="Source\Engine\Input\Input.cpp" />
-    <ClCompile Include="Source\Engine\Math\Matrix\MakeMatrix.cpp" />
-    <ClCompile Include="Source\Engine\Surface\MaterialData.cpp" />
-    <ClCompile Include="Source\Engine\Math\SphericalCoordinate\SphericalCoordinate.cpp" />
-    <ClCompile Include="Source\Engine\Sound\Sound.cpp" />
-    <ClCompile Include="Source\Engine\Math\CoordinateTransform\CoordinateTransform.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\Window.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\SwapChain.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\TransitionBarrier.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\Viewport.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\Sprite\Sprite.cpp" />
-    <ClCompile Include="Source\Engine\DirectXCommon\StringUtility.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\Sprite\SpriteCommon.cpp" />
-    <ClCompile Include="Source\Engine\Surface\Texture.cpp" />
-    <ClCompile Include="Source\Engine\Camera\SpriteCamera.cpp" />
-    <ClCompile Include="Source\Application\GameObject\World\World.cpp" />
-    <ClCompile Include="Source\Application\Scene\TitleScene\TitleScene.cpp" />
-    <ClCompile Include="Source\Application\GameObject\UI\UIManager.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\SunMedal\SunMedal.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\SunRod\SunRod.cpp" />
-    <ClCompile Include="Source\Application\GameObject\TransformAni\TransformAni.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Water\Water.cpp" />
-    <ClCompile Include="Source\Application\Stage\WaterStage\WaterStage.cpp" />
-    <ClCompile Include="Source\Application\Stage\Stage.cpp" />
-    <ClCompile Include="Source\Application\Factory\TextureFactory\TextureFactory.cpp" />
-    <ClCompile Include="Source\Engine\FreeTypeManager\Text.cpp" />
-    <ClCompile Include="Source\Application\StageManager\StageManager.cpp" />
-    <ClCompile Include="Source\Engine\DescriptorHeap\CbvSrvUavDescriptorHeap\CbvSrvUavDescriptorHeap.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Thoth\Thoth.cpp" />
-    <ClCompile Include="Source\Engine\RenderTexture\RenderTexture.cpp" />
-    <ClCompile Include="Source\Engine\ResourceManager\ResourceManager.cpp" />
-    <ClCompile Include="Source\Engine\DepthTexture\DepthTexture.cpp" />
-    <ClCompile Include="Source\Application\GameObject\MeltBlockMap\MeltBlockMap.cpp" />
-    <ClCompile Include="Source\Application\Stage\BastetStage\BastetStage.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Bastet\Bastet.cpp" />
-    <ClCompile Include="Source\Application\GameObject\PianoBlockMap\PianoBlockMap.cpp" />
-    <ClCompile Include="Source\Engine\Mesh\Model\Model.cpp" />
-    <ClCompile Include="Source\Engine\Particle\GPUParticle.cpp" />
-    <ClCompile Include="Source\Engine\Particle\GPUParticleEmitter\GPUParticleEmitter.cpp" />
-    <ClCompile Include="Source\ColliderObject\ColliderObject.cpp" />
-    <ClCompile Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\Glass\Glass.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\Scarab\Scarab.cpp" />
-    <ClCompile Include="Source\Application\Stage\InformationStage\InformationStage.cpp" />
-    <ClCompile Include="Source\Application\GameObject\InformationRoom\InformationRoom.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Gate\Gate.cpp" />
-    <ClCompile Include="Source\Application\GameObject\GateSensor\GateSensor.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\Ticket\Ticket.cpp" />
-    <ClCompile Include="Source\Application\GameObject\UI\PasswordText\PasswordText.cpp" />
-    <ClCompile Include="Source\Engine\EyeCatch\EyeCatch.cpp" />
-    <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryScene.cpp" />
-    <ClCompile Include="Source\Application\GameObject\UI\Skip\Skip.cpp" />
-    <ClCompile Include="Source\Application\Scene\SecondStoryScene\SecondStoryScene.cpp" />
-    <ClCompile Include="Source\Application\System\TreeGenerator\TreeGenerator.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\FirstMedjed\FirstMedjed.cpp" />
-    <ClCompile Include="Source\Application\System\FlagManager\FlagManager.cpp" />
-    <ClCompile Include="Source\Application\Stage\AmenEasyStage\AmenEasyStage.cpp" />
-    <ClCompile Include="Source\Application\Stage\DebugStage\DebugStage.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Network\Network.cpp" />
-    <ClCompile Include="Source\Engine\CommandListManager\CommandListManager.cpp" />
-    <ClCompile Include="Source\Engine\Device\Device.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\ShotEnemy\ShotEnemy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\RoundEnemy\RoundEnemy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\BeamEnemy\BeamEnemy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\AppearEnemy\AppearEnemy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\AlphaWalkEnemy\AlphaWalkEnemy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\IdleEnemy\IdleEnemy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\IEnemy\IEnemy.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\ExitEnemy\ExitEnemy.cpp" />
-    <ClCompile Include="Source\Engine\ObjectManager\ObjectCommandBase.cpp" />
-    <ClCompile Include="Source\Application\GameObject\TicketMac\TicketMac.cpp" />
-    <ClCompile Include="Source\Application\System\VoiceSystem\VoiceSystem.cpp" />
-    <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryOne\FirstStoryOne.cpp" />
-    <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.cpp" />
-    <ClCompile Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.cpp" />
+    <ClCompile Include="Source\Engine\Math\Structs\AABB.cpp">
+      <Filter>Engine\Math\Struct\AABB</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\AlphaWalkEnemy\AlphaWalkEnemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\AlphaWalkEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\AmenEasyStage\AmenEasyStage.cpp">
+      <Filter>Application\Stage\AmenEasyStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\AmenRa\AmenRa.cpp">
+      <Filter>Application\GameObject\Character\AmenRa</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\AmenStage\AmenStage.cpp">
+      <Filter>Application\Stage\AmenStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\AnubisBlockMap\AnubisBlockMap.cpp">
+      <Filter>Application\GameObject\BlockMap\AnubisBlockMap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\AnubisStage\AnubisStage.cpp">
+      <Filter>Application\Stage\AnubisStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\AppearEnemy\AppearEnemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\AppearEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DescriptorHeap\BaseDescriptor\BaseDescriptor.cpp">
+      <Filter>Engine\DirectXCommon\Descriptor\BaseDescriptor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\SceneManager\BaseScene\BaseScene.cpp">
+      <Filter>Engine\Scene\BaseScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Bastet\Bastet.cpp">
+      <Filter>Application\GameObject\Character\Bastet</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Object3d\AnimationObject3d\AnimationObject3d.cpp">
+      <Filter>Engine\Object3d\AnimationObject3d</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\BaseMedjed\BaseMedjed.cpp">
+      <Filter>Application\GameObject\Character\Medjed\BaseMedjed</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\BastetStage\BastetStage.cpp">
+      <Filter>Application\Stage\BastetStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Beam\Beam.cpp">
+      <Filter>Application\GameObject\Beam</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\BeamEnemy\BeamEnemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\BeamEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Beam\BeamManager.cpp">
+      <Filter>Application\System\BeamManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Block\Block.cpp">
+      <Filter>Application\GameObject\BackGround\Block</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Building\Building.cpp">
+      <Filter>Application\GameObject\BackGround\Building</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Bullet\Bullet.cpp">
+      <Filter>Application\GameObject\Bullet</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Object3d\BeamObject3d\BeamObject3d.cpp">
+      <Filter>Engine\Object3d\BeamObject3d</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Animation\Bone.cpp">
+      <Filter>Engine\Animation\Bone</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Bullet\BulletManager.cpp">
+      <Filter>Application\System\BulletManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Water\Water.cpp">
+      <Filter>Application\GameObject\BackGround\Water</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\PSO\BlendState.cpp">
+      <Filter>Engine\DirectXCommon\Blend</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DescriptorHeap\CbvSrvUavDescriptorHeap\CbvSrvUavDescriptorHeap.cpp">
+      <Filter>Engine\DirectXCommon\Descriptor\CbvSrvUavDescriptorHeap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\System\Collider.cpp">
+      <Filter>Application\System\Collider</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\UI\ButtonSprite\ButtonSprite.cpp">
+      <Filter>Application\GameObject\UI\ButtonSprite</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Collision\Collision.cpp">
+      <Filter>Engine\Math\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\System\CollisionManager.cpp">
+      <Filter>Application\System\Collider\CollisionManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\CommandList.cpp">
+      <Filter>Engine\DirectXCommon\CommandList</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\System\CollisionConfig.cpp">
+      <Filter>Application\System\Collider\CollisionConfig</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\CommandListManager\CommandListManager.cpp">
+      <Filter>Engine\DirectXCommon\CommandList\CommandListManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\CommandQueue.cpp">
+      <Filter>Engine\DirectXCommon\CommandQueue</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\UI\CurPos.cpp">
+      <Filter>Application\GameObject\UI\CurPos</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\CompileShader\CompileShader.cpp">
+      <Filter>Engine\DirectXCommon\CompileShader</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Cotangent\cotangent.cpp">
+      <Filter>Engine\Math\Struct\Cotangent</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\ComputeShaderPSO\ComputeShaderPSO.cpp">
+      <Filter>Engine\DirectXCommon\PSO\ComputeShaderPSO</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\CoordinateTransform\CoordinateTransform.cpp">
+      <Filter>Engine\Math\CoordinateTransform</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\DebugError.cpp">
+      <Filter>Engine\DebugSystem\DebugError</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Camera\Camera.cpp">
+      <Filter>Engine\Camera\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Camera\DebugCamera.cpp">
+      <Filter>Engine\Camera\DebugCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.cpp">
+      <Filter>Application\Stage\DebugAnubisStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\DebugStage\DebugStage.cpp">
+      <Filter>Application\Stage\DebugStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\ImGui\DebugUI.cpp">
+      <Filter>Engine\DebugSystem\DebugUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\PSO\Depth.cpp">
+      <Filter>Engine\DirectXCommon\Depth</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DepthTexture\DepthTexture.cpp">
+      <Filter>Engine\DirectXCommon\DepthTexture</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\Crowbar\Crowbar.cpp">
+      <Filter>Application\GameObject\Item\Crowbar</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DescriptorHeap\DescriptorHandle\DescriptorHandle.cpp">
+      <Filter>Engine\DirectXCommon\Descriptor\DescriptorHandle</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Device\Device.cpp">
+      <Filter>Engine\DirectXCommon\Device</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\DirectXCommon.cpp">
+      <Filter>Engine\DirectXCommon</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\Grid\DrawGrid.cpp">
+      <Filter>Engine\Mesh\DrawGrid</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Lights\DirectionalLightManager.cpp">
+      <Filter>Engine\LightManager\DirectionalLightManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Easing\Easing.cpp">
+      <Filter>Engine\Math\Easing</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DescriptorHeap\DsvDescriptorHeap\DsvDescriptorHeap.cpp">
+      <Filter>Engine\DirectXCommon\Descriptor\DsvDescriptorHeap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\DXGIFactory.cpp">
+      <Filter>Engine\DirectXCommon\DXGIGactory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\ExitEnemy\ExitEnemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\ExitEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\EyeCatch\EyeCatch.cpp">
+      <Filter>Engine\EyeCatch</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\Enemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Player\EyePosition.cpp">
+      <Filter>Application\GameObject\Character\Player\EyePosition</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\Fence.cpp">
+      <Filter>Engine\DirectXCommon\Fence</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Field\Field.cpp">
+      <Filter>Application\GameObject\BackGround\Field</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\FirstMedjed\FirstMedjed.cpp">
+      <Filter>Application\GameObject\Character\Medjed\FirstMedjed</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryOne\FirstStoryOne.cpp">
+      <Filter>Application\GameObject\FirstStory\FirstStoryOne</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.cpp">
+      <Filter>Application\GameObject\FirstStory\FirstStoryZero</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryScene.cpp">
+      <Filter>Application\Scene\FirstStoryScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\System\FlagManager\FlagManager.cpp">
+      <Filter>Application\System\FlagManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Fountain\Fountain.cpp">
+      <Filter>Application\GameObject\BackGround\Fountain</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\FreeTypeManager\FreeTypeManager.cpp">
+      <Filter>Engine\Text\FreeTypeManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Scene\FreeTypeScene\FreeTypeScene.cpp">
+      <Filter>Application\Scene\FreeTypeScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Game.cpp">
+      <Filter>Application\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\DummyMummy\DummyMummy.cpp">
+      <Filter>Application\GameObject\Character\Mummy\DummyMummy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Scene\GameScene\GameScene.cpp">
+      <Filter>Application\Scene\GameScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Gate\Gate.cpp">
+      <Filter>Application\GameObject\BackGround\Gate</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\GateSensor\GateSensor.cpp">
+      <Filter>Application\GameObject\BackGround\GateSensor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\Glass\Glass.cpp">
+      <Filter>Application\GameObject\Item\Glass</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\GoldHeart\GoldHeart.cpp">
+      <Filter>Application\GameObject\Item\GoldHeart</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\GPU.cpp">
+      <Filter>Engine\DirectXCommon\GPU</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Particle\GPUParticle.cpp">
+      <Filter>Engine\Particle\GPUParticle</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Particle\GPUParticleEmitter\GPUParticleEmitter.cpp">
+      <Filter>Engine\Particle\GPUParticleEmitter</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\UI\HPGauge.cpp">
+      <Filter>Application\GameObject\UI\HP\HPGauge</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\UI\HPIcon.cpp">
+      <Filter>Application\GameObject\UI\HP\HPIcon</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\IdleEnemy\IdleEnemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\IdelEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\ImGui\ImGuiClass.cpp">
+      <Filter>Engine\DebugSystem\ImGuiClass</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\IEnemy\IEnemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\IEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Input\Input.cpp">
+      <Filter>Engine\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\InformationRoom\InformationRoom.cpp">
+      <Filter>Application\GameObject\BackGround\InformationRoom</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\InformationStage\InformationStage.cpp">
+      <Filter>Application\Stage\InformationStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\System\InputBind.cpp">
+      <Filter>Application\System\InputBind</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\PSO\InputLayout.cpp">
+      <Filter>Engine\DirectXCommon\InputLayout</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\Item.cpp">
+      <Filter>Application\GameObject\Item\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\ItemSlot\ItemSlot.cpp">
+      <Filter>Application\System\ItemSlot</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\ItemManager\ItemManager.cpp">
+      <Filter>Application\System\ItemManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\JsonFile\JsonFile.cpp">
+      <Filter>Engine\JsonFile</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Lerp\Lerp.cpp">
+      <Filter>Engine\Math\Easing\Lerp</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\LevelEditor\LevelEditor.cpp">
+      <Filter>Engine\LevelEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\System\LightingManager.cpp">
+      <Filter>Application\System\LightingManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Structs\Line.cpp">
+      <Filter>Engine\Math\Struct\Line</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\LineMesh\LineMesh.cpp">
+      <Filter>Engine\Mesh\LineMesh</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Object3d\LineObject3d\LineObject3d.cpp">
+      <Filter>Engine\Object3d\LineObject3d</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\Log.cpp">
+      <Filter>Engine\DebugSystem\Log</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Matrix\MakeMatrix.cpp">
+      <Filter>Engine\Math\MakeMatrix</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Surface\MaterialData.cpp">
+      <Filter>Engine\MaterialData</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Matrix\Matrix3x3.cpp">
+      <Filter>Engine\Math\Struct\Matrix\Matrix3x3</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Matrix\Matrix4x4.cpp">
+      <Filter>Engine\Math\Struct\Matrix\Matrix4x4</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Medjed\Medjed.cpp">
+      <Filter>Application\GameObject\Character\Medjed\Medjed</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\MedjedManager\MedjedManager.cpp">
+      <Filter>Application\System\MedjedManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\MedjedStage\MedjedStage.cpp">
+      <Filter>Application\Stage\MedjedStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\MeltBlockMap\MeltBlockMap.cpp">
+      <Filter>Application\GameObject\BlockMap\MeltBlockMap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Memo\Memo.cpp">
+      <Filter>Application\GameObject\Memo</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\MeltStage\MeltStage.cpp">
+      <Filter>Application\Stage\MeltStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Memo\MemoManager.cpp">
+      <Filter>Application\System\MemoManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\BlockMap\BlockMap.cpp">
+      <Filter>Application\GameObject\BlockMap\BlockMap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\ButtobiEngine.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Factory\ModelFactory\ModelFactory.cpp">
+      <Filter>Application\Factory\ModelFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\ModelManager\ModelManager.cpp">
+      <Filter>Engine\Mesh\ModelManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\MummyRoom\MummyRoom.cpp">
+      <Filter>Application\GameObject\BackGround\MummyRoom</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Network\Network.cpp">
+      <Filter>Application\GameObject\Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\MummyStage\MummyStage.cpp">
+      <Filter>Application\Stage\MummyStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Object3d\Object3d\Object3d.cpp">
+      <Filter>Engine\Object3d\Object3d</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\ObjectManager\ObjectCommandBase.cpp">
+      <Filter>Engine\Object3d\ObjectCommand\ObjectCommandBase</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Mummy\Mummy.cpp">
+      <Filter>Application\GameObject\Character\Mummy\Mummy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\BackGround\BackGround.cpp">
+      <Filter>Application\GameObject\BackGround\BackGround</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\ObjectManager\ObjectCommandManager.cpp">
+      <Filter>Engine\Object3d\ObjectCommand\ObjectCommandManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\ObjectManager\ObjectManager.cpp">
+      <Filter>Engine\Object3d\ObjectManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Papyrus\Papyrus.cpp">
+      <Filter>Application\GameObject\Papyrus</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Particle\Particle.cpp">
+      <Filter>Engine\Particle\Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\PapyrusWall\PapyrusWall.cpp">
+      <Filter>Application\GameObject\BackGround\PapyrusWall</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Particle\ParticleEmitter.cpp">
+      <Filter>Engine\Particle\ParticleEmitter</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\UI\PasswordText\PasswordText.cpp">
+      <Filter>Application\GameObject\UI\PasswordText</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\UI\PauseScreen.cpp">
+      <Filter>Application\GameObject\UI\PauseScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\PianoBlockMap\PianoBlockMap.cpp">
+      <Filter>Application\GameObject\BlockMap\PianoBlockMap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Player\Player.cpp">
+      <Filter>Application\GameObject\Character\Player\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Platform\Platform.cpp">
+      <Filter>Application\GameObject\Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Lights\PointLightManager.cpp">
+      <Filter>Engine\LightManager\PointLightManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\PostEffectMaterial\PostEffectMaterial.cpp">
+      <Filter>Engine\DirectXCommon\PostEffect\PostEffectMaterial</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\PostProcessManager\PostProcessManager.cpp">
+      <Filter>Engine\DirectXCommon\PostEffect\PostProcessManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\Primitive\Primitive.cpp">
+      <Filter>Engine\Mesh\Primitive</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\PrimitiveFactory\PrimitiveFactory.cpp">
+      <Filter>Engine\Mesh\PrimitiveFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\PSO\PSO.cpp">
+      <Filter>Engine\DirectXCommon\PSO\PSO</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Puzzle\Puzzle.cpp">
+      <Filter>Application\GameObject\Puzzle</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Puzzle\PuzzleObj.cpp">
+      <Filter>Application\GameObject\PuzzleObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Quaternion\Quaternion.cpp">
+      <Filter>Engine\Math\Struct\Quaternion</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\PSO\RasterizerState.cpp">
+      <Filter>Engine\DirectXCommon\RasterizerState</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\RaySprite\RaySprite.cpp">
+      <Filter>Application\GameObject\UI\RaySprite</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\RenderTargetView.cpp">
+      <Filter>Engine\DirectXCommon\RenderTargetView</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\RenderTexture\RenderTexture.cpp">
+      <Filter>Engine\DirectXCommon\RenderTexture</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\ResourceManager\ResourceManager.cpp">
+      <Filter>Engine\DirectXCommon\ResourceManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.cpp">
+      <Filter>Application\GameObject\Character\Medjed\ResultMedjed</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Scene\ResultScene\ResultScene.cpp">
+      <Filter>Application\Scene\ResultScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Bullet\RhythmBullet.cpp">
+      <Filter>Application\GameObject\RhythmBullet</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Bullet\RhythmManager.cpp">
+      <Filter>Application\System\RhythmManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\PSO\RootSignature.cpp">
+      <Filter>Engine\DirectXCommon\RootSignature</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Animation\Animation.cpp">
+      <Filter>Engine\Animation\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DescriptorHeap\RtvDescriptorHeap\RtvDescriptorHeap.cpp">
+      <Filter>Engine\DirectXCommon\Descriptor\RtvDescriptorHeap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\RoundEnemy\RoundEnemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\RoundEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\Scarab\Scarab.cpp">
+      <Filter>Application\GameObject\Item\Scarab</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Factory\SceneFactory\SceneFactory.cpp">
+      <Filter>Application\Factory\SceneFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\SceneManager\SceneChange.cpp">
+      <Filter>Engine\Scene\SceneChange</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\SceneManager\SceneManager.cpp">
+      <Filter>Engine\Scene\SceneManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\ScissorRect.cpp">
+      <Filter>Engine\DirectXCommon\ScisscorRect</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Scene\SecondStoryScene\SecondStoryScene.cpp">
+      <Filter>Application\Scene\SecondStoryScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Beam\ShotBeamManager.cpp">
+      <Filter>Application\System\ShotBeamManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Bullet\ShotBulletManager.cpp">
+      <Filter>Application\System\ShotBulletManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Medjed\Enemy\ShotEnemy\ShotEnemy.cpp">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\ShotEnemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Animation\SkinCluster.cpp">
+      <Filter>Engine\Animation\SkinCluster</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\Model\SkinningModel.cpp">
+      <Filter>Engine\Mesh\Model\SkinningModel</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Object3d\SkyBoxObject3d\SkyboxObject3d.cpp">
+      <Filter>Engine\Object3d\SkyboxObject3d</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Puzzle\SlidePuzzleSystem.cpp">
+      <Filter>Application\System\SlidePuzzleSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\UI\Skip\Skip.cpp">
+      <Filter>Application\GameObject\UI\Skip</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\SolarDisc\SolarDisc.cpp">
+      <Filter>Application\GameObject\Item\SolarDisc</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Sound\Sound.cpp">
+      <Filter>Engine\Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Factory\SoundFactory\SoundFactory.cpp">
+      <Filter>Application\Factory\SoundFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\SoundManager\SoundManager.cpp">
+      <Filter>Application\System\SoundManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\SphericalCoordinate\SphericalCoordinate.cpp">
+      <Filter>Engine\Math\Struct\SphericalCoordinate</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Lights\SpotLightManager.cpp">
+      <Filter>Engine\LightManager\SpotLightManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\Sprite\Sprite.cpp">
+      <Filter>Engine\Mesh\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Camera\SpriteCamera.cpp">
+      <Filter>Engine\Camera\SpriteCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\Sprite\SpriteCommon.cpp">
+      <Filter>Engine\Mesh\SpriteCommon</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\Stage.cpp">
+      <Filter>Application\Stage\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\StageChangeTrigger\StageChangeTrigger.cpp">
+      <Filter>Application\GameObject\StageChangeTrigger</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\StageManager\StageManager.cpp">
+      <Filter>Application\System\StageManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\StringUtility.cpp">
+      <Filter>Engine\DebugSystem\StringUtility</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\Model\Model.cpp">
+      <Filter>Engine\Mesh\Model\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\SunMedal\SunMedal.cpp">
+      <Filter>Application\GameObject\Item\SumMedal</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\SunRod\SunRod.cpp">
+      <Filter>Application\GameObject\Item\SunRod</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\SwapChain.cpp">
+      <Filter>Engine\DirectXCommon\SwapChain</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\FreeTypeManager\Text.cpp">
+      <Filter>Engine\Text</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Surface\Texture.cpp">
+      <Filter>Engine\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Factory\TextureFactory\TextureFactory.cpp">
+      <Filter>Application\Factory\TextureFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Thoth\Thoth.cpp">
+      <Filter>Application\GameObject\Character\Thoth</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\Item\Ticket\Ticket.cpp">
+      <Filter>Application\GameObject\Item\Ticket</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\TicketMac\TicketMac.cpp">
+      <Filter>Application\GameObject\TicketMac</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\TimeManager\TimeManager.cpp">
+      <Filter>Engine\TimeManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Scene\TitleScene\TitleScene.cpp">
+      <Filter>Application\Scene\TitleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\TransformAni\TransformAni.cpp">
+      <Filter>Application\System\TransformAni</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\TransitionBarrier.cpp">
+      <Filter>Engine\DirectXCommon\TransitionBarrier</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\System\TreeGenerator\TreeGenerator.cpp">
+      <Filter>Application\System\TreeGenerator</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\UI\UIManager.cpp">
+      <Filter>Application\System\UIManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Vector\Vector3.cpp">
+      <Filter>Engine\Math\Struct\Vector\Vector3</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Vector\Vector2.cpp">
+      <Filter>Engine\Math\Struct\Vector\Vector2</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\Vector\Vector4.cpp">
+      <Filter>Engine\Math\Struct\Vector\Vector4</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\Viewport.cpp">
+      <Filter>Engine\DirectXCommon\Viewport</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Input\VibrateManager.cpp">
+      <Filter>Engine\VibrateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\System\VoiceSystem\VoiceSystem.cpp">
+      <Filter>Application\System\VoiceSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\Stage\WaterStage\WaterStage.cpp">
+      <Filter>Application\Stage\WaterStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\DirectXCommon\Window.cpp">
+      <Filter>Engine\DirectXCommon\Window</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Math\WorldTransform\WorldTransform.cpp">
+      <Filter>Engine\Math\WorldTransform</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Application\GameObject\World\World.cpp">
+      <Filter>Application\GameObject\BackGround\World</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Mesh\Font\Font.cpp">
+      <Filter>Engine\Text\Font</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Source\Engine\ComputeShaderPSO\ComputeShaderPSO.h" />
-    <ClInclude Include="Source\Application\Stage\MeltStage\MeltStage.h" />
-    <ClInclude Include="Source\Application\GameObject\UI\ButtonSprite\ButtonSprite.h" />
-    <ClInclude Include="Source\Engine\PostEffectMaterial\PostEffectMaterial.h" />
-    <ClInclude Include="Source\Application\GameObject\AnubisBlockMap\AnubisBlockMap.h" />
-    <ClInclude Include="Source\Application\GameObject\BlockMap\BlockMap.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\Item.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\SolarDisc\SolarDisc.h" />
-    <ClInclude Include="Source\Application\GameObject\StageChangeTrigger\StageChangeTrigger.h" />
-    <ClInclude Include="Source\Engine\LevelData\LevelData.h" />
-    <ClInclude Include="Source\Engine\SceneManager\BaseScene\BaseScene.h" />
-    <ClInclude Include="Source\Engine\DescriptorHeap\DescriptorHandle\DescriptorHandle.h" />
-    <ClInclude Include="Source\Engine\DescriptorHeap\RtvDescriptorHeap\RtvDescriptorHeap.h" />
-    <ClInclude Include="Source\Engine\DescriptorHeap\BaseDescriptor\BaseDescriptor.h" />
-    <ClInclude Include="Source\Engine\DescriptorHeap\DsvDescriptorHeap\DsvDescriptorHeap.h" />
-    <ClInclude Include="Source\Engine\Math\Matrix\CameraMatrix.h" />
-    <ClInclude Include="Source\Engine\Mesh\PrimitiveFactory\PrimitiveFactory.h" />
-    <ClInclude Include="Source\Engine\Mesh\Primitive\Primitive.h" />
-    <ClInclude Include="Source\Engine\ObjectManager\ObjectCommandManager.h" />
-    <ClInclude Include="Source\Engine\ObjectManager\ObjectCommandBase.h" />
-    <ClInclude Include="Source\Application\GameObject\Fountain\Fountain.h" />
-    <ClInclude Include="Source\Application\Stage\AnubisStage\AnubisStage.h" />
-    <ClInclude Include="Source\Engine\Object3d\LineObject3d\LineObject3d.h" />
-    <ClInclude Include="Source\Application\GameObject\Beam\ShotBeamManager.h" />
-    <ClInclude Include="Source\Application\GameObject\Beam\BeamManager.h" />
-    <ClInclude Include="Source\Engine\Object3d\BeamObject3d\BeamObject3d.h" />
-    <ClInclude Include="Source\Application\GameObject\Beam\Beam.h" />
-    <ClInclude Include="Source\Engine\ObjectManager\ObjectManager.h" />
-    <ClInclude Include="Source\Engine\PostProcessManager\PostProcessManager.h" />
-    <ClInclude Include="Source\Engine\Mesh\LineMesh\LineMesh.h" />
-    <ClInclude Include="Source\Engine\LevelEditor\LevelEditor.h" />
-    <ClInclude Include="Source\Engine\RenderTexture\RenderTexture.h" />
-    <ClInclude Include="Source\Engine\Object3d\SkyBoxObject3d\SkyboxObject3d.h" />
-    <ClInclude Include="Source\Engine\Mesh\Font\Font.h" />
-    <ClInclude Include="Source\Application\Scene\FreeTypeScene\FreeTypeScene.h" />
-    <ClInclude Include="Source\Application\Factory\SoundFactory\SoundFactory.h" />
-    <ClInclude Include="Source\Application\GameObject\UI\CurPos.h" />
-    <ClInclude Include="Source\Application\GameObject\DummyMummy\DummyMummy.h" />
-    <ClInclude Include="Source\Application\GameObject\MummyRoom\MummyRoom.h" />
-    <ClInclude Include="Source\Application\GameObject\UI\PauseScreen.h" />
-    <ClInclude Include="Source\Application\GameObject\AmenRa\AmenRa.h" />
-    <ClInclude Include="Source\Application\Stage\AmenStage\AmenStage.h" />
-    <ClInclude Include="Source\Application\GameObject\Puzzle\PuzzleObj.h" />
-    <ClInclude Include="Source\Application\GameObject\Puzzle\SlidePuzzleSystem.h" />
-    <ClInclude Include="Source\Application\GameObject\Block\Block.h" />
-    <ClInclude Include="Source\Application\Stage\MedjedStage\MedjedStage.h" />
-    <ClInclude Include="Source\Application\GameObject\PapyrusWall\PapyrusWall.h" />
-    <ClInclude Include="Source\Application\GameObject\Papyrus\Papyrus.h" />
-    <ClInclude Include="Source\Application\GameObject\Memo\MemoManager.h" />
-    <ClInclude Include="Source\Application\GameObject\Memo\Memo.h" />
-    <ClInclude Include="Source\Application\GameObject\Platform\Platform.h" />
-    <ClInclude Include="Source\Application\System\InputBind.h" />
-    <ClInclude Include="Source\Application\Stage\MummyStage\MummyStage.h" />
-    <ClInclude Include="Source\Application\GameObject\Bullet\RhythmManager.h" />
-    <ClInclude Include="Source\Application\GameObject\Mummy\Mummy.h" />
-    <ClInclude Include="Source\Application\GameObject\Player\EyePosition.h" />
-    <ClInclude Include="Source\Application\GameObject\BackGround\BackGround.h" />
-    <ClInclude Include="Source\Application\GameObject\Bullet\RhythmBullet.h" />
-    <ClInclude Include="Source\Application\GameObject\RaySprite\RaySprite.h" />
-    <ClInclude Include="Source\Application\GameObject\ItemManager\ItemManager.h" />
-    <ClInclude Include="Source\Application\GameObject\SoundManager\SoundManager.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\GoldHeart\GoldHeart.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\Crowbar\Crowbar.h" />
-    <ClInclude Include="Source\Application\GameObject\ItemSlot\ItemSlot.h" />
-    <ClInclude Include="Source\Application\GameObject\MedjedManager\MedjedManager.h" />
-    <ClInclude Include="Source\Application\Factory\ModelFactory\ModelFactory.h" />
-    <ClInclude Include="Source\Engine\FreeTypeManager\FreeTypeManager.h" />
-    <ClInclude Include="Source\Engine\Mesh\Model\SkinningModel.h" />
-    <ClInclude Include="Source\Engine\Animation\Animation.h" />
-    <ClInclude Include="Source\Engine\Animation\Bone.h" />
-    <ClInclude Include="Source\Engine\Animation\Node.h" />
-    <ClInclude Include="Source\Engine\Animation\SkinCluster.h" />
-    <ClInclude Include="Source\Engine\Object3d\AnimationObject3d\AnimationObject3d.h" />
-    <ClInclude Include="Source\Application\GameObject\Puzzle\Puzzle.h" />
-    <ClInclude Include="Source\Engine\Animation\Keyframe.h" />
-    <ClInclude Include="Source\Engine\Animation\NodeAnimation.h" />
-    <ClInclude Include="Source\Engine\Math\Quaternion\Quaternion.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\Rect.h" />
-    <ClInclude Include="Source\Application\Factory\SceneFactory\SceneFactory.h" />
-    <ClInclude Include="Source\Application\System\LightingManager.h" />
-    <ClInclude Include="Source\Engine\Input\VibrateManager.h" />
-    <ClInclude Include="Source\Engine\Lights\DirectionalLightManager.h" />
-    <ClInclude Include="Source\Engine\Lights\Light.h" />
-    <ClInclude Include="Source\Engine\Lights\PointLightManager.h" />
-    <ClInclude Include="Source\Engine\Lights\SpotLightManager.h" />
-    <ClInclude Include="Source\Engine\TimeManager\TimeManager.h" />
-    <ClInclude Include="Source\Game.h" />
-    <ClInclude Include="Source\Application\GameObject\Building\Building.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\BaseMedjed\BaseMedjed.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Medjed\Medjed.h" />
-    <ClInclude Include="Source\Application\GameObject\UI\HPIcon.h" />
-    <ClInclude Include="Source\Application\GameObject\UI\HPGauge.h" />
-    <ClInclude Include="Source\Application\GameObject\Bullet\ShotBulletManager.h" />
-    <ClInclude Include="Source\Application\GameObject\Bullet\BulletManager.h" />
-    <ClInclude Include="Source\Application\GameObject\Bullet\Bullet.h" />
-    <ClInclude Include="Source\Application\Scene\ResultScene\ResultScene.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\Enemy.h" />
-    <ClInclude Include="Source\Application\GameObject\CharacterState.h" />
-    <ClInclude Include="Source\Application\GameObject\Field\Field.h" />
-    <ClInclude Include="Source\Application\GameObject\Player\Player.h" />
-    <ClInclude Include="Source\Engine\JsonFile\JsonFile.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\Circle.h" />
-    <ClInclude Include="Source\Engine\Particle\ParticleEmitter.h" />
-    <ClInclude Include="Source\Engine\Object3d\Object3d\Object3d.h" />
-    <ClInclude Include="Source\Engine\SceneManager\SceneChange.h" />
-    <ClInclude Include="Source\Engine\Mesh\MeshCommon\VertexData.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\BlendMode.h" />
-    <ClInclude Include="Source\Application\System\Collider.h" />
-    <ClInclude Include="Source\Application\System\CollisionConfig.h" />
-    <ClInclude Include="Source\Application\System\CollisionManager.h" />
-    <ClInclude Include="Source\Engine\Math\Random\Random.h" />
-    <ClInclude Include="Source\Engine\SceneManager\SceneManager.h" />
-    <ClInclude Include="Source\Application\Scene\GameScene\GameScene.h" />
-    <ClInclude Include="Source\Engine\Mesh\ModelManager\ModelManager.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\DirectXCommon.h" />
-    <ClInclude Include="Source\Engine\hlslTypeToCpp.h" />
-    <ClInclude Include="Source\Engine\Particle\Particle.h" />
-    <ClInclude Include="Source\Engine\ButtobiEngine.h" />
-    <ClInclude Include="Source\Engine\Mesh\MeshCommon\Balloon.h" />
-    <ClInclude Include="Source\Engine\PSO\BlendState.h" />
-    <ClInclude Include="Source\Engine\Camera\Camera.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\CommandList.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\CommandQueue.h" />
-    <ClInclude Include="Source\Engine\CompileShader\CompileShader.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\CrashHandler.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\D3DResourceLeakChecker.h" />
-    <ClInclude Include="Source\Engine\Camera\DebugCamera.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\DebugError.h" />
-    <ClInclude Include="Source\Engine\ImGui\DebugUI.h" />
-    <ClInclude Include="Source\Engine\PSO\Depth.h" />
-    <ClInclude Include="Source\Engine\Mesh\Grid\DrawGrid.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\DXGIFactory.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\Fence.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\GPU.h" />
-    <ClInclude Include="Source\Engine\ImGui\ImGuiClass.h" />
-    <ClInclude Include="Source\Engine\Input\Input.h" />
-    <ClInclude Include="Source\Engine\PSO\InputLayout.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\Log.h" />
-    <ClInclude Include="Source\Engine\Surface\MaterialData.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\AABB.h" />
-    <ClInclude Include="Source\Engine\Math\Collision\Collision.h" />
-    <ClInclude Include="Source\Engine\Math\CoordinateTransform\CoordinateTransform.h" />
-    <ClInclude Include="Source\Engine\Math\Cotangent\cotangent.h" />
-    <ClInclude Include="Source\Engine\Math\Easing\Easing.h" />
-    <ClInclude Include="Source\Engine\Math\Lerp\Lerp.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\Line.h" />
-    <ClInclude Include="Source\Engine\Math\Matrix\MakeMatrix.h" />
-    <ClInclude Include="Source\Engine\Math\Matrix\Matrix3x3.h" />
-    <ClInclude Include="Source\Engine\Math\Matrix\Matrix4x4.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\Pendulum.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\Plane.h" />
-    <ClInclude Include="Source\Engine\Math\Ray.h" />
-    <ClInclude Include="Source\Engine\Math\Segment.h" />
-    <ClInclude Include="Source\Engine\Math\Project.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\Sphere.h" />
-    <ClInclude Include="Source\Engine\Math\SphericalCoordinate\SphericalCoordinate.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\Transform.h" />
-    <ClInclude Include="Source\Engine\Math\Structs\Triangle.h" />
-    <ClInclude Include="Source\Engine\Math\Vector\Vector2.h" />
-    <ClInclude Include="Source\Engine\Math\Vector\Vector3.h" />
-    <ClInclude Include="Source\Engine\Math\Vector\Vector4.h" />
-    <ClInclude Include="Source\Engine\Math\WorldTransform\WorldTransform.h" />
-    <ClInclude Include="Source\Engine\Mesh\Model\Model.h" />
-    <ClInclude Include="Source\Engine\Mesh\Model\ModelData.h" />
-    <ClInclude Include="Source\Engine\PSO\PSO.h" />
-    <ClInclude Include="Source\Engine\PSO\RasterizerState.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\RenderTargetView.h" />
-    <ClInclude Include="Source\Engine\PSO\RootSignature.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\ScissorRect.h" />
-    <ClInclude Include="Source\Engine\Sound\Sound.h" />
-    <ClInclude Include="Source\Engine\Mesh\Sprite\Sprite.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\SwapChain.h" />
-    <ClInclude Include="Source\Engine\Math\Matrix\TransformationMatrix.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\TransitionBarrier.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\Viewport.h" />
-    <ClInclude Include="Source\Engine\Mesh\MeshCommon\Wave.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\Window.h" />
-    <ClInclude Include="Source\Engine\DirectXCommon\StringUtility.h" />
-    <ClInclude Include="Source\Engine\Mesh\Sprite\SpriteCommon.h" />
-    <ClInclude Include="Source\Engine\Surface\Texture.h" />
-    <ClInclude Include="Source\Engine\Camera\SpriteCamera.h" />
-    <ClInclude Include="Source\Application\GameObject\World\World.h" />
-    <ClInclude Include="Source\Application\Scene\TitleScene\TitleScene.h" />
-    <ClInclude Include="Source\Application\GameObject\UI\UIManager.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\SunMedal\SunMedal.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\SunRod\SunRod.h" />
-    <ClInclude Include="Source\Application\GameObject\TransformAni\TransformAni.h" />
-    <ClInclude Include="Source\Application\GameObject\Water\Water.h" />
-    <ClInclude Include="Source\Application\Stage\WaterStage\WaterStage.h" />
-    <ClInclude Include="Source\Application\Stage\Stage.h" />
-    <ClInclude Include="Source\Application\Factory\TextureFactory\TextureFactory.h" />
-    <ClInclude Include="Source\Engine\FreeTypeManager\Text.h" />
-    <ClInclude Include="Source\Application\StageManager\StageManager.h" />
-    <ClInclude Include="Source\Engine\DescriptorHeap\CbvSrvUavDescriptorHeap\CbvSrvUavDescriptorHeap.h" />
-    <ClInclude Include="Source\Application\GameObject\Thoth\Thoth.h" />
-    <ClInclude Include="Source\Engine\ResourceManager\ResourceManager.h" />
-    <ClInclude Include="Source\Engine\DepthTexture\DepthTexture.h" />
-    <ClInclude Include="Source\Application\GameObject\MeltBlockMap\MeltBlockMap.h" />
-    <ClInclude Include="Source\Application\Stage\BastetStage\BastetStage.h" />
-    <ClInclude Include="Source\Application\GameObject\Bastet\Bastet.h" />
-    <ClInclude Include="Source\Application\GameObject\PianoBlockMap\PianoBlockMap.h" />
-    <ClInclude Include="Source\Engine\Particle\GPUParticle.h" />
-    <ClInclude Include="Source\Engine\Particle\GPUParticleEmitter\GPUParticleEmitter.h" />
-    <ClInclude Include="Source\Engine\Particle\ParticleStruct.h" />
-    <ClInclude Include="Source\Engine\Mesh\MeshCommon\Melt.h" />
-    <ClInclude Include="Source\ColliderObject\ColliderObject.h" />
-    <ClInclude Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\Glass\Glass.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\Scarab\Scarab.h" />
-    <ClInclude Include="Source\Application\Stage\InformationStage\InformationStage.h" />
-    <ClInclude Include="Source\Application\GameObject\InformationRoom\InformationRoom.h" />
-    <ClInclude Include="Source\Application\GameObject\Gate\Gate.h" />
-    <ClInclude Include="Source\Application\GameObject\GateSensor\GateSensor.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\Ticket\Ticket.h" />
-    <ClInclude Include="Source\Application\GameObject\UI\PasswordText\PasswordText.h" />
-    <ClInclude Include="Source\Engine\FreeTypeManager\GlyphRun.h" />
-    <ClInclude Include="Source\Engine\EyeCatch\EyeCatch.h" />
-    <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryScene.h" />
-    <ClInclude Include="Source\Application\GameObject\UI\Skip\Skip.h" />
-    <ClInclude Include="Source\Application\Scene\SecondStoryScene\SecondStoryScene.h" />
-    <ClInclude Include="Source\Application\System\TreeGenerator\TreeGenerator.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\FirstMedjed\FirstMedjed.h" />
-    <ClInclude Include="Source\Application\System\FlagManager\FlagManager.h" />
-    <ClInclude Include="Source\Application\Stage\AmenEasyStage\AmenEasyStage.h" />
-    <ClInclude Include="Source\Application\Stage\DebugStage\DebugStage.h" />
-    <ClInclude Include="Source\Application\GameObject\Network\Network.h" />
-    <ClInclude Include="Source\Engine\CommandListManager\CommandListManager.h" />
-    <ClInclude Include="Source\Engine\Device\Device.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\ShotEnemy\ShotEnemy.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\RoundEnemy\RoundEnemy.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\BeamEnemy\BeamEnemy.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\AppearEnemy\AppearEnemy.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\AlphaWalkEnemy\AlphaWalkEnemy.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\IdleEnemy\IdleEnemy.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\IEnemy\IEnemy.h" />
-    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\ExitEnemy\ExitEnemy.h" />
-    <ClInclude Include="Source\Application\GameObject\TicketMac\TicketMac.h" />
-    <ClInclude Include="Source\Application\System\VoiceSystem\VoiceSystem.h" />
-    <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryOne\FirstStoryOne.h" />
-    <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.h" />
-    <ClInclude Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.h" />
+    <ClInclude Include="Source\Engine\Math\Structs\AABB.h">
+      <Filter>Engine\Math\Struct\AABB</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\AlphaWalkEnemy\AlphaWalkEnemy.h">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\AlphaWalkEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\AmenEasyStage\AmenEasyStage.h">
+      <Filter>Application\Stage\AmenEasyStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\AmenRa\AmenRa.h">
+      <Filter>Application\GameObject\Character\AmenRa</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\AmenStage\AmenStage.h">
+      <Filter>Application\Stage\AmenStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\AnubisBlockMap\AnubisBlockMap.h">
+      <Filter>Application\GameObject\BlockMap\AnubisBlockMap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\AnubisStage\AnubisStage.h">
+      <Filter>Application\Stage\AnubisStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\AppearEnemy\AppearEnemy.h">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\AppearEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DescriptorHeap\BaseDescriptor\BaseDescriptor.h">
+      <Filter>Engine\DirectXCommon\Descriptor\BaseDescriptor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\SceneManager\BaseScene\BaseScene.h">
+      <Filter>Engine\Scene\BaseScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Bastet\Bastet.h">
+      <Filter>Application\GameObject\Character\Bastet</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Object3d\AnimationObject3d\AnimationObject3d.h">
+      <Filter>Engine\Object3d\AnimationObject3d</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\BaseMedjed\BaseMedjed.h">
+      <Filter>Application\GameObject\Character\Medjed\BaseMedjed</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\BastetStage\BastetStage.h">
+      <Filter>Application\Stage\BastetStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Beam\Beam.h">
+      <Filter>Application\GameObject\Beam</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\BeamEnemy\BeamEnemy.h">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\BeamEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Beam\BeamManager.h">
+      <Filter>Application\System\BeamManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Block\Block.h">
+      <Filter>Application\GameObject\BackGround\Block</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Building\Building.h">
+      <Filter>Application\GameObject\BackGround\Building</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Bullet\Bullet.h">
+      <Filter>Application\GameObject\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Object3d\BeamObject3d\BeamObject3d.h">
+      <Filter>Engine\Object3d\BeamObject3d</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Animation\Bone.h">
+      <Filter>Engine\Animation\Bone</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Bullet\BulletManager.h">
+      <Filter>Application\System\BulletManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Structs\Circle.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Water\Water.h">
+      <Filter>Application\GameObject\BackGround\Water</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\BlendMode.h">
+      <Filter>Engine\DirectXCommon\Blend</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\PSO\BlendState.h">
+      <Filter>Engine\DirectXCommon\Blend</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DescriptorHeap\CbvSrvUavDescriptorHeap\CbvSrvUavDescriptorHeap.h">
+      <Filter>Engine\DirectXCommon\Descriptor\CbvSrvUavDescriptorHeap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\System\Collider.h">
+      <Filter>Application\System\Collider</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\UI\ButtonSprite\ButtonSprite.h">
+      <Filter>Application\GameObject\UI\ButtonSprite</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Collision\Collision.h">
+      <Filter>Engine\Math\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\System\CollisionManager.h">
+      <Filter>Application\System\Collider\CollisionManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\CommandList.h">
+      <Filter>Engine\DirectXCommon\CommandList</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\System\CollisionConfig.h">
+      <Filter>Application\System\Collider\CollisionConfig</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\CommandListManager\CommandListManager.h">
+      <Filter>Engine\DirectXCommon\CommandList\CommandListManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\CommandQueue.h">
+      <Filter>Engine\DirectXCommon\CommandQueue</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\UI\CurPos.h">
+      <Filter>Application\GameObject\UI\CurPos</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\CompileShader\CompileShader.h">
+      <Filter>Engine\DirectXCommon\CompileShader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Cotangent\cotangent.h">
+      <Filter>Engine\Math\Struct\Cotangent</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\ComputeShaderPSO\ComputeShaderPSO.h">
+      <Filter>Engine\DirectXCommon\PSO\ComputeShaderPSO</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\CoordinateTransform\CoordinateTransform.h">
+      <Filter>Engine\Math\CoordinateTransform</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\DebugError.h">
+      <Filter>Engine\DebugSystem\DebugError</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Camera\Camera.h">
+      <Filter>Engine\Camera\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Camera\DebugCamera.h">
+      <Filter>Engine\Camera\DebugCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.h">
+      <Filter>Application\Stage\DebugAnubisStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\DebugStage\DebugStage.h">
+      <Filter>Application\Stage\DebugStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\ImGui\DebugUI.h">
+      <Filter>Engine\DebugSystem\DebugUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\PSO\Depth.h">
+      <Filter>Engine\DirectXCommon\Depth</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DepthTexture\DepthTexture.h">
+      <Filter>Engine\DirectXCommon\DepthTexture</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\Crowbar\Crowbar.h">
+      <Filter>Application\GameObject\Item\Crowbar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DescriptorHeap\DescriptorHandle\DescriptorHandle.h">
+      <Filter>Engine\DirectXCommon\Descriptor\DescriptorHandle</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Device\Device.h">
+      <Filter>Engine\DirectXCommon\Device</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\DirectXCommon.h">
+      <Filter>Engine\DirectXCommon</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\Grid\DrawGrid.h">
+      <Filter>Engine\Mesh\DrawGrid</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Lights\DirectionalLightManager.h">
+      <Filter>Engine\LightManager\DirectionalLightManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Easing\Easing.h">
+      <Filter>Engine\Math\Easing</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DescriptorHeap\DsvDescriptorHeap\DsvDescriptorHeap.h">
+      <Filter>Engine\DirectXCommon\Descriptor\DsvDescriptorHeap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\DXGIFactory.h">
+      <Filter>Engine\DirectXCommon\DXGIGactory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\ExitEnemy\ExitEnemy.h">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\ExitEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\EyeCatch\EyeCatch.h">
+      <Filter>Engine\EyeCatch</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\Enemy.h">
+      <Filter>Application\GameObject\Character\Enemy\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Player\EyePosition.h">
+      <Filter>Application\GameObject\Character\Player\EyePosition</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\Fence.h">
+      <Filter>Engine\DirectXCommon\Fence</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Field\Field.h">
+      <Filter>Application\GameObject\BackGround\Field</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\FirstMedjed\FirstMedjed.h">
+      <Filter>Application\GameObject\Character\Medjed\FirstMedjed</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryOne\FirstStoryOne.h">
+      <Filter>Application\GameObject\FirstStory\FirstStoryOne</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.h">
+      <Filter>Application\GameObject\FirstStory\FirstStoryZero</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryScene.h">
+      <Filter>Application\Scene\FirstStoryScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\System\FlagManager\FlagManager.h">
+      <Filter>Application\System\FlagManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Fountain\Fountain.h">
+      <Filter>Application\GameObject\BackGround\Fountain</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\FreeTypeManager\FreeTypeManager.h">
+      <Filter>Engine\Text\FreeTypeManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Scene\FreeTypeScene\FreeTypeScene.h">
+      <Filter>Application\Scene\FreeTypeScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Game.h">
+      <Filter>Application\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\DummyMummy\DummyMummy.h">
+      <Filter>Application\GameObject\Character\Mummy\DummyMummy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Scene\GameScene\GameScene.h">
+      <Filter>Application\Scene\GameScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Gate\Gate.h">
+      <Filter>Application\GameObject\BackGround\Gate</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\GateSensor\GateSensor.h">
+      <Filter>Application\GameObject\BackGround\GateSensor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\Glass\Glass.h">
+      <Filter>Application\GameObject\Item\Glass</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\GoldHeart\GoldHeart.h">
+      <Filter>Application\GameObject\Item\GoldHeart</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\GPU.h">
+      <Filter>Engine\DirectXCommon\GPU</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Particle\GPUParticle.h">
+      <Filter>Engine\Particle\GPUParticle</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Particle\GPUParticleEmitter\GPUParticleEmitter.h">
+      <Filter>Engine\Particle\GPUParticleEmitter</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\UI\HPGauge.h">
+      <Filter>Application\GameObject\UI\HP\HPGauge</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\UI\HPIcon.h">
+      <Filter>Application\GameObject\UI\HP\HPIcon</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\IdleEnemy\IdleEnemy.h">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\IdelEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\ImGui\ImGuiClass.h">
+      <Filter>Engine\DebugSystem\ImGuiClass</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\IEnemy\IEnemy.h">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\IEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Input\Input.h">
+      <Filter>Engine\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\InformationRoom\InformationRoom.h">
+      <Filter>Application\GameObject\BackGround\InformationRoom</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\InformationStage\InformationStage.h">
+      <Filter>Application\Stage\InformationStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\System\InputBind.h">
+      <Filter>Application\System\InputBind</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\PSO\InputLayout.h">
+      <Filter>Engine\DirectXCommon\InputLayout</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\Item.h">
+      <Filter>Application\GameObject\Item\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\ItemSlot\ItemSlot.h">
+      <Filter>Application\System\ItemSlot</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\ItemManager\ItemManager.h">
+      <Filter>Application\System\ItemManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\JsonFile\JsonFile.h">
+      <Filter>Engine\JsonFile</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\FreeTypeManager\GlyphRun.h">
+      <Filter>Engine\Text\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Lerp\Lerp.h">
+      <Filter>Engine\Math\Easing\Lerp</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\LevelEditor\LevelEditor.h">
+      <Filter>Engine\LevelEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\LevelData\LevelData.h">
+      <Filter>Engine\LevelEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\System\LightingManager.h">
+      <Filter>Application\System\LightingManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Lights\Light.h">
+      <Filter>Engine\LightManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Structs\Line.h">
+      <Filter>Engine\Math\Struct\Line</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\LineMesh\LineMesh.h">
+      <Filter>Engine\Mesh\LineMesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Object3d\LineObject3d\LineObject3d.h">
+      <Filter>Engine\Object3d\LineObject3d</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\Log.h">
+      <Filter>Engine\DebugSystem\Log</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Matrix\MakeMatrix.h">
+      <Filter>Engine\Math\MakeMatrix</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Surface\MaterialData.h">
+      <Filter>Engine\MaterialData</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Matrix\Matrix3x3.h">
+      <Filter>Engine\Math\Struct\Matrix\Matrix3x3</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Matrix\Matrix4x4.h">
+      <Filter>Engine\Math\Struct\Matrix\Matrix4x4</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Medjed\Medjed.h">
+      <Filter>Application\GameObject\Character\Medjed\Medjed</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\MedjedManager\MedjedManager.h">
+      <Filter>Application\System\MedjedManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\MedjedStage\MedjedStage.h">
+      <Filter>Application\Stage\MedjedStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\MeltBlockMap\MeltBlockMap.h">
+      <Filter>Application\GameObject\BlockMap\MeltBlockMap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Memo\Memo.h">
+      <Filter>Application\GameObject\Memo</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\MeltStage\MeltStage.h">
+      <Filter>Application\Stage\MeltStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Memo\MemoManager.h">
+      <Filter>Application\System\MemoManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\Model\ModelData.h">
+      <Filter>Engine\Mesh\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\BlockMap\BlockMap.h">
+      <Filter>Application\GameObject\BlockMap\BlockMap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\ButtobiEngine.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Factory\ModelFactory\ModelFactory.h">
+      <Filter>Application\Factory\ModelFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\ModelManager\ModelManager.h">
+      <Filter>Engine\Mesh\ModelManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\MummyRoom\MummyRoom.h">
+      <Filter>Application\GameObject\BackGround\MummyRoom</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Network\Network.h">
+      <Filter>Application\GameObject\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\MummyStage\MummyStage.h">
+      <Filter>Application\Stage\MummyStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Object3d\Object3d\Object3d.h">
+      <Filter>Engine\Object3d\Object3d</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\ObjectManager\ObjectCommandBase.h">
+      <Filter>Engine\Object3d\ObjectCommand\ObjectCommandBase</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Mummy\Mummy.h">
+      <Filter>Application\GameObject\Character\Mummy\Mummy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\BackGround\BackGround.h">
+      <Filter>Application\GameObject\BackGround\BackGround</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\CharacterState.h">
+      <Filter>Application\GameObject\Character</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\ObjectManager\ObjectCommandManager.h">
+      <Filter>Engine\Object3d\ObjectCommand\ObjectCommandManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\ObjectManager\ObjectManager.h">
+      <Filter>Engine\Object3d\ObjectManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Papyrus\Papyrus.h">
+      <Filter>Application\GameObject\Papyrus</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Particle\Particle.h">
+      <Filter>Engine\Particle\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\PapyrusWall\PapyrusWall.h">
+      <Filter>Application\GameObject\BackGround\PapyrusWall</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Particle\ParticleEmitter.h">
+      <Filter>Engine\Particle\ParticleEmitter</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Particle\ParticleStruct.h">
+      <Filter>Engine\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\UI\PasswordText\PasswordText.h">
+      <Filter>Application\GameObject\UI\PasswordText</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\UI\PauseScreen.h">
+      <Filter>Application\GameObject\UI\PauseScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\PianoBlockMap\PianoBlockMap.h">
+      <Filter>Application\GameObject\BlockMap\PianoBlockMap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Player\Player.h">
+      <Filter>Application\GameObject\Character\Player\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Platform\Platform.h">
+      <Filter>Application\GameObject\Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Lights\PointLightManager.h">
+      <Filter>Engine\LightManager\PointLightManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\PostEffectMaterial\PostEffectMaterial.h">
+      <Filter>Engine\DirectXCommon\PostEffect\PostEffectMaterial</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\PostProcessManager\PostProcessManager.h">
+      <Filter>Engine\DirectXCommon\PostEffect\PostProcessManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\Primitive\Primitive.h">
+      <Filter>Engine\Mesh\Primitive</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\PrimitiveFactory\PrimitiveFactory.h">
+      <Filter>Engine\Mesh\PrimitiveFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\PSO\PSO.h">
+      <Filter>Engine\DirectXCommon\PSO\PSO</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Puzzle\Puzzle.h">
+      <Filter>Application\GameObject\Puzzle</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Puzzle\PuzzleObj.h">
+      <Filter>Application\GameObject\PuzzleObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Structs\Plane.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Structs\Pendulum.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Matrix\CameraMatrix.h">
+      <Filter>Engine\Math\Struct\Matrix</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\MeshCommon\Balloon.h">
+      <Filter>Engine\ShaderStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\MeshCommon\Melt.h">
+      <Filter>Engine\ShaderStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Quaternion\Quaternion.h">
+      <Filter>Engine\Math\Struct\Quaternion</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\PSO\RasterizerState.h">
+      <Filter>Engine\DirectXCommon\RasterizerState</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\RaySprite\RaySprite.h">
+      <Filter>Application\GameObject\UI\RaySprite</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\RenderTargetView.h">
+      <Filter>Engine\DirectXCommon\RenderTargetView</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\RenderTexture\RenderTexture.h">
+      <Filter>Engine\DirectXCommon\RenderTexture</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\ResourceManager\ResourceManager.h">
+      <Filter>Engine\DirectXCommon\ResourceManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\ResultMedjed\ResultMedjed.h">
+      <Filter>Application\GameObject\Character\Medjed\ResultMedjed</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Scene\ResultScene\ResultScene.h">
+      <Filter>Application\Scene\ResultScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Bullet\RhythmBullet.h">
+      <Filter>Application\GameObject\RhythmBullet</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Bullet\RhythmManager.h">
+      <Filter>Application\System\RhythmManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Structs\Rect.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\PSO\RootSignature.h">
+      <Filter>Engine\DirectXCommon\RootSignature</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Animation\Animation.h">
+      <Filter>Engine\Animation\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DescriptorHeap\RtvDescriptorHeap\RtvDescriptorHeap.h">
+      <Filter>Engine\DirectXCommon\Descriptor\RtvDescriptorHeap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\RoundEnemy\RoundEnemy.h">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\RoundEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\Scarab\Scarab.h">
+      <Filter>Application\GameObject\Item\Scarab</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Factory\SceneFactory\SceneFactory.h">
+      <Filter>Application\Factory\SceneFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\SceneManager\SceneChange.h">
+      <Filter>Engine\Scene\SceneChange</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\SceneManager\SceneManager.h">
+      <Filter>Engine\Scene\SceneManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\ScissorRect.h">
+      <Filter>Engine\DirectXCommon\ScisscorRect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Scene\SecondStoryScene\SecondStoryScene.h">
+      <Filter>Application\Scene\SecondStoryScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Beam\ShotBeamManager.h">
+      <Filter>Application\System\ShotBeamManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Bullet\ShotBulletManager.h">
+      <Filter>Application\System\ShotBulletManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Medjed\Enemy\ShotEnemy\ShotEnemy.h">
+      <Filter>Application\GameObject\Character\Enemy\IEnemy\ShotEnemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Animation\SkinCluster.h">
+      <Filter>Engine\Animation\SkinCluster</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\Model\SkinningModel.h">
+      <Filter>Engine\Mesh\Model\SkinningModel</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Object3d\SkyBoxObject3d\SkyboxObject3d.h">
+      <Filter>Engine\Object3d\SkyboxObject3d</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Puzzle\SlidePuzzleSystem.h">
+      <Filter>Application\System\SlidePuzzleSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\UI\Skip\Skip.h">
+      <Filter>Application\GameObject\UI\Skip</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\SolarDisc\SolarDisc.h">
+      <Filter>Application\GameObject\Item\SolarDisc</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Sound\Sound.h">
+      <Filter>Engine\Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Factory\SoundFactory\SoundFactory.h">
+      <Filter>Application\Factory\SoundFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\SoundManager\SoundManager.h">
+      <Filter>Application\System\SoundManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\SphericalCoordinate\SphericalCoordinate.h">
+      <Filter>Engine\Math\Struct\SphericalCoordinate</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Lights\SpotLightManager.h">
+      <Filter>Engine\LightManager\SpotLightManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\Sprite\Sprite.h">
+      <Filter>Engine\Mesh\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Camera\SpriteCamera.h">
+      <Filter>Engine\Camera\SpriteCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\Sprite\SpriteCommon.h">
+      <Filter>Engine\Mesh\SpriteCommon</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\Stage.h">
+      <Filter>Application\Stage\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\StageChangeTrigger\StageChangeTrigger.h">
+      <Filter>Application\GameObject\StageChangeTrigger</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\StageManager\StageManager.h">
+      <Filter>Application\System\StageManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\StringUtility.h">
+      <Filter>Engine\DebugSystem\StringUtility</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\Model\Model.h">
+      <Filter>Engine\Mesh\Model\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Random\Random.h">
+      <Filter>Engine\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\hlslTypeToCpp.h">
+      <Filter>Engine\ShaderStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Segment.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Structs\Sphere.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\SunMedal\SunMedal.h">
+      <Filter>Application\GameObject\Item\SumMedal</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\SunRod\SunRod.h">
+      <Filter>Application\GameObject\Item\SunRod</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\SwapChain.h">
+      <Filter>Engine\DirectXCommon\SwapChain</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\FreeTypeManager\Text.h">
+      <Filter>Engine\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Surface\Texture.h">
+      <Filter>Engine\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Factory\TextureFactory\TextureFactory.h">
+      <Filter>Application\Factory\TextureFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Thoth\Thoth.h">
+      <Filter>Application\GameObject\Character\Thoth</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\Item\Ticket\Ticket.h">
+      <Filter>Application\GameObject\Item\Ticket</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\TicketMac\TicketMac.h">
+      <Filter>Application\GameObject\TicketMac</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\TimeManager\TimeManager.h">
+      <Filter>Engine\TimeManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Scene\TitleScene\TitleScene.h">
+      <Filter>Application\Scene\TitleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\TransformAni\TransformAni.h">
+      <Filter>Application\System\TransformAni</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\TransitionBarrier.h">
+      <Filter>Engine\DirectXCommon\TransitionBarrier</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\System\TreeGenerator\TreeGenerator.h">
+      <Filter>Application\System\TreeGenerator</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\UI\UIManager.h">
+      <Filter>Application\System\UIManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Vector\Vector3.h">
+      <Filter>Engine\Math\Struct\Vector\Vector3</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Vector\Vector2.h">
+      <Filter>Engine\Math\Struct\Vector\Vector2</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Vector\Vector4.h">
+      <Filter>Engine\Math\Struct\Vector\Vector4</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\Viewport.h">
+      <Filter>Engine\DirectXCommon\Viewport</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Input\VibrateManager.h">
+      <Filter>Engine\VibrateManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\System\VoiceSystem\VoiceSystem.h">
+      <Filter>Application\System\VoiceSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\Stage\WaterStage\WaterStage.h">
+      <Filter>Application\Stage\WaterStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\Window.h">
+      <Filter>Engine\DirectXCommon\Window</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\WorldTransform\WorldTransform.h">
+      <Filter>Engine\Math\WorldTransform</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Application\GameObject\World\World.h">
+      <Filter>Application\GameObject\BackGround\World</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\MeshCommon\VertexData.h">
+      <Filter>Engine\Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Matrix\TransformationMatrix.h">
+      <Filter>Engine\Math\Struct\Matrix</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Structs\Transform.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Structs\Triangle.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\MeshCommon\Wave.h">
+      <Filter>Engine\ShaderStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Math\Ray.h">
+      <Filter>Engine\Math\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Animation\Keyframe.h">
+      <Filter>Engine\Animation\Node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Animation\NodeAnimation.h">
+      <Filter>Engine\Animation\Node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Animation\Node.h">
+      <Filter>Engine\Animation\Bone</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\CrashHandler.h">
+      <Filter>Engine\DebugSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\DirectXCommon\D3DResourceLeakChecker.h">
+      <Filter>Engine\DebugSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Mesh\Font\Font.h">
+      <Filter>Engine\Text\Font</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="Resources\numbers.png" />
-    <Image Include="Resources\player.png" />
-    <Image Include="Resources\uvChecker.png" />
-    <Image Include="Resources\white1x1.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Font Include="Resource\Fonts\NotoSansEgyptianHieroglyphs-Regular.ttf" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resource\JsonFiles\Boss.json" />
-    <None Include="Resource\JsonFiles\config.json" />
-    <None Include="Resource\JsonFiles\memo.json" />
-    <None Include="Resource\JsonFiles\notes.json" />
-    <None Include="Resource\shader\Hlsli\BalloonData.hlsli" />
-    <None Include="Resource\shader\Hlsli\WaveData.hlsli" />
-    <None Include="Resource\shader\Hlsli\Random.hlsli" />
-    <None Include="Resource\shader\Hlsli\Dissolve.hlsli" />
-    <None Include="Resource\shader\Hlsli\Object3dCommon.hlsli" />
-    <None Include="Resource\shader\Hlsli\Melt.hlsli" />
-    <None Include="Resource\JsonFiles\AmenEasyStage_objectEditor.json" />
+    <Filter Include="Engine">
+      <UniqueIdentifier>{4cf8596f-f5e6-4ac9-af5e-174e892c28dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Animation">
+      <UniqueIdentifier>{3935d570-6734-42ba-97cf-165c8f189945}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Camera">
+      <UniqueIdentifier>{5dc5f526-67c3-4656-8f20-d0d8fa47bcc2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application">
+      <UniqueIdentifier>{43904613-9674-4696-bd6b-cd58ec81299f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Scene">
+      <UniqueIdentifier>{bb80fc65-5191-4c42-8368-0c080cc97d98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage">
+      <UniqueIdentifier>{71681db8-ee4e-428e-b262-5bac4e6a4c61}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\AmenEasyStage">
+      <UniqueIdentifier>{f8036a1e-da7d-4fa0-b4f1-91fd248bca7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\AmenStage">
+      <UniqueIdentifier>{5551233b-9723-4427-acf5-511944eed3a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\AnubisStage">
+      <UniqueIdentifier>{25dd4885-2d8e-43e4-8a38-5a6bcc0e89ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\BastetStage">
+      <UniqueIdentifier>{db11906d-b6dc-4516-8f1a-a5c9befbfc9d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject">
+      <UniqueIdentifier>{5db5c873-ba50-45b4-9e7b-e5aa7052005f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BlockMap">
+      <UniqueIdentifier>{872de2d6-7939-4c64-be67-42120667ab4e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BlockMap\AnubisBlockMap">
+      <UniqueIdentifier>{b3b5686f-7873-4b00-8d03-218cef7895ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround">
+      <UniqueIdentifier>{ea4d5180-612e-4f81-9ea0-9b187427e31d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Beam">
+      <UniqueIdentifier>{1b970a08-e8e0-48f0-a253-c1a4f9bf6af5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Bullet">
+      <UniqueIdentifier>{d91abe0c-5681-4351-88ce-0dbb31ba9312}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI">
+      <UniqueIdentifier>{a81d308a-868c-4e34-ae1f-d654fa1d0d0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\ButtonSprite">
+      <UniqueIdentifier>{5fe09204-77d2-47a6-a426-2f425dbc3eb0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\CurPos">
+      <UniqueIdentifier>{516a2daa-39a1-420b-9180-13187d02b53d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math">
+      <UniqueIdentifier>{a4a66e4c-a9df-4d1a-a3bd-cf7196f5ed09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Collision">
+      <UniqueIdentifier>{e50688db-fd65-42a5-857b-1cf7a52469fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d">
+      <UniqueIdentifier>{861b50e7-213e-4f7f-a1cb-337900368fee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\BeamObject3d">
+      <UniqueIdentifier>{c122cc6e-43a3-4e31-9bc0-cf5bde935a5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\AnimationObject3d">
+      <UniqueIdentifier>{db925cac-2122-4d72-a10e-f90e9fceb3c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\CoordinateTransform">
+      <UniqueIdentifier>{5ee381de-4586-4b07-8c4d-e0ae7d742238}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Camera\Camera">
+      <UniqueIdentifier>{5a9624ea-83ea-406f-a159-96fc79c9ee79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Camera\DebugCamera">
+      <UniqueIdentifier>{0366b055-6b57-4d08-9e04-a912241d6a51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\DebugAnubisStage">
+      <UniqueIdentifier>{ab668a87-83af-4773-86fb-a0ec4d6d09ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\DebugStage">
+      <UniqueIdentifier>{3914168b-b65c-4991-a22d-249faf7e916a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\LightManager">
+      <UniqueIdentifier>{55cf27a5-8d59-4c08-936c-ea41159c572a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\LightManager\DirectionalLightManager">
+      <UniqueIdentifier>{f451219f-cf44-4f68-8bc7-2c2b2038330b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon">
+      <UniqueIdentifier>{6bf54157-2c60-4c61-b3f9-5738b7aba730}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item">
+      <UniqueIdentifier>{10f903ea-d5d1-4788-ab41-4d0d060c0756}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\Crowbar">
+      <UniqueIdentifier>{48f9a1e6-68fa-42a5-8e3a-d9d3aa474a20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\EyeCatch">
+      <UniqueIdentifier>{66c8170d-f837-4376-9a46-8400873ba2e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Easing">
+      <UniqueIdentifier>{80c9792f-9ad1-4d76-ac6d-132d6ed6e25d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Device">
+      <UniqueIdentifier>{6886a13c-5695-489e-8e1a-5a848b0eacd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\DepthTexture">
+      <UniqueIdentifier>{92551ec8-d805-4464-b677-c4da412b94e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Depth">
+      <UniqueIdentifier>{cbbc3ce2-991e-425e-b6c6-1641ec493bf0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\CompileShader">
+      <UniqueIdentifier>{cf85399f-95e5-4435-bf0c-bd26ac7f8fa9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\CommandQueue">
+      <UniqueIdentifier>{c1c67506-d0be-48d3-8cd9-879404a04544}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\CommandList">
+      <UniqueIdentifier>{fc5cc459-737d-4ece-b42d-939f60687057}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\CommandList\CommandListManager">
+      <UniqueIdentifier>{60e6e500-0e5d-4d2f-826b-b41e5f970614}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Blend">
+      <UniqueIdentifier>{0029fcd3-df5d-4d2e-a417-b81815379bfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\DXGIGactory">
+      <UniqueIdentifier>{12fb3ae9-84b8-452e-958c-f7d6a2051089}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Fence">
+      <UniqueIdentifier>{ec825893-fe0b-4c54-985b-6df65979d103}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Animation\Bone">
+      <UniqueIdentifier>{cceae97a-9fec-4e06-a104-0816a533262d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Descriptor">
+      <UniqueIdentifier>{4701a9a6-21e8-4b64-b9ec-025d58e50ca7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Descriptor\BaseDescriptor">
+      <UniqueIdentifier>{a9c24fd7-020a-4bb7-aa67-8af750d32b6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Descriptor\CbvSrvUavDescriptorHeap">
+      <UniqueIdentifier>{a1035c8a-4ff3-4f42-8713-db0c4a9ed66a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Descriptor\DsvDescriptorHeap">
+      <UniqueIdentifier>{bf2d1b2c-912d-4f4f-b513-8b420074abf9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Descriptor\DescriptorHandle">
+      <UniqueIdentifier>{efc8aedf-cd27-4a0e-b750-eb38aa227559}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\PSO">
+      <UniqueIdentifier>{a0bf2c0c-10b1-4bf9-afa5-4e7801ebf8fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\PSO\ComputeShaderPSO">
+      <UniqueIdentifier>{b0e6d2f1-069d-46e2-97ab-2899f36b4b01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Scene\FreeTypeScene">
+      <UniqueIdentifier>{84644eb2-ca16-4da1-abde-016df64eb66c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Scene\GameScene">
+      <UniqueIdentifier>{b40935b9-aa44-40e6-9b88-cf9ab0ae4db4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Scene\FirstStoryScene">
+      <UniqueIdentifier>{3cadc127-5667-4860-a7dd-f04c57edf365}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Particle">
+      <UniqueIdentifier>{80413265-b451-4289-b1f3-b3634d0bf077}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Particle\GPUParticle">
+      <UniqueIdentifier>{8ea279a7-ed84-425a-b058-9f7414cf9e84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Particle\GPUParticleEmitter">
+      <UniqueIdentifier>{e38c390e-a5eb-4408-b54e-7cbf9443f6f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System">
+      <UniqueIdentifier>{489c479f-b882-474d-8ca3-f6e58bc56756}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\FlagManager">
+      <UniqueIdentifier>{ba5f214c-cf79-4fcb-a5a9-50511c56c33b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\FirstStory">
+      <UniqueIdentifier>{bc2185a7-6204-424e-8bb6-fc2ee3ad01a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\FirstStory\FirstStoryOne">
+      <UniqueIdentifier>{eff2891a-98eb-4574-bbfe-13f44f2dc77f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\FirstStory\FirstStoryZero">
+      <UniqueIdentifier>{c1987241-ebf2-4b80-923c-dfe68a29809c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\HP">
+      <UniqueIdentifier>{a5913052-395b-4c00-a2e0-f2a930116b29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\HP\HPIcon">
+      <UniqueIdentifier>{886b2ddf-d3c2-45e7-809e-5e3ccee8ae3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\HP\HPGauge">
+      <UniqueIdentifier>{c11bd9e5-2599-48d2-b8ad-310f47501291}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\GoldHeart">
+      <UniqueIdentifier>{8763369a-3834-4aaf-ac96-972d447b531d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\Glass">
+      <UniqueIdentifier>{a0530eb4-f953-4531-b074-c19b749879c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\InputBind">
+      <UniqueIdentifier>{2bd642e8-8b1d-4a39-88c8-77911eed5f74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\InformationStage">
+      <UniqueIdentifier>{37f4758b-87de-42c4-81c9-a6e14b9bc6c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Input">
+      <UniqueIdentifier>{5f083db6-acca-427e-8d2f-da67b85ed878}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\JsonFile">
+      <UniqueIdentifier>{8acdeeb4-f93d-430d-92da-6ded86d0a9c8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\GPU">
+      <UniqueIdentifier>{85a7a788-803f-4839-ae4c-97cd0b73cf5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\InputLayout">
+      <UniqueIdentifier>{3d9068c7-58f3-457e-b219-1c1d181fc49b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Easing\Lerp">
+      <UniqueIdentifier>{892624c7-cab0-44d1-abc6-96a4fe5aa8b5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\LightingManager">
+      <UniqueIdentifier>{9c9ada2d-0790-4b2d-b17c-dcfa8c90d446}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\ItemSlot">
+      <UniqueIdentifier>{bd332894-ecbe-411b-bd0f-5fba1308c889}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\ItemManager">
+      <UniqueIdentifier>{3a16cd09-c1c7-4ddb-b047-d2ba87c3df45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\Item">
+      <UniqueIdentifier>{f1028332-9cba-47c3-8b82-7e593c88180c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh">
+      <UniqueIdentifier>{257b49a8-1f06-4e5d-9e1e-506df0cc675e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\LineMesh">
+      <UniqueIdentifier>{2a400ef0-74a8-45e3-af98-1dacc2acc574}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\Model">
+      <UniqueIdentifier>{de8fe87b-29fc-4fa2-8b65-3dc733951078}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\LineObject3d">
+      <UniqueIdentifier>{b623c4b7-0155-4a4f-b252-ea69f4ddf28f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\LevelEditor">
+      <UniqueIdentifier>{f4e1ec44-a3da-46a7-9c84-97e3bb53d6eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\MakeMatrix">
+      <UniqueIdentifier>{2c1462ae-f8c7-4314-ac4c-83b73d923a66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DebugSystem">
+      <UniqueIdentifier>{a47f0421-53ff-40db-b8c5-ad8d89bdfa38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DebugSystem\Log">
+      <UniqueIdentifier>{5cc6c305-e06d-4dd0-aa1c-3b9c68968c5c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DebugSystem\DebugUI">
+      <UniqueIdentifier>{db7ddd99-5e9c-447f-8e86-f7ea0a91411a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DebugSystem\ImGuiClass">
+      <UniqueIdentifier>{8f85416c-98ff-4223-8ead-943dae5f41b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\MedjedStage">
+      <UniqueIdentifier>{fbcd9ed1-d1dc-4e7b-8731-30e1c31052bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\MeltStage">
+      <UniqueIdentifier>{b7abf6e7-3880-43a2-93cb-5b4e1411ec33}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Memo">
+      <UniqueIdentifier>{074eac0f-d30f-48bb-ad0a-7cae4418ad7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BlockMap\MeltBlockMap">
+      <UniqueIdentifier>{9bbc11b9-eaff-4d99-9ee6-e58d8073c926}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BlockMap\BlockMap">
+      <UniqueIdentifier>{cec0e2e3-2dae-4ec1-8c75-fa53e3bcc006}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\MaterialData">
+      <UniqueIdentifier>{8e7f1e13-70a5-407f-8db0-a7e8564871b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\ModelManager">
+      <UniqueIdentifier>{cc2920a5-e49c-427f-ba97-f81a6767592e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\Object3d">
+      <UniqueIdentifier>{3f91c293-58f9-4d02-9dbc-56e92573a126}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Factory">
+      <UniqueIdentifier>{e7216095-ce5e-4c5d-98e6-db57d421b7bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Factory\ModelFactory">
+      <UniqueIdentifier>{287b31ec-3bda-4fdd-8f9b-c1c9369d6258}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\MummyStage">
+      <UniqueIdentifier>{5011feb9-6ae5-468a-95ab-49bc966d1fff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\BackGround">
+      <UniqueIdentifier>{0aefc077-a3aa-4a52-a039-30f2f7f4ea03}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\Block">
+      <UniqueIdentifier>{1795c83c-844a-4237-aa54-2dfdd690da8d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\Building">
+      <UniqueIdentifier>{dce1c490-98e2-4fac-a77c-44636086c1d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\Field">
+      <UniqueIdentifier>{e548f13e-a6d1-494b-81ca-ed608ff81de6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\Fountain">
+      <UniqueIdentifier>{96f963e3-9bca-408f-aac3-cf7535a2f566}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\Gate">
+      <UniqueIdentifier>{ac22a2ff-f300-4bbb-af27-74f323f6f09a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\InformationRoom">
+      <UniqueIdentifier>{099bcc53-cb68-4236-a0cc-178998b3ad50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\Water">
+      <UniqueIdentifier>{666b858f-2e68-4ff2-80d9-0307883974d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character">
+      <UniqueIdentifier>{5a8a7840-77f5-48bc-afc1-38f022129076}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Mummy">
+      <UniqueIdentifier>{2f82b9bc-7ddf-4378-bd74-147ab4441bd8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Mummy\DummyMummy">
+      <UniqueIdentifier>{a153b2f3-26ed-4218-8e5f-a8aa57fb4e08}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Mummy\Mummy">
+      <UniqueIdentifier>{798eb91c-4e3c-42fc-9fcc-93f50ce60e55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Medjed">
+      <UniqueIdentifier>{6cb90d0b-a0ce-4d9e-a79d-05a6904e5897}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Medjed\FirstMedjed">
+      <UniqueIdentifier>{0fc3d0c4-15d7-4c90-b976-08bc878c9fc5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Medjed\BaseMedjed">
+      <UniqueIdentifier>{b8aa997a-c957-4fe6-a624-089f02b8e2ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Medjed\Medjed">
+      <UniqueIdentifier>{2aecadbb-e12f-42ef-b96a-7d7d142a5bc4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy">
+      <UniqueIdentifier>{3bc0a6dd-f656-4365-904e-cc4a520dbc3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\Enemy">
+      <UniqueIdentifier>{a9981b2e-4dc2-4628-a80e-049ffe6d53ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy">
+      <UniqueIdentifier>{9ddc8556-0e50-46f3-8e2d-77825b4397b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy\IdelEnemy">
+      <UniqueIdentifier>{71e9bdaf-adc8-49f3-93ad-3876062bb9e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy\ExitEnemy">
+      <UniqueIdentifier>{87a7b230-e9ef-486e-80e0-5729ad68b7cb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy\BeamEnemy">
+      <UniqueIdentifier>{bb1159b6-0300-4280-8b1a-eb3764ed54df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy\AppearEnemy">
+      <UniqueIdentifier>{638485e1-5ce7-406f-b17f-4026a5ad4f61}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy\AlphaWalkEnemy">
+      <UniqueIdentifier>{ec09df7c-90a5-48b4-ab89-d6739c277062}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy\IEnemy">
+      <UniqueIdentifier>{1a2b0dc5-2c6b-4bc9-bfb7-ed3763d7908b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Bastet">
+      <UniqueIdentifier>{46971d69-2c75-4f69-87b1-24da20d6e180}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\AmenRa">
+      <UniqueIdentifier>{74382bad-10e3-4c27-8be1-20d1d2526304}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Player">
+      <UniqueIdentifier>{f0299d77-fa73-422e-a96f-8ac2307d0c62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Player\EyePosition">
+      <UniqueIdentifier>{9d28e6a9-6ec3-4c4e-8c53-2fa0e666e7d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\MummyRoom">
+      <UniqueIdentifier>{964f7a51-6683-43ef-a4d5-36b3f25bfa62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\BulletManager">
+      <UniqueIdentifier>{d1504450-3b34-4794-b7d8-dd4b5771a993}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\BeamManager">
+      <UniqueIdentifier>{47ae661f-5da9-43ef-b869-258d9f597184}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\MemoManager">
+      <UniqueIdentifier>{686b3d61-b2c9-4625-bde7-71541a754fed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Particle\Particle">
+      <UniqueIdentifier>{6e5240c0-7930-4b79-8256-bebc8b62395a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Particle\ParticleEmitter">
+      <UniqueIdentifier>{31186113-78b3-465e-b688-a660c9664b3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Papyrus">
+      <UniqueIdentifier>{7c567162-fda2-4f06-9d05-e8121d09ba4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\PapyrusWall">
+      <UniqueIdentifier>{0bfa74f5-eefc-4c3b-8474-45a04c0480a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Network">
+      <UniqueIdentifier>{d958e449-22e6-4521-8b7f-26e25d3d69aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\MedjedManager">
+      <UniqueIdentifier>{a2ef2c11-90a0-4596-abb8-340777acc074}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\PasswordText">
+      <UniqueIdentifier>{51d6675c-5084-48b3-b1db-4553430349b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\PauseScreen">
+      <UniqueIdentifier>{8be3994b-14e8-41a7-93eb-89ba0b6a5243}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\PSO\PSO">
+      <UniqueIdentifier>{3f494f2d-1933-4357-9fc5-b91774b46ff0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BlockMap\PianoBlockMap">
+      <UniqueIdentifier>{c157e7fe-c64b-41ce-a1e9-7042f503f6d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Medjed\ResultMedjed">
+      <UniqueIdentifier>{9967b5b5-f8b2-482e-b415-c2831974f1ed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Scene\ResultScene">
+      <UniqueIdentifier>{03e43318-4955-4c80-bfec-88d2e746e89a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\RhythmBullet">
+      <UniqueIdentifier>{056e3aaa-9f5b-4556-8845-7a3224114ecc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\RaySprite">
+      <UniqueIdentifier>{5e564390-49cf-4d68-aead-156f15b3386a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\RootSignature">
+      <UniqueIdentifier>{2a5f05db-856b-4a32-aeae-50dd9c61328f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\DrawGrid">
+      <UniqueIdentifier>{0a7cc5b0-e88e-4ba0-8395-ad0b24c96a01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Animation\Animation">
+      <UniqueIdentifier>{b43eb871-0278-4841-8017-3a4adbb7539b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Scene\SecondStoryScene">
+      <UniqueIdentifier>{e4fa3057-646e-47e3-9176-c11fd8d8bcfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\ShotBeamManager">
+      <UniqueIdentifier>{ea12517f-6fcc-419f-a9f0-88b8ddabc2a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\ShotBulletManager">
+      <UniqueIdentifier>{0f4acdb6-a38f-4f7a-b671-0c317a15f720}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy\ShotEnemy">
+      <UniqueIdentifier>{affa0324-a104-49e3-9bf9-acbe41e62b30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Scene">
+      <UniqueIdentifier>{af7ac2e7-300d-4601-8266-5a5f9de8c8c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Scene\BaseScene">
+      <UniqueIdentifier>{5c99e9b8-865b-4ebd-a759-844a4b3dcc97}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Scene\SceneManager">
+      <UniqueIdentifier>{fd47921f-f4bf-4dd1-bc7a-f32a6f9c209e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Scene\SceneChange">
+      <UniqueIdentifier>{805f4a46-e296-47f2-b295-a711d0cd46bc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\ScisscorRect">
+      <UniqueIdentifier>{9d230aac-359b-4a1c-a1b7-71b2c30e74f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Descriptor\RtvDescriptorHeap">
+      <UniqueIdentifier>{71fa5ada-9dde-4d6c-a6bd-8ec853d68432}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Enemy\IEnemy\RoundEnemy">
+      <UniqueIdentifier>{28d6dde8-d5ac-4480-b0ee-81644f6d1b45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\RhythmManager">
+      <UniqueIdentifier>{256a03e4-8664-4aa5-b630-de536b3ed468}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Factory\SceneFactory">
+      <UniqueIdentifier>{9582c041-a3d1-4ed2-9be4-edb11e45e306}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\SpriteCommon">
+      <UniqueIdentifier>{38f2ab61-113e-4006-96bb-5e8d7868f5b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\Sprite">
+      <UniqueIdentifier>{1d952361-d470-4df6-b153-53acb6218c60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Camera\SpriteCamera">
+      <UniqueIdentifier>{9fa6fcd5-147c-46f3-9b65-deeea56c4bd0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\LightManager\SpotLightManager">
+      <UniqueIdentifier>{938d4163-291d-4be3-97c2-f3efe4289619}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Animation\SkinCluster">
+      <UniqueIdentifier>{752c1d0f-1541-4261-b540-d62021d96e50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\LightManager\PointLightManager">
+      <UniqueIdentifier>{9f0ab4aa-86f9-4a1b-8084-69ebcb32373d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\Model\SkinningModel">
+      <UniqueIdentifier>{b1bd6740-5fed-4794-891f-915e57854e33}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\Model\Model">
+      <UniqueIdentifier>{5d9a4484-0042-4c25-b9d7-56c8a5005653}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\SkyboxObject3d">
+      <UniqueIdentifier>{9fb90bcf-eaec-493f-a7f8-89ccf46f329e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Sound">
+      <UniqueIdentifier>{85f77d45-1040-4364-82a5-2edcb99edeca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Factory\SoundFactory">
+      <UniqueIdentifier>{ec1d2647-5641-459b-8c6e-767b50f8c63c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\ShaderStructs">
+      <UniqueIdentifier>{2c5c4971-31b4-4b44-895d-01c9d916ea54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\ResourceManager">
+      <UniqueIdentifier>{a5edcc5e-51cb-47cc-82f4-e3f94884d3bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct">
+      <UniqueIdentifier>{302708d6-1ef1-4911-9588-0de82b2c3c31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\AABB">
+      <UniqueIdentifier>{63234f80-f835-43fe-b50a-9793bd9c722f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Cotangent">
+      <UniqueIdentifier>{220271a9-a543-4b0c-81d9-66841909e761}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Line">
+      <UniqueIdentifier>{47d76b38-c6ab-49b5-93ae-d8568232cbe1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Matrix">
+      <UniqueIdentifier>{99912a61-4659-4a94-9ebe-1fb4402da442}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Matrix\Matrix4x4">
+      <UniqueIdentifier>{97455bbd-b952-45e3-b6c8-383d1a1aefb4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Matrix\Matrix3x3">
+      <UniqueIdentifier>{9a97258d-4e51-4ada-881c-2a51f92f6353}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Quaternion">
+      <UniqueIdentifier>{13ae8272-8789-40b2-bebe-26dbe4221188}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\SphericalCoordinate">
+      <UniqueIdentifier>{b3096077-5343-444d-bffc-43996346868b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Factory\TextureFactory">
+      <UniqueIdentifier>{b149d630-f021-4fa5-b167-98b2a9bbf52e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\Scarab">
+      <UniqueIdentifier>{5e3139e5-56cf-4902-a1e3-b7277139dc9d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\Ticket">
+      <UniqueIdentifier>{afe89633-d441-4965-8015-9f304f3e57c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\SolarDisc">
+      <UniqueIdentifier>{5390505c-c5a6-4063-b7ac-c1301a296be7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Thoth">
+      <UniqueIdentifier>{31cb2a74-f442-49f0-9782-ddab2efe46f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\TicketMac">
+      <UniqueIdentifier>{81ef9bdf-98aa-4219-817c-a6b484987b95}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\SunRod">
+      <UniqueIdentifier>{c790e1b2-5b0b-46c0-9610-abb5ad506e1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Item\SumMedal">
+      <UniqueIdentifier>{d3b6328d-5a46-4cb5-939d-d4fc396cb1c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Texture">
+      <UniqueIdentifier>{fb2853af-37f4-4379-86ab-001157ec4441}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\SwapChain">
+      <UniqueIdentifier>{a0363d9f-bef8-46e8-adec-c946a028cd10}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\StageManager">
+      <UniqueIdentifier>{d699565b-957e-4c2d-aff3-1dc1bb28e075}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\Stage">
+      <UniqueIdentifier>{4d0dd045-2e27-403b-91c1-25c01e3def98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\StageChangeTrigger">
+      <UniqueIdentifier>{6abb57ae-5986-4311-93e9-5aafa3ca6ca9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\SoundManager">
+      <UniqueIdentifier>{3be476ec-fe7a-47b2-9147-fb0e46087651}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\SlidePuzzleSystem">
+      <UniqueIdentifier>{d71b169a-2711-447d-9267-67d8ddc726fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\UI\Skip">
+      <UniqueIdentifier>{21ce8664-2424-4296-af24-746fabad1671}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\VoiceSystem">
+      <UniqueIdentifier>{684685f3-3747-46fc-a443-da20e7e2d12c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\WaterStage">
+      <UniqueIdentifier>{fbd5a221-6b39-4f55-88c9-c5a9818bae1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\World">
+      <UniqueIdentifier>{5f0267da-3478-4fac-8067-7e7d566366a9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Window">
+      <UniqueIdentifier>{b00c6405-afad-4c47-8d47-07f2a0808240}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\WorldTransform">
+      <UniqueIdentifier>{fca61525-96c5-41dc-8811-e56e15f65b9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\TimeManager">
+      <UniqueIdentifier>{aaf0d5e3-9465-4b42-8ffa-347af37673ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\TransitionBarrier">
+      <UniqueIdentifier>{e97400fc-cd2a-41cb-89e7-8963327da6dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\VibrateManager">
+      <UniqueIdentifier>{592a6ff1-08ff-4904-842f-2f26b7448a8e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Scene\TitleScene">
+      <UniqueIdentifier>{487bd9df-4ae4-48e8-93a1-045946af13dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\TransformAni">
+      <UniqueIdentifier>{04431035-d73d-471a-b2e5-fd90a559462c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\TreeGenerator">
+      <UniqueIdentifier>{658564c6-0d68-40b7-9b99-5976ef8cf22c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\UIManager">
+      <UniqueIdentifier>{3a7b5c02-f0f7-4cd2-b992-c231e694be30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Vector">
+      <UniqueIdentifier>{fe7a411e-1dbe-4d97-9e60-9552e552bf6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Vector\Vector4">
+      <UniqueIdentifier>{c335574c-7f99-4f7c-9cc7-5d8fc9b124c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Vector\Vector2">
+      <UniqueIdentifier>{7415a615-a98c-488c-83ca-97655f8c6cb7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Math\Struct\Vector\Vector3">
+      <UniqueIdentifier>{be404b41-330f-4a02-8dee-1946842a7151}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Platform">
+      <UniqueIdentifier>{eb44ff0d-b02a-4283-b427-cd7ce9a72ec5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Puzzle">
+      <UniqueIdentifier>{e19d4cc9-3457-4c18-8c0c-29979f914dde}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\PuzzleObject">
+      <UniqueIdentifier>{33d0fa5e-4a23-48e0-aca0-37303abad305}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\Character\Player\Player">
+      <UniqueIdentifier>{f141731b-e381-466d-964f-10c894b6b3e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\GameObject\BackGround\GateSensor">
+      <UniqueIdentifier>{f9a270c3-7f83-4a55-b124-bfe08b07f5f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\Collider">
+      <UniqueIdentifier>{1edc55c8-0e1e-49d1-b112-2270e792246e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\Collider\CollisionConfig">
+      <UniqueIdentifier>{f2ee7df4-5487-472b-8f9c-0e968b0ac2ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\System\Collider\CollisionManager">
+      <UniqueIdentifier>{7ecbe654-960d-47e8-946b-a1d5021e04a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\Primitive">
+      <UniqueIdentifier>{f9329eec-69a5-445c-b10d-4788e07ff851}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Mesh\PrimitiveFactory">
+      <UniqueIdentifier>{fd34d863-acc7-4919-9596-935ff453caf0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\ObjectManager">
+      <UniqueIdentifier>{84e819b8-336b-4ad6-9fdc-70912127af00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Animation\Node">
+      <UniqueIdentifier>{fd96ad0a-0502-4575-8b80-b54c06d5944e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DebugSystem\StringUtility">
+      <UniqueIdentifier>{0f006691-4747-42c6-89d3-70e30301c62f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DebugSystem\DebugError">
+      <UniqueIdentifier>{6e278c7d-e6c3-4707-8688-69292bd993b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\Viewport">
+      <UniqueIdentifier>{0fc22490-2143-4b5d-b5ad-be7599127680}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Text">
+      <UniqueIdentifier>{a7459339-b8ba-4e07-8935-55eb63c46c58}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Text\Font">
+      <UniqueIdentifier>{f38b936a-8b13-4b98-876f-ae13d3f468d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Text\FreeTypeManager">
+      <UniqueIdentifier>{e18235c6-aec6-4569-b55f-d2bfe26c4921}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\PostEffect">
+      <UniqueIdentifier>{f076cbc3-503a-4a71-ac22-89fdf7776997}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\PostEffect\PostProcessManager">
+      <UniqueIdentifier>{d31955eb-d19a-4a25-a080-51c18a87b042}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\PostEffect\PostEffectMaterial">
+      <UniqueIdentifier>{a1004e28-47f0-4bc6-858e-9399fd008e62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\RenderTargetView">
+      <UniqueIdentifier>{1bc1bc8a-89e6-49fc-924a-d22c7d596037}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\RenderTexture">
+      <UniqueIdentifier>{3893323f-ef09-4cc0-8e54-476188cecd1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\DirectXCommon\RasterizerState">
+      <UniqueIdentifier>{4592dfb8-0014-461b-b954-e38580441bd8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Game">
+      <UniqueIdentifier>{79cf41f9-4528-49b2-8fef-a1a752e94cab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\ObjectCommand">
+      <UniqueIdentifier>{86150fe7-4eda-4bb5-a516-103ed91b82ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\ObjectCommand\ObjectCommandBase">
+      <UniqueIdentifier>{5f432508-5ee1-4a8e-9dde-950ab8c48c3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Object3d\ObjectCommand\ObjectCommandManager">
+      <UniqueIdentifier>{713a288d-ee51-4504-931e-859c7eb3da62}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
 </Project>
