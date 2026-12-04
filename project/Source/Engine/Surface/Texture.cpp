@@ -5,6 +5,7 @@
 #include"Log.h"
 
 #include "StringUtility.h"
+#include"PathUtility.h"
 
 std::vector<uint32_t> Texture::srvIndexes_;
 std::unordered_map<uint32_t, std::filesystem::path> Texture::handleToPath_;
@@ -13,23 +14,12 @@ ID3D12GraphicsCommandList* Texture::commandList_ = nullptr;
 CbvSrvUavDescriptorHeap* Texture::srvDescriptorHeap_ = nullptr;
 
 namespace {
-
     std::filesystem::path absoluteTexconvPath;
-
-    std::filesystem::path GetTexconvPath() {
-        wchar_t exePath[MAX_PATH];
-        GetModuleFileNameW(nullptr, exePath, MAX_PATH);
-        std::filesystem::path exeDir = std::filesystem::path(exePath).parent_path();
-
-        return exeDir / L"texconv.exe";
-    }
-
-
 }
 
 void Texture::Initialize()
 {
-    absoluteTexconvPath = GetTexconvPath();
+    absoluteTexconvPath = PathUtility::ResolovePath(L"texconv.exe");
     textureDatas.reserve(CbvSrvUavDescriptorHeap::kMaxCount_);
     // handles 配列を初期化（未ロード状態を示すために 0 で埋める）
     srvIndexes_.resize(TextureFactory::TEXTURES, 0);
@@ -269,6 +259,7 @@ void Texture::ConvertPngToDds(const std::filesystem::path& inputPng, const std::
     DWORD exitCode = 0;
 
     if (!Window::ExecuteCommandHidden(command, exitCode) || exitCode != 0) {
+        assert(false);
         LogFile::Log("Failed to convert: " + inputPng.string());
     }
 

@@ -12,4 +12,5 @@ private:
 public:
     LogFile();
     static void Log(const std::string& message);
+    static void Log(const std::wstring& message);
 };

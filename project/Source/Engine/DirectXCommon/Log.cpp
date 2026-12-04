@@ -2,7 +2,7 @@
 #include<Windows.h>
 #include <filesystem>
 #include <chrono>
-
+#include"StringUtility.h"
 std::ofstream LogFile::stream_;
 
 void DebugLog(const std::string& message) {
@@ -36,4 +36,10 @@ void LogFile::Log(const std::string& message) {
     //OSにログを出力する
     stream_ << message << std::endl;
     OutputDebugStringA(message.c_str());
+}
+
+void LogFile::Log(const std::wstring& message)
+{    //OSにログを出力する
+    stream_ << StringUtility::ConvertString(message) << std::endl;
+    OutputDebugStringW(message.c_str());
 }
