@@ -4,6 +4,7 @@
 #include"CbvSrvUavDescriptorHeap.h"
 #include"Log.h"
 
+#include "StringUtility.h"
 
 std::vector<uint32_t> Texture::srvIndexes_;
 std::unordered_map<uint32_t, std::filesystem::path> Texture::handleToPath_;
@@ -12,13 +13,23 @@ ID3D12GraphicsCommandList* Texture::commandList_ = nullptr;
 CbvSrvUavDescriptorHeap* Texture::srvDescriptorHeap_ = nullptr;
 
 namespace {
-    const std::string texconvPath = "externals/texconv/texconv.exe";
-    std::filesystem::path absoluteTexconvPath = std::filesystem::absolute(texconvPath);
+
+    std::filesystem::path absoluteTexconvPath;
+
+    std::filesystem::path GetTexconvPath() {
+        wchar_t exePath[MAX_PATH];
+        GetModuleFileNameW(nullptr, exePath, MAX_PATH);
+        std::filesystem::path exeDir = std::filesystem::path(exePath).parent_path();
+
+        return exeDir / L"texconv.exe";
+    }
+
 
 }
 
 void Texture::Initialize()
 {
+    absoluteTexconvPath = GetTexconvPath();
     textureDatas.reserve(CbvSrvUavDescriptorHeap::kMaxCount_);
     // handles 配列を初期化（未ロード状態を示すために 0 で埋める）
     srvIndexes_.resize(TextureFactory::TEXTURES, 0);
@@ -153,7 +164,7 @@ void Texture::LoadTexture(const std::filesystem::path& filePath)
 
 #ifdef _RELEASE
 
-        //リリース中なら問答無用でファイルを変換して読み込む
+        //リリース中なら問答無用でddsファイルがあるときはファイル名を変換して読み込み　変換処理をまたがない
         if (std::filesystem::exists(ddsPath)) {
             filePathW = ddsPath.wstring();
         }
@@ -166,7 +177,7 @@ void Texture::LoadTexture(const std::filesystem::path& filePath)
 
         } else {
 
-//もしファイルが存在しているとき
+            //もしファイルが存在しているとき
             auto pngTime = std::filesystem::last_write_time(filePath);
             auto ddsTime = std::filesystem::last_write_time(ddsPath);
 
@@ -245,19 +256,20 @@ void Texture::ConvertPngToDds(const std::filesystem::path& inputPng, const std::
 {
 
     // .\texconv.exe - y - o . - f BC6H_UF16 cloudy.dds
-    std::string command = absoluteTexconvPath.string() +
-        " -y" +
-        " -m 0" +
-        " -f BC7_UNORM" +
-        " -o \"" + outputDir.string() + "\"" +
-        " \"" + inputPng.string() + "\"";
+    std::wstring command = L"\""+absoluteTexconvPath.wstring() + L"\"" +
+        L" -y" +
+        L" -m 0" +
+        L" -f BC7_UNORM" +
+        L" -o \"" + outputDir.wstring() + L"\"" +
+        L" \"" + inputPng.wstring() + L"\"";
 
-    LogFile::Log("Command: " + command + "\n");
+   
+    LogFile::Log("Command: " + StringUtility::ConvertString(command) + "\n");
 
-    int result = std::system(command.c_str());
-    if (result != 0) {
+    DWORD exitCode = 0;
+
+    if (!Window::ExecuteCommandHidden(command, exitCode) || exitCode != 0) {
         LogFile::Log("Failed to convert: " + inputPng.string());
     }
-
 
 }
