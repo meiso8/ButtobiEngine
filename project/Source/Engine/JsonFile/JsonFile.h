@@ -21,7 +21,7 @@ public:
     static const size_t GetSize() { return jsonFiles_.size(); };
     static void SaveJson(const std::string& Tag);
     static void LoadJson(const std::string& Tag);
-   static void LoadAllJsonFile();
+    static void LoadAllJsonFile();
     static void SetJson(const std::string& tag, const nlohmann::json& j);
 
     static void MarkModified(const std::string& tag) {

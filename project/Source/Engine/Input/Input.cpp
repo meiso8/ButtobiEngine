@@ -26,8 +26,6 @@ bool Input::isDragging_ = false;
 
 void Input::Initialize(Window& window) {
 
-    //fps_ = &fps;
-
     window_ = &window;
 
     HRESULT result;
@@ -253,14 +251,6 @@ Vector2 Input::NormalizeButtonCount(SHORT& buttonX, SHORT& buttonY)
     normX = std::clamp(normX, -1.0f, 1.0f);
     normY = std::clamp(normY, -1.0f, 1.0f);
 
-    //if (absX == 1.0f || absY < deadZone_) {
-    //    normY = 0.0f;
-    //}
-
-    //if (absY == 1.0f || absX < deadZone_) {
-    //    normX = 0.0f;
-    //}
-
     return  { normX,normY };
 
 }
@@ -270,12 +260,6 @@ bool Input::IsControllerConnected(DWORD dwUserIndex)
     ZeroMemory(&xinputState_[dwUserIndex], sizeof(XINPUT_STATE));
     return (XInputGetState(dwUserIndex, &xinputState_[dwUserIndex]) == ERROR_SUCCESS);
 }
-
-//XINPUT_STATE& Input::GetControllerState(DWORD& dwUserIndex)
-//{
-//
-//    return xinputState_[dwUserIndex];
-//}
 
 void Input::VibrateController(DWORD dwUserIndex, WORD leftMotor, WORD rightMotor)
 {
@@ -387,10 +371,8 @@ bool Input::IsMouseMove()
         return true;
     }
 
-    //中ホイールを考慮しない事とする
-  /*  if (preMouseState_.lZ != mouseState_.lZ) {
-        return true;
-    }*/
+    //一旦中ホイールを考慮しない事とする
+
     return false;
 }
 

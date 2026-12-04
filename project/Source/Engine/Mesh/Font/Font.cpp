@@ -225,20 +225,3 @@ void Font::AdjustTextureSize(const Vector2& size)
     size_ = textureSize;
 }
 
-//bool IsCollision(const Vector2& pos, Font& font) {
-//    Vector2 spritePos = font.GetPosition();
-//    Vector2 spriteSize = font.GetSize(); // サイズが取得できる前提！
-//
-//    float left = spritePos.x - spriteSize.x * 0.5f;
-//    float right = spritePos.x + spriteSize.x * 0.5f;
-//    float top = spritePos.y - spriteSize.y * 0.5f;
-//    float bottom = spritePos.y + spriteSize.y * 0.5f;
-//
-//    return (pos.x >= left && pos.x <= right &&
-//        pos.y >= top && pos.y <= bottom);
-//}
-//
-//bool IsCollision(Font& font, const Vector2& pos)
-//{
-//    return IsCollision(pos, font);
-//}

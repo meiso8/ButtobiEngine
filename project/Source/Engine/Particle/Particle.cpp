@@ -646,7 +646,7 @@ Matrix4x4 ParticleManager::UpdateMatrix(Particle& particleItr, ParticleGroup& gr
 
 Matrix4x4  ParticleManager::UpdateSphereMatrix(Particle& particleItr, SphericalMove& sphericalMove, ParticleGroup& group) {
 
-    Vector3 spherePos =/* group.parentPos_->GetWorldPosition() + */TransformCoordinate(sphericalMove.coordinate);
+    Vector3 spherePos = TransformCoordinate(sphericalMove.coordinate);
     Matrix4x4 sphereMoveMat = MakeTranslateMatrix(spherePos);
     Matrix4x4 child = UpdateMatrix(particleItr, group);
     return child * sphereMoveMat;

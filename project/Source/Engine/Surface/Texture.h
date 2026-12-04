@@ -31,9 +31,6 @@ public:
     };
 
 public:
-
-
-
     static const std::vector<uint32_t>& GetMappedSRVIndexes() { return srvIndexes_; };
     static void LoadAndMapHandle(const std::filesystem::path& filePath, const TextureFactory::Handle& handle);
     static uint32_t AddTextureHandle(const std::filesystem::path& filePath);

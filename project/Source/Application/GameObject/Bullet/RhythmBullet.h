@@ -24,7 +24,6 @@ public:
     void Draw();
 
     const std::vector<std::unique_ptr<Bullet>>& GetBullet() { return  shotBulletManager_->GetBulletManager()->GetBullets(); }
-    //BulletManager* GetBulletManager() { return bulletManager_.get(); };
     ShotBulletManager* GetShotBulletManager() { return shotBulletManager_.get();}
     ShotBeamManager* GetShotBeamManager() { return shotBeamManager_.get(); }
 

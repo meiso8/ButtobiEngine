@@ -13,9 +13,7 @@ public:
         return blendDesc_;
     }
 
-
 private:
-
     void Normal(uint32_t renderTargetIndex);
     void Add(uint32_t renderTargetIndex);
     void Subtract(uint32_t renderTargetIndex);

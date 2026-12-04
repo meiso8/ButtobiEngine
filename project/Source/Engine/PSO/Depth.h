@@ -13,8 +13,6 @@ enum MaskMode {
 };
 
 
-
-
 class DepthStencil {
 public:
 

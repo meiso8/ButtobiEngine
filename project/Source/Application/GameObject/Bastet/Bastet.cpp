@@ -173,9 +173,9 @@ void Bastet::Update() {
         }
 
         json["transform"] = footStepsJson;
+        // ファイルを保存
         JsonFile::SetJson(jsonFileName_, json);
-        // ファイル保存
-/*        JsonFile::SaveJson(jsonFileName_);*/
+        // ファイルを保存にチェック
         JsonFile::MarkModified(jsonFileName_);
     }
 

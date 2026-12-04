@@ -13,6 +13,5 @@ public:
 
     ~SunMedal() { object_->UnRegisterObject(); }
     void Use() override {
-        //TryOpenNearbyDoor();
     }
 };
