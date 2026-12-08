@@ -2,7 +2,7 @@
 #include"Sound.h"
 
 std::string VoiceSystem::fileName_ = {""};
-float VoiceSystem::volume_ = 1.0f;
+float VoiceSystem::volume_ = 10.0f;
 bool VoiceSystem::isEnd_ = false;
 
 
