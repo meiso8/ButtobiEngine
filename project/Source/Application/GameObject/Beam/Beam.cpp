@@ -24,7 +24,7 @@ Beam::Beam()
     object3d_->SetTextureHandle(TextureFactory::BEAM);
     object3d_->SetTemperature(1.0f);
 
-#ifdef _DEBUG
+#ifdef _DEVELOP
 
     lineObj_ = std::make_unique<LineObject3d>();
     lineObj_->Create({ -1.0f,0.0f,0.0f }, { 1.0f,0.0f,0.0f });
@@ -48,17 +48,16 @@ void Beam::Initialize()
     type_ = kEnemy;
     //親をなくす
     parent_ = nullptr;
-    point_ = { 0.0f };
+    currentP_ = { 0.0f };
 
     //場外移動する
     object3d_->Update();
     object3d_->SetLightMode(Object3d::kLightModeNone);
 
 
-#ifdef _DEBUG
+#ifdef _DEVELOP
     if (lineObj_) {
         lineObj_->SetVertex(ray_.origin, ray_.diff + ray_.origin);
-
     }
 
 #endif
@@ -79,11 +78,11 @@ void Beam::Update()
 
         ImGui::Text("type", "%s", type_ == kPlayer ? "player" : "enemy");
 
-        ImGui::DragFloat3("Point StartPos", &point_.startPos.x);
-        ImGui::DragFloat3("Point EndPos", &point_.endPos.x);
+        ImGui::DragFloat3("Point StartPos", &currentP_.startPos.x);
+        ImGui::DragFloat3("Point EndPos", &currentP_.endPos.x);
 
-        ImGui::DragFloat3("StartPos", &startPos_.x);
-        ImGui::DragFloat3("tEndPos", &endPos_.x);
+        ImGui::DragFloat3("StartPos", &targetP_.startPos.x);
+        ImGui::DragFloat3("tEndPos", &targetP_.endPos.x);
 
         ImGui::DragFloat3("ray_origin", &ray_.origin.x);
         ImGui::DragFloat3("ray_diff", &ray_.diff.x);
@@ -116,15 +115,8 @@ void Beam::Update()
     float time = (kLifeDuration_ - lifeTimer_) / kBeamDuration_;
     time = std::clamp(time, 0.0f, 1.0f);
 
-    Vector3 pos = { 0.0f };
-
-    if (parent_) {
-        pos = Math::GetWorldTransformByMatrix(*parent_);
-    } else {
-        pos = startPos_;
-    }
-
-    point_ = { .startPos = pos ,.endPos = Lerp(pos, endPos_, time) };
+    Vector3 pos = GetStartPos();
+    currentP_ = { .startPos = pos ,.endPos = Lerp(pos, targetP_.endPos, time) };
 
     UpdateObject();
 
@@ -133,7 +125,7 @@ void Beam::Update()
 void Beam::Draw()
 {
 
-#ifdef _DEBUG
+#ifdef _DEVELOP
     if (lineObj_) {
         lineObj_->Draw(false);
     }
@@ -151,58 +143,44 @@ void Beam::Draw()
 }
 
 
-bool Beam::Shot(const Vector3& target, const  BeamType& type, const Vector3& startPos, const Matrix4x4* parent)
+void Beam::Shot(const Vector3& target, const  BeamType& type, const Vector3& startPos, const Matrix4x4* parent)
 {
    
-    endPos_ = target;
-    startPos_ = startPos;
-
+    targetP_.endPos = target;
+    targetP_.startPos = startPos;
     type_ = type;
-
     parent_ = parent;
 
-    Vector3 pos = { 0.0f };
-
-    if (parent_) {
-        pos = Math::GetWorldTransformByMatrix(*parent_);
-    } else {
-        pos = startPos_;
-    }
-    
-
-
-    point_ = { .startPos = pos,.endPos = pos };
-
-
+    Vector3 pos = GetStartPos();
+    //pointに両方最初の位置を入れる
+    currentP_ = { .startPos = pos,.endPos = pos };
+    //オブジェクトの更新
     UpdateObject();
 
     lifeTimer_ = kLifeDuration_;
     isActive_ = true;
 
-    return true;
 }
 
 void Beam::UpdateObject()
 {
-
-    ray_ = { .origin = point_.startPos,.diff = point_.endPos - point_.startPos };
-
-    emitter_->GetEmitter().transform.eTransform_.translate = point_.endPos;
+    //point_が現在のライン位置
+    ray_ = { .origin = currentP_.startPos,.diff = currentP_.endPos - currentP_.startPos };
+    //現在のライン終点にパーティクルを作成する。
+    emitter_->GetEmitter().transform.eTransform_.translate = currentP_.endPos;
     emitter_->Update();
 
-#ifdef _DEBUG
+#ifdef _DEVELOP
     if (lineObj_) {
-        lineObj_->SetVertex(point_.startPos, point_.endPos);
+        lineObj_->SetVertex(currentP_.startPos, currentP_.endPos);
         lineObj_->Update();
     }
 
-
 #endif
 
-
-    Vector3 rotate = CalculateLookAtRotate(point_.startPos, point_.endPos);
-    float scaleZ = Length(point_.endPos - point_.startPos);
-    Vector3 centerPos = Lerp(point_.startPos, point_.endPos, 0.5f);
+    Vector3 rotate = CalculateLookAtRotate(currentP_.startPos, currentP_.endPos);
+    float scaleZ = Length(currentP_.endPos - currentP_.startPos);
+    Vector3 centerPos = Lerp(currentP_.startPos, currentP_.endPos, 0.5f);
 
     auto& transform = object3d_->GetTransform();
     transform.rotate = rotate;
@@ -237,4 +215,16 @@ void Beam::CreateParticle()
     emitter0.isLoop_ = true;
     emitter0.accelerationField_.area = { .min = {-1.0f,-1.0f,-1.0f},.max = {1.0f,1.0f,1.0f} };
     emitter0.useBillboard_ = true;
+}
+
+Vector3 Beam::GetStartPos()
+{
+    if (parent_) {
+        //親がいれば親をスタートとする
+        return Math::GetWorldTransformByMatrix(*parent_);
+    } else {
+        //親がいなければtargetP_.startPosをそのまま入れる
+        return targetP_.startPos;
+    }
+
 }
