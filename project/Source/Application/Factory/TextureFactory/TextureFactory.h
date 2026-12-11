@@ -3,16 +3,27 @@ class TextureFactory
 {
 public:
     enum Handle {
+        //1x1
         WHITE_1X1,
+        //UVチェッカー
         UV_CHECKER,
+        //サークル
         CIRCLE,
+        //グラデーション線
         GRADATION_LINE,
+        //ノイズ
         NOISE0,
         NOISE1,
-    
+        // 数字
         NUMBERS,
-        
+ 
+        //パズル　
+        NONE,
+
+        PUZZLE,
         PUZZLE1,
+        PUZZLE_NUM,
+        PUZZLE_FRAME,
 
         SKIP,
         TITLE,
@@ -25,17 +36,12 @@ public:
         BUTTON_BACK_TO_TITLE,
 
         TEST3,
-
+        //床にちりばめられしヒエログリフ達
         GLYPH_NB,
         GLYPH_SM,
         GLYPH_HT,
         GLYPH_H,
-
-        NONE,
-        PUZZLE,
-        PUZZLE_NUM,
-        PUZZLE_FRAME,
-
+        // spdtの暗号
         HIERO_S,
         HIERO_P,
         HIERO_D,
@@ -85,6 +91,8 @@ public:
         TEXTURES,
     };
 
+   
+    /// @brief テクスチャ一括ロード
     static void Load();
 };
 

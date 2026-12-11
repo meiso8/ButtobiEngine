@@ -5,7 +5,7 @@ public:
     //TAGを宣言する
     enum TAG {
         // ======================================
-        //BGM
+        //BGM集
         BGM_ArabRuins,
         BGM_SandCity,
         BGM_Sea,
@@ -73,9 +73,11 @@ public:
         CITY,
         //ライト
         LIGHT,
+        //ノイズ
         NOISE,
     };
 
+   /// @brief サウンド一括ロード
    static void Load();
 };
 
