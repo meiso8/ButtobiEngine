@@ -16,7 +16,6 @@
 namespace {
     const float kAlphaSpeed_ = 0.5f;
     const float kfootStepTime_ = 1.0f;
-
 }
 Bastet::Bastet()
 {
