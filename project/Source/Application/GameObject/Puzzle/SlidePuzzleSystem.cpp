@@ -8,15 +8,17 @@
 #include"VoiceSystem/VoiceSystem.h"
 namespace {
     constexpr float openPuzzleBoxTime = 1.0f;
-    constexpr float noActionTime = 60.0f;
+    constexpr float noActionTime = 120.0f;
+    constexpr float skipButtonActiveTime = 180.0f;
 }
 
 Puzzle* SlidePuzzleSystem::currentPuzzle_ = nullptr;
 
-SlidePuzzleSystem::SlidePuzzleSystem(const int horizontal, const int vertical, TextureFactory::Handle handle,const bool showResult)
+SlidePuzzleSystem::SlidePuzzleSystem(const int horizontal, const int vertical, TextureFactory::Handle handle, const bool showResult)
 {
     puzzle_ = std::make_unique<Puzzle>(horizontal, vertical, handle, showResult);
     puzzleObj_ = std::make_unique<PuzzleObj>();
+    skip_ = std::make_unique<Skip>();
 }
 
 SlidePuzzleSystem::~SlidePuzzleSystem()
@@ -29,13 +31,22 @@ SlidePuzzleSystem::~SlidePuzzleSystem()
 void SlidePuzzleSystem::Initialize(const Vector3& pos, const float& rotY)
 {
     FlagManager::SetFlag("SlidePuzzleIsActive", false);
+
     isActive_ = false;
     isEnd_ = false;
+    isSkip_ = false;
+
     puzzle_->Init();
     puzzleObj_->Initialize(pos, rotY);
+
     openPuzzleBoxTimer_ = openPuzzleBoxTime;
 
     noActionTimer_ = noActionTime;
+
+    skipActiveTimer_ = skipButtonActiveTime;
+
+    skip_->Initialize();
+    skip_->SetPos({ 1280.0f - 128.0f - 64.0f,  64.0f });
 }
 
 void SlidePuzzleSystem::InitStaticActiveFlag()
@@ -53,7 +64,7 @@ void SlidePuzzleSystem::SetCurrentPtr()
 void SlidePuzzleSystem::Update(const Vector2& screenPos)
 {
     //クリアしたら
-    if (currentPuzzle_->IsClear()) {
+    if (currentPuzzle_->IsClear() || isSkip_) {
 
         if (openPuzzleBoxTimer_ <= 0.0f) {
             if (!isEnd_) {
@@ -83,6 +94,22 @@ void SlidePuzzleSystem::Update(const Vector2& screenPos)
             VoiceSystem::LoadAndStart(VoiceSystem::HintTag::kPuzzle);
             noActionTimer_ = noActionTime;
         }
+
+        skipActiveTimer_ -= TimeManager::DeltaTime();
+        if (skipActiveTimer_ <= 0.0f) {
+            //skipButtonを描画する
+            skip_->SetIsDraw(true);
+            skipActiveTimer_ = 0.0f;
+        }
+
+        if (skip_->GetIsSkipDraw()) {
+            if (skip_->IsHitSprite(screenPos)) {
+                if (InputBind::IsClick()) {
+                    isSkip_ = true;
+                };
+            }
+        }
+
         currentPuzzle_->Game(screenPos);
     }
 
@@ -97,8 +124,8 @@ void SlidePuzzleSystem::Update(const Vector2& screenPos)
 
     ImGui::Begin("Game");
     ImGui::Checkbox("isEndPuzzle", &isEnd_);
-    ImGui::SliderFloat("skipActiveTimer", &skipActiveTimer_);
-
+    ImGui::SliderFloat("skipActiveTimer", &skipActiveTimer_,0.0f,skipButtonActiveTime);
+    ImGui::SliderFloat("noActionTimer", &noActionTimer_,0.0f,noActionTime);
     ImGui::End();
 #endif //USE_IMGUI
 
@@ -118,6 +145,7 @@ void SlidePuzzleSystem::DrawUI()
 
     if (isActive_) {
         currentPuzzle_->Draw();
+        skip_->Draw();
     }
 }
 

@@ -39,7 +39,7 @@ public:
     void Game(const Vector2& screenPos);
     void Draw();
     bool IsClear() { return isClear_; };
-
+   
     //画像
     const std::vector< std::unique_ptr<Sprite>>& GetSprites() { return sprites_; };
 };

@@ -6,6 +6,7 @@
 #include"Camera.h"
 #include"PuzzleObj.h"
 #include"TextureFactory.h"
+#include"../UI/Skip/Skip.h"
 class SlidePuzzleSystem {
 public:
     SlidePuzzleSystem(const int horizontal, const int vertical, TextureFactory::Handle handle,const bool showResult);
@@ -31,8 +32,13 @@ private:
     static Puzzle* currentPuzzle_;
     std::unique_ptr<Puzzle>puzzle_ = nullptr;
     std::unique_ptr<PuzzleObj>puzzleObj_ = nullptr;
+    std::unique_ptr<Skip>skip_ = nullptr;
+
     bool isEnd_ = false;
+    bool isSkip_ = false;
     bool isActive_ = false;
     float openPuzzleBoxTimer_ = 0.0f;
     float noActionTimer_ = 0.0f;
+    //スキップボタンアクティブタイマー
+    float skipActiveTimer_ = 0.0f;
 };
