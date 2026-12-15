@@ -23,6 +23,8 @@
 #include"ItemManager/ItemManager.h"
 #include"FlagManager/FlagManager.h"
 #include"StageChangeTrigger/StageChangeTrigger.h"
+#include"../StageManager/StageManager.h"
+
 
 void Player::OnCollision(Collider* collider)
 {
@@ -65,8 +67,8 @@ void Player::OnCollision(Collider* collider)
         //カメラ上昇するコライダーに当たった時を記入していく
         eyePosition_->ShiftToUp();
 
-         isAlpha_ = false;
-      
+        isAlpha_ = false;
+
     } else {
         //カメラを下に移動する
         eyePosition_->ShftToDown();
@@ -85,7 +87,7 @@ Player::Player() {
 
     //半径をコライダーのAABBにセットする
     float radius = 0.25f;
-    SetAABB(AABB{ .min = {-radius , 0.0f ,-radius},.max = { radius , 1.5f ,radius} });
+    SetAABB(AABB{ .min = { -radius , 0.0f ,-radius },.max = { radius , 1.5f ,radius } });
     //プレイヤーの属性を設定する
     SetCollisionAttribute(CollisionTag::GetTag("Player"));
     //マスク属性を設定する
@@ -327,6 +329,8 @@ void Player::Jump()
 {
     if (!canJump_) { return; }
 
+
+
     if (isFloorHit_) {
 
         isFloorHit_ = false;
@@ -352,6 +356,14 @@ void Player::Jump()
 
     auto& transform = aniObject_->GetTransform();
     transform.translate.y += velocity_.y;
+
+
+    auto* stageManager = StageManager::GetInstance();
+    bool isWaterStage = stageManager->GetCurrentStageName() == "WaterStage";
+    if (!isWaterStage) {
+        //水のステージじゃないときは固定
+        transform.translate.y = std::clamp(transform.translate.y, 0.0f, 10.0f);
+    }
 }
 
 void Player::Zoom()
@@ -462,7 +474,7 @@ void Player::PlayerLerpAlpha(const float endAlpha)
 
 void Player::UpdateAlpha()
 {
-    
+
     if (!isPreAlpha_ && isAlpha_) {
         alphaSpeedTime_ = 0.0f;
     }
@@ -473,16 +485,16 @@ void Player::UpdateAlpha()
         //αの時はすぐ下げる
         PlayerLerpAlpha(0.0f);
     } else {
-    
+
         //不透明の時は
         alphaSpeedTime_ += TimeManager::DeltaTime();
-        alphaSpeedTime_ = std::clamp(alphaSpeedTime_,0.0f, 1.0f);
-  
+        alphaSpeedTime_ = std::clamp(alphaSpeedTime_, 0.0f, 1.0f);
+
         //一秒待ってから不透明にする
         if (alphaSpeedTime_ >= 0.5f) {
             PlayerLerpAlpha(1.0f);
         }
-   
+
     }
 
 
