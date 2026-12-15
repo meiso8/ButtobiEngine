@@ -29,7 +29,7 @@ Water::Water() {
     waveData1.frequency = 4.0f;
     object_->SetWaveData(1, waveData1);
 
-    object_->SetTemperature(0.1f);
+    object_->SetTemperature(0.375f);
 
     AABB aabb = { .min = {-12.5f,-0.5f,-12.5f},.max = {12.5f,0.5f,12.5f} };
     SetCollisionAttribute(CollisionTag::GetTag("Water"));
