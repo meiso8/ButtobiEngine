@@ -85,7 +85,7 @@ void FirstStoryScene::Update()
 
         if (InputBind::IsClick()) {
 
-            if (skip_->GetIsSkip()) {
+            if (skip_->GetIsSkipDraw()) {
                 storyOne_->Unload();
         
             } else {

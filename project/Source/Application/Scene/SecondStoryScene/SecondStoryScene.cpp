@@ -139,7 +139,7 @@ void SecondStoryScene::Update()
 
         if (InputBind::IsClick()) {
 
-            if (skip_->GetIsSkip()) {
+            if (skip_->GetIsSkipDraw()) {
                 VoiceSystem::Stop();
                 isStoryZeroEnd_ = true;
             } else {
