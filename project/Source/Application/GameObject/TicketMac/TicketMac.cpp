@@ -33,7 +33,7 @@ void TicketMac::Initialize()
     object_->SetRotate({0.0f,Math::kPi,0.0f});
     object_->SetScale({ 0.5f,0.5f,0.5f });
     object_->SetTranslate({ 0.18608491122722626f,0.0f,-2.059252977371216f});
-
+    object_->SetUseOutLine(true);
 }
 
 void TicketMac::Update()
