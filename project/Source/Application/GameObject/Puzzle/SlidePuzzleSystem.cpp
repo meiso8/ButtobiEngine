@@ -97,6 +97,8 @@ void SlidePuzzleSystem::Update(const Vector2& screenPos)
 
     ImGui::Begin("Game");
     ImGui::Checkbox("isEndPuzzle", &isEnd_);
+    ImGui::SliderFloat("skipActiveTimer", &skipActiveTimer_);
+
     ImGui::End();
 #endif //USE_IMGUI
 
