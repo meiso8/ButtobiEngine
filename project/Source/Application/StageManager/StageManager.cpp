@@ -64,7 +64,7 @@ void StageManager::TransitionStage()
 {
 
     //次のステージがセットされていたら次のステージにする
-    if (nextStage_) {
+   if (nextStage_) {
 
         collisionManager_->ClearColliders();
         //コマンドを初期化する

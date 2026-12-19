@@ -6,6 +6,7 @@
 #include"TimeManager.h"
 #include"FlagManager/FlagManager.h"
 #include"VoiceSystem/VoiceSystem.h"
+#include"Sound.h"
 namespace {
     constexpr float openPuzzleBoxTime = 1.0f;
     constexpr float noActionTime = 120.0f;
@@ -98,7 +99,11 @@ void SlidePuzzleSystem::Update(const Vector2& screenPos)
         skipActiveTimer_ -= TimeManager::DeltaTime();
         if (skipActiveTimer_ <= 0.0f) {
             //skipButtonを描画する
-            skip_->SetIsDraw(true);
+            if (!skip_->GetIsSkipDraw())
+            {
+                skip_->SetIsDraw(true);
+                Sound::PlaySE(SoundFactory::BELL);
+            }
             skipActiveTimer_ = 0.0f;
         }
 
