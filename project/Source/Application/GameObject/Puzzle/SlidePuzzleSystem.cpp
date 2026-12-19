@@ -9,8 +9,8 @@
 #include"Sound.h"
 namespace {
     constexpr float openPuzzleBoxTime = 1.0f;
-    constexpr float noActionTime = 120.0f;
-    constexpr float skipButtonActiveTime = 180.0f;
+    constexpr float noActionTime = 60.0f;
+    constexpr float skipButtonActiveTime = 80.0f;
 }
 
 Puzzle* SlidePuzzleSystem::currentPuzzle_ = nullptr;
