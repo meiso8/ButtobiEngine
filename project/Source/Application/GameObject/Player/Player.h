@@ -85,12 +85,15 @@ public:
     const float& GetZoomTimer() { return zoomTimer_; }
 
 
+
     /// @brief ジャンプ可能かを設定する
     /// @param canJump ジャンプ可能か
     void SetCanJump(const bool canJump) { canJump_ = canJump; };
     /// @brief サーモグラフィー
     void Thermography();
-
+    /// @brief サーモグラフィーエンドフラグ
+    /// @return エンドフラグ
+    const bool* GetIsThermographyEnd() { return &isThermographyEnd_; };
 
 private:
     void Move();

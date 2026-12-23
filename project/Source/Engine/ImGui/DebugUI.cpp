@@ -609,9 +609,10 @@ void DebugUI::CheckModels() {
 void DebugUI::CheckInput() {
 #ifdef USE_IMGUI
     if (ImGui::TreeNode("Input")) {
+        const float width = static_cast<float>(Window::GetClientWidth());
 
-        ImGui::SliderFloat2("mousePos", &Input::GetMousePos().x, 0.0f, 1280.0f);
-        ImGui::SliderFloat2("cursorPos", &Input::GetCursorPosition().x, 0.0f, 1280.0f);
+        ImGui::SliderFloat2("mousePos", &Input::GetMousePos().x, 0.0f, width);
+        ImGui::SliderFloat2("cursorPos", &Input::GetCursorPosition().x, 0.0f, width);
 
         for (int i = 0; i < 4; ++i) {
             CheckXInput(i);
@@ -678,12 +679,13 @@ void DebugUI::CheckSprite(Sprite& sprite, const char* label) {
     ImGui::Begin("Sprite");
 
     if (ImGui::TreeNode(label)) {
+        const float width = static_cast<float>(Window::GetClientWidth());
 
         if (ImGui::TreeNode("transform2D")) {
-            ImGui::SliderFloat2("pos", &sprite.GetPosition().x, -1280.0f, 1280.0f);
+            ImGui::SliderFloat2("pos", &sprite.GetPosition().x, -width, width);
             ImGui::SliderFloat("rotation", &sprite.GetRotate(), 0.0f, Math::kPi *2.0f);
-            ImGui::SliderFloat2("scale", &sprite.GetScale().x, -1280.0f, 1280.0f);
-            ImGui::SliderFloat2("size", &sprite.GetSize().x, -1280.0f, 1280.0f);
+            ImGui::SliderFloat2("scale", &sprite.GetScale().x, -width, width);
+            ImGui::SliderFloat2("size", &sprite.GetSize().x, -width, width);
             ImGui::TreePop();
         }
 
@@ -694,8 +696,8 @@ void DebugUI::CheckSprite(Sprite& sprite, const char* label) {
             ImGui::SliderFloat2("anchorPoint", &sprite.GetAnchorPoint().x, 0.0f, 1.0f);
             ImGui::Checkbox("isFlipX", &sprite.GetIsFlipX());
             ImGui::Checkbox("isFlipY", &sprite.GetIsFlipY());
-            ImGui::SliderFloat2("textureLeftTop", &sprite.GetTextureLeftTop().x, 0.0f, 1280.0f);
-            ImGui::SliderFloat2("textureSize", &sprite.GetTextureSize().x, 0.0f, 1280.0f);
+            ImGui::SliderFloat2("textureLeftTop", &sprite.GetTextureLeftTop().x, 0.0f, width);
+            ImGui::SliderFloat2("textureSize", &sprite.GetTextureSize().x, 0.0f, width);
             ImGui::TreePop();
         }
 
@@ -747,12 +749,14 @@ void DebugUI::CheckFont(Font& font, const char* label)
 #ifdef USE_IMGUI
 
     if (ImGui::TreeNode(label)) {
+        const float width = static_cast<float>(Window::GetClientWidth());
+
 
         if (ImGui::TreeNode("transform2D")) {
-            ImGui::SliderFloat2("pos", &font.GetPosition().x, -1280.0f, 1280.0f);
+            ImGui::SliderFloat2("pos", &font.GetPosition().x, -width, width);
             ImGui::SliderFloat("rotation", &font.GetRotate(), 0.0f, Math::kPi *2.0f);
-            ImGui::SliderFloat2("scale", &font.GetScale().x, -1280.0f, 1280.0f);
-            ImGui::SliderFloat2("size", &font.GetSize().x, -1280.0f, 1280.0f);
+            ImGui::SliderFloat2("scale", &font.GetScale().x, -width, width);
+            ImGui::SliderFloat2("size", &font.GetSize().x, -width, width);
             ImGui::TreePop();
         }
 
@@ -763,8 +767,8 @@ void DebugUI::CheckFont(Font& font, const char* label)
             ImGui::SliderFloat2("anchorPoint", &font.GetAnchorPoint().x, 0.0f, 1.0f);
             ImGui::Checkbox("isFlipX", &font.GetIsFlipX());
             ImGui::Checkbox("isFlipY", &font.GetIsFlipY());
-            ImGui::SliderFloat2("textureLeftTop", &font.GetTextureLeftTop().x, 0.0f, 1280.0f);
-            ImGui::SliderFloat2("textureSize", &font.GetTextureSize().x, 0.0f, 1280.0f);
+            ImGui::SliderFloat2("textureLeftTop", &font.GetTextureLeftTop().x, 0.0f, width);
+            ImGui::SliderFloat2("textureSize", &font.GetTextureSize().x, 0.0f, width);
             ImGui::TreePop();
         }
 
@@ -1580,9 +1584,13 @@ void DebugUI::ShowMainViewPort(CbvSrvUavDescriptorHeap* srvDescriptorHeap, const
         // 全画面表示っぽくするために、タイトルバー、移動、リサイズ、折りたたみを無効化
     } else {
         if (isTabTriggered) {
+            float hWidth = static_cast<float>(Window::GetClientWidth()) * 0.5f;
+            float hHeight = static_cast<float>(Window::GetClientHeight()) * 0.5f;
+
             // 戻った瞬間だけ 800x600にして画面中央へ
             ImGui::SetNextWindowPos(screen_center, ImGuiCond_Always, ImVec2(1.0f, 1.0f));
-            ImGui::SetNextWindowSize(ImVec2(640.0f, 360.0f), ImGuiCond_Always);
+
+            ImGui::SetNextWindowSize(ImVec2(hWidth, 360.0f), ImGuiCond_Always);
         }
     }
 

@@ -20,6 +20,7 @@ public:
     static bool IsPressSpeedButton();
     static bool IsTriggerJump();
     static bool IsClickR();
+    static bool IsClickReleaseR();
     static bool IsClickPressR();
     static bool IsTriggerMenuKey();
 

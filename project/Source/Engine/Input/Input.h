@@ -61,6 +61,12 @@ public:
     /// @param index マウスボタンの番号　0 =左 1 = 右　2 = 中　3 = XButton2
     /// @return トリガーされたかどうか
     static bool IsTriggerMouse(uint32_t index);
+
+    /// @brief マウスがリリースされた状態かどうかを取得する
+    /// @param index マウスボタンの番号　0 =左 1 = 右　2 = 中　3 = XButton2
+    /// @return リリースされたかどうか
+    static bool IsReleaseMouse(uint32_t index);
+
     /// @brief マウスの座標を得る
     /// @return マウスの座標
     static Vector2& GetMousePos();
@@ -98,6 +104,11 @@ public:
     /// @param dwUserIndex コントローラーのインデックス
     /// @return 判定結果
     static bool IsControllerTriggerButton(UINT16 button, DWORD dwUserIndex);
+    /// @brief コントローラーのボタンリリース判定
+    /// @param button ボタンの値
+    /// @param dwUserIndex コントローラーのインデックス
+    /// @return 判定結果
+    static bool IsControllerReleaseButton(UINT16 button, DWORD dwUserIndex);
     /// @brief コントローラーのLTRTのボタンが押されているかどうかを得る
     /// @param type BUTTON_LEFTかBUTTON_RIGHTをいれる
     /// @param dwUserIndex コントローラーのインデックス
