@@ -2,6 +2,7 @@
 #include"ModelManager.h"
 #include"Model.h"
 #include"Sound.h"
+#include"FlagManager/FlagManager.h"
 
 Gate::Gate()
 {
@@ -58,7 +59,11 @@ void Gate::Update()
                     //アニメーション終了時
                     if (!isOpen_) {
                         //開くアニメーション終了時　オープン
-                        Sound::PlayOriginSE(SoundFactory::CORRECT);
+                        if (!FlagManager::HasFlag("isOpenGate")) {
+                            Sound::PlayOriginSE(SoundFactory::CORRECT);
+                            FlagManager::SetFlag("isOpenGate");
+                        }
+                      
                         isOpen_ = true;
                     }
                 }
