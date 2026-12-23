@@ -49,9 +49,8 @@ void PasswordText::Update()
         return;
     }
     if (isUnLock_) {
-
-        isActive_ = false;
         //ロックが解除されたら今後処理を行わない
+        isActive_ = false;
         return;
     }
 
@@ -59,18 +58,8 @@ void PasswordText::Update()
         webSprite_->SetColor({ COLOR::RED });
 
         if (InputBind::IsClick()) {
-            //// 既定のブラウザでURLを開く
-            //ShellExecuteW(
-            //    nullptr,            // 親ウィンドウのハンドル（nullptrでも可）
-            //    L"open",            // 実行する操作
-            //    L"https://meiso-labyrinth.netlify.app/", // 開きたいURL
-            //    nullptr,            // パラメータ（URLの場合は不要）
-            //    nullptr,            // 作業ディレクトリ（URLの場合は不要）
-            //    SW_SHOWNORMAL       // 開くときのウィンドウの状態
-            //);
-
+            //ウェブサイトを起動する
             netWork_->OnButtonClicked();
-
         }
     } else {
         webSprite_->SetColor({ COLOR::WHITE });
@@ -82,6 +71,8 @@ void PasswordText::Update()
             //成功音
             SoundManager::PlayCorrectSE();
             isUnLock_ = true;
+            //Windowを最前面にする
+            Window::SetForegroundFlag(true);
         }
     }
 

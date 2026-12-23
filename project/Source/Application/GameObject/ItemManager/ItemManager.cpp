@@ -108,7 +108,12 @@ void ItemManager::Update() {
         };
     }
 
-    itemSlot_.Update();
+    itemSlot_.ToScreen();
+}
+
+void ItemManager::UpdateUI()
+{
+    itemSlot_.SlotUpdate();
 }
 
 void ItemManager::DrawItemSlotItem()

@@ -19,6 +19,11 @@
 
 int32_t Window::clientWidth_ = 1280;
 int32_t Window::clientHeight_ = 720;
+bool Window::isWindowForeground_ = true;
+bool Window::isSetForeground_ = false;
+
+ bool Window::isWindowActive_ = true;
+
 // ウィンドウプロシージャ
 LRESULT CALLBACK Window::WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 
@@ -44,7 +49,8 @@ LRESULT CALLBACK Window::WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 #endif
         break;
     case WM_CHAR:
-        Input::PushChar(static_cast<char32_t>(wparam)); // ← ここで文字を渡す！ 
+        // ここで文字を渡す 
+        Input::PushChar(static_cast<char32_t>(wparam));
         break;
     }
 
@@ -108,6 +114,42 @@ bool Window::ExecuteCommandHidden(const std::wstring& commandLine, DWORD& exitCo
     CloseHandle(processInformation.hThread);
 
     return true;
+}
+
+bool Window::GetWindowForeGround()
+{
+    return isWindowForeground_;
+}
+
+bool Window::GetWindowActive()
+{
+    return isWindowActive_;
+}
+
+void Window::SetForegroundFlag(const bool flag)
+{
+    isSetForeground_ = flag;
+}
+
+void Window::SetWindowForeground()
+{
+
+    // ゲームを表示・復帰
+    ShowWindow(hwnd_, IsIconic(hwnd_) ? SW_RESTORE : SW_SHOW);
+
+    HWND  foregroundHWnd = GetForegroundWindow();
+    if (foregroundHWnd==hwnd_) {
+        return;
+    }
+    if (foregroundHWnd) {
+        ShowWindow(foregroundHWnd, SW_MINIMIZE);
+    }
+
+    SetForegroundWindow(hwnd_);
+    SetActiveWindow(hwnd_);
+    //Windowが一つの時はいらないが、同じアプリ内でWindowをフォーカスするという関数があるんやって～
+    SetFocus(hwnd_);
+
 }
 
 Window::Window(const std::wstring& title, const int32_t& clientWidth, const int32_t& clientHeight)
@@ -188,5 +230,31 @@ void Window::Finalize()
     CoUninitialize();
 
     LogFile::Log("Finalize WindowClass");
+}
+
+void Window::Update()
+{
+    //Windowを最前面にする
+    if (isSetForeground_) {
+        SetWindowForeground();
+        isSetForeground_ = false;
+    }
+
+    //ウィンドウが最前面かを調べる
+    JudgeWindowForeground();
+    //アクティブか調べる
+    JudgeWindowActive();
+}
+
+void Window::JudgeWindowForeground()
+{
+    HWND  hWnd = GetForegroundWindow();
+    isWindowForeground_ = (hwnd_ = hWnd) ? true : false;
+}
+
+void Window::JudgeWindowActive()
+{   
+    HWND hWnd = GetActiveWindow();
+    isWindowActive_ = (hwnd_ = hWnd) ? true : false;
 }
 

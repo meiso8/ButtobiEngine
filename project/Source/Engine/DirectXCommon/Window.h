@@ -24,6 +24,8 @@ public:
     );
     /// @brief 終了処理
     void Finalize();
+    /// @brief 更新処理
+    void Update();
 
     HINSTANCE GetHInstance()const { return wc_.hInstance; }
     HWND GetHwnd() { return hwnd_; }
@@ -41,11 +43,33 @@ public:
     /// @param exitCode 終了コード
     /// @return 成功したかどうか
     static bool ExecuteCommandHidden(const std::wstring& commandLine, DWORD& exitCode);
+    /// @brief ウィンドウが最前面か
+    /// @return ウィンドウが最前面か
+    static bool GetWindowForeGround();
+
+    static bool GetWindowActive();
+    /// @brief ウィンドウを最前面表示するかのフラグ
+    /// @param flag フラグ
+    static void SetForegroundFlag(const bool flag);
+private:
+    /// @brief Windowを最前面にする、もし別のアプリが開いていたらそのアプリのウィンドウを最小化する
+    void SetWindowForeground();
+    /// @brief ウィンドウがアクティブかを調べる
+    void JudgeWindowForeground();
+    /// @brief ウィンドウがアクティブかを調べる
+    void JudgeWindowActive();
 private:
     /// @brief ウィンドウクラス  
     WNDCLASS wc_{};
     /// @brief ウィンドウハンドル  
     HWND hwnd_ = nullptr;
+    /// @brief ウィンドウ最前面か
+    static bool isWindowForeground_;
+    /// @brief ウィンドウ最前面か
+    static bool isWindowActive_;
+    /// @brief 最前面設定をするか
+    static bool isSetForeground_;
+
     //クライアント領域のサイズ  
     static int32_t clientWidth_;
     static int32_t clientHeight_;

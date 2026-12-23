@@ -16,6 +16,7 @@ public:
     void Init();
     /// @brief 更新
     void Update();
+    void UpdateUI();
     /// @brief アイテムの描画
     void DrawItemSlotItem();
     /// @brief 描画関数

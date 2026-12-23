@@ -51,9 +51,11 @@ void UIManager::UpdateGage()
 
 void UIManager::UpdatePauseScreen()
 {
+
     buttonSprite_->Update();
 
     if (pauseScreen_->GetIsActive()) {
+        //ポーズスクリーンがアクティブなら
         curPos_->Update();
     } else {
         curPos_->Initialize();
@@ -61,9 +63,7 @@ void UIManager::UpdatePauseScreen()
         if(!Input::IsPressKey(DIK_ESCAPE)) {
             Input::SetCursorPosition(*curPos_->GetScreenPosPtr());
         }
-   
 #endif // _RELEASE
-
     }
 
     pauseScreen_->Update();
