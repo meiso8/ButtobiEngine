@@ -4,7 +4,7 @@ GateSensor::GateSensor()
 {
     SetWorldMatrix(transform_);
     // AABBを設定（仮のサイズ）
-    SetAABB({ {-0.75f, 0.0f, -1.5f}, {0.75f, 2.0f, 1.5f} });
+    SetAABB({ {-0.75f, 0.0f, -1.75f}, {0.75f, 2.0f, 1.75f} });
 
 
     SetCollisionAttribute(CollisionTag::GetTag("Sensor"));
