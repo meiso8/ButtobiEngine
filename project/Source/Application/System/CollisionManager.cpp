@@ -25,8 +25,8 @@ Sphere ColliderWorldPos::GetSphereWorldPos(Collider* sphere)
 void CollisionManager::CheckAllCollisions() {
 
     for (auto& collider : colliders_) {
-        //計算フラグをfalseにする
-        collider->InitCalculatedThisFrameAndCollidedFlag();
+        //falseにする
+        collider->InitCollisionFlag();
     }
 
     // リスト内のペアを総当たり
@@ -108,7 +108,7 @@ void CollisionManager::CheckCollisionAABBPair(Collider* colliderA, Collider* col
     AABB worldPosB = ColliderWorldPos::GetAABBWorldPos(colliderB);
 
     colliderA->SetCollisionInfo(GetCollisionInfo(worldPosA, worldPosB));
-    colliderB->SetCollisionInfo(GetCollisionInfo(worldPosA, worldPosB));
+    colliderB->SetCollisionInfo(GetCollisionInfo(worldPosB, worldPosA));
 
     // 衝突判定
     if (colliderA->GetCollisionInfo().collided && colliderB->GetCollisionInfo().collided) {

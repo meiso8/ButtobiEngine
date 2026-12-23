@@ -214,8 +214,8 @@ void MummyStage::CheckCollision(CollisionManager& collisionManager, RaySprite& r
     collisionManager.AddCollider(mummy_->GetPlatform());
     collisionManager.AddCollider(papyrus_.get());
 
-    //Waterのかべ
-    for (auto& [type, object] : mummyRoom_.get()->GetFieldPoses()) {
+    //かべ
+    for (auto& [type, object] : mummyRoom_.get()->GetWalls()) {
         collisionManager.AddCollider(object.get());
     }
 

@@ -17,5 +17,6 @@ public:
     void SetOutline(const bool flag);
 private:
     std::unique_ptr<Object3d> object_ = nullptr;
+
 };
 

@@ -7,11 +7,11 @@ void PapyrusWall::SetWallPos() {
     constexpr float wallThickness = 1.0f;
     constexpr float halfWall = wallThickness * 0.5f;
 
-    fieldPoses_[Wall0]->SetPos({ 0.0f, 0.0f, -(halfDepth ) }); // 奥
-    fieldPoses_[Wall1]->SetPos({ 0.0f, 0.0f,  (halfDepth) }); // 手前
-    fieldPoses_[Wall2]->SetPos({ -(halfWidth), 0.0f, 0.0f }); // 左
-    fieldPoses_[Wall3]->SetPos({ (halfWidth), 0.0f, 0.0f }); // 右
-    fieldPoses_[Floor]->SetPos({ 0.0f, -1.5f- halfWall, 0.0f }); // 床
+    walls_[Wall0]->SetPos({ 0.0f, 0.0f, -(halfDepth ) }); // 奥
+    walls_[Wall1]->SetPos({ 0.0f, 0.0f,  (halfDepth) }); // 手前
+    walls_[Wall2]->SetPos({ -(halfWidth), 0.0f, 0.0f }); // 左
+    walls_[Wall3]->SetPos({ (halfWidth), 0.0f, 0.0f }); // 右
+    floor_->SetPos({ 0.0f, -1.5f- halfWall, 0.0f }); // 床
     //fieldPoses_[Ceiling]->SetPos({ 0.0f,  (halfHeight + halfWall), 0.0f }); // 天井
 }
 
@@ -23,10 +23,6 @@ void PapyrusWall::Draw()
 {
     buildingPos_->SetLightMode(Object3d::kLightModeHalfL);
     buildingPos_->Draw();
-
-    /* for (const auto& [type, pos] : fieldPoses_) {
-         pos->Draw(camera);
-     }*/
 }
 
 void PapyrusWall::SetWallAABB() {
@@ -56,18 +52,13 @@ void PapyrusWall::SetWallAABB() {
     aabbs_[Wall3] = wallLongZ;
 
     // 床（Yマイナス側）
-    aabbs_[Floor] = {
+    AABB floorAABB = {
         {-11.5f, -0.5f, -11.5f},
         { 11.5f, 0.5f,  11.5f}
     };
 
-    // 天井（Yプラス側）←追加
-    //aabbs_[Ceiling] = {
-    //    {-11.5f, 10.6f, -8.35f},
-    //    { 11.5f, 11.6f,  8.35f}
-    //};
-
-    for (const auto& [type, pos] : fieldPoses_) {
+    for (const auto& [type, pos] : walls_) {
         pos->SettingAABB(aabbs_[type]);
     }
+    floor_->SettingAABB(floorAABB);
 }

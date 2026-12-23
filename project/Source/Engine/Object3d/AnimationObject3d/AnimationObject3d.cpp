@@ -50,6 +50,11 @@ void AnimationObject3d::Update()
 
 }
 
+void AnimationObject3d::OnlyWorldTransformUpdate()
+{
+    WorldTransformUpdate(worldTransform_);
+}
+
 const std::map<std::string, Animation>& AnimationObject3d::GetAnimations()const
 {
     return skinningModel_->GetModelData()->animations_;

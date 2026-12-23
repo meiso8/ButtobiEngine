@@ -91,7 +91,7 @@ void AmenEasyStage::CheckCollision(CollisionManager& collisionManager, RaySprite
     collisionManager.AddCollider(slidePuzzleSystem_->GetPuzzleObj());
 
     // 壁との当たり判定
-    for (auto& [type, object] : backGround_->GetBuilding()->GetFieldPoses()) {
+    for (auto& [type, object] : backGround_->GetBuilding()->GetWalls()) {
         collisionManager.AddCollider(object.get());
     }
 

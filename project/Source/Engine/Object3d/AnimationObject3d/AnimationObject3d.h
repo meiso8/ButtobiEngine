@@ -22,6 +22,7 @@ public:
 
     //オーバーライド
     void Update()override;
+    void OnlyWorldTransformUpdate();
     void UpdateAniTimer(const bool& isLoop = true);
     bool IsAnimEnd();
     void Draw(const BlendMode& blendMode = kBlendModeNormal, 

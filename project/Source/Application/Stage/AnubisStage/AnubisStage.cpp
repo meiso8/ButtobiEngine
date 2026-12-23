@@ -77,7 +77,7 @@ void AnubisStage::CheckCollision(CollisionManager& collisionManager,RaySprite& r
     anubisBlockMap_->RayCastHit(raySprite);
 
     // 壁との当たり判定
-    for (auto& [type, object] : backGround_->GetBuilding()->GetFieldPoses()) {
+    for (auto& [type, object] : backGround_->GetBuilding()->GetWalls()) {
         collisionManager.AddCollider(object.get());
     }
 

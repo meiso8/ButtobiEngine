@@ -51,7 +51,7 @@ private:
 	Matrix4x4* worldMat_ = nullptr;
 
 	Vector3 tempWorldTransform_ = {0.0f};
-	bool isCalculatedThisFrame_ = false; // 今フレーム計算済みかどうかのフラグ
+
 #ifdef _DEVELOP
 	//デバッグ用
 	std::unique_ptr<Primitive>debugMesh_ = nullptr;
@@ -62,7 +62,7 @@ public:
 	Collider();
 	virtual ~Collider();
 
-	void InitCalculatedThisFrameAndCollidedFlag();
+	void InitCollisionFlag();
 	/// @brief 衝突時コールバック関数
 	virtual void OnCollision(Collider* collider) {
 		(void)collider;

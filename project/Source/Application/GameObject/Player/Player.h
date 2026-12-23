@@ -99,7 +99,7 @@ private:
     void Move();
     void Jump();
     void Zoom();
-
+    void Hit();
     void PlayerLerpAlpha(const float endAlpha);
     void UpdateAlpha();
     void MouseLook();
@@ -108,6 +108,7 @@ private:
     //目の位置
     std::unique_ptr<EyePosition>eyePosition_ = nullptr;
     Vector3 worldEyePos_{};
+
 
 #pragma region//カメラ情報
     //カメラ速度
@@ -122,6 +123,9 @@ private:
     bool isZoom_ = false;
     //ズーム開始タイマー
     float zoomStartTimer_ = 0.0f;
+
+    //カメラをアップにするかどうか
+    bool isHitCameraUp_ = false;
 #pragma endregion
 
     //キャラクター状態

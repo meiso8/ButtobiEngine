@@ -77,7 +77,7 @@ void WaterStage::CheckCollision(CollisionManager& collisionManager, RaySprite& r
     blockMap_->RayCastHit(raySprite);
 
     //Waterのかべ
-    for (auto& [type, object] : papyrusWall_.get()->GetFieldPoses()) {
+    for (auto& [type, object] : papyrusWall_.get()->GetWalls()) {
         collisionManager.AddCollider(object.get());
     }
 

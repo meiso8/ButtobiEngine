@@ -12,7 +12,7 @@ TicketMac::TicketMac()
     object_->SetTemperature(0.1f);
     AABB aabb = { .min = {-0.5f,0.0f,-0.5f},.max = {0.5f,1.5f,0.5f} };
 
-    SetCollisionAttribute(CollisionTag::GetTag("TicketMac"));
+    SetCollisionAttribute(CollisionTag::GetTag("TicketMac") | CollisionTag::GetTag("Wall"));
     SetCollisionMask(CollisionTag::GetTag("Player") | CollisionTag::GetTag("Enemy")); // プレイヤーや壁と衝突
 
     //サイズに合わせる
@@ -20,6 +20,8 @@ TicketMac::TicketMac()
     SetWorldMatrix(object_->GetWorldTransform().matWorld_);
     object_->SetUseOutLine(true);
 
+
+ 
 }
 
 TicketMac::~TicketMac()

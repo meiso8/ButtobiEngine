@@ -91,7 +91,7 @@ void Gate::Update()
 
     // 開いているときのコライダー設定。
     if (isOpen_) {
-        SetCollisionAttribute(CollisionTag::GetTag("unKnown"));
+        SetCollisionAttribute(0);
     } else {
         SetCollisionAttribute(CollisionTag::GetTag("Wall"));
     }

@@ -74,7 +74,7 @@ void BastetStage::CheckCollision(CollisionManager& collisionManager, RaySprite& 
     bastetBlockMap_->RayCastHit(raySprite);
 
     // 壁との当たり判定
-    for (auto& [type, object] : backGround_->GetBuilding()->GetFieldPoses()) {
+    for (auto& [type, object] : backGround_->GetBuilding()->GetWalls()) {
         collisionManager.AddCollider(object.get());
     }
 

@@ -180,6 +180,8 @@ void MedjedStage::CheckCollision(CollisionManager& collisionManager, RaySprite& 
             }
 
         }
+        //medjedが床と判定するから
+        collisionManager.AddCollider(backGround_->GetBuilding()->GetFloor().get());
 
     } else {
         for (auto& medjed : medjedManager_->GetAllMedjeds()) {
@@ -189,7 +191,7 @@ void MedjedStage::CheckCollision(CollisionManager& collisionManager, RaySprite& 
     }
 
     // 壁との当たり判定
-    for (auto& [type, object] : backGround_->GetBuilding()->GetFieldPoses()) {
+    for (auto& [type, object] : backGround_->GetBuilding()->GetWalls()) {
         collisionManager.AddCollider(object.get());
     }
 
