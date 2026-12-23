@@ -16,18 +16,20 @@ PasswordText::PasswordText()
 
     infoText_.Initialize(meiryob);
 
+    float width = static_cast<float>(Window::GetClientWidth());
+    float height = static_cast<float>(Window::GetClientHeight());
+
+
     //情報テキストa
     infoText_.SetString(U"サイトからチケットを購入してください");
-    infoText_.SetPosition({ 640, 256 });
+    infoText_.SetPosition({ width*0.5f, 256 });
     infoText_.SetColor({ 1, 1, 1, 1 });
     infoText_.SetAlign(Text::TextAlign::Center);
     infoText_.SetBlendMode(BlendMode::kBlendModeNormal);
 
-    float width = static_cast<float>(Window::GetClientWidth());
-    float height = static_cast<float>(Window::GetClientHeight());
 
     webSprite_ = std::make_unique<Sprite>();
-    webSprite_->Create(TextureFactory::WEB_SITE, { width * 0.5f,360.0f });
+    webSprite_->Create(TextureFactory::WEB_SITE, { width * 0.5f,height*0.5f });
     webSprite_->SetAnchorPoint({ 0.5f,0.5f });
 
     //ネットワーク

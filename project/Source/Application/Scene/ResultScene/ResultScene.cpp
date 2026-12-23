@@ -18,9 +18,11 @@ ResultScene::ResultScene()
 
     skip_ = std::make_unique<Skip>();
 
+    float hWidth = static_cast<float>(Window::GetClientWidth())*0.5f;
+    float hHeight = static_cast<float>(Window::GetClientHeight()) * 0.5f;
 
     symbolSprite_ = std::make_unique<Sprite>();
-    symbolSprite_->Create(TextureFactory::Handle::PUZZLE, { 640.0f, 360.0f });
+    symbolSprite_->Create(TextureFactory::Handle::PUZZLE, { hWidth, hHeight });
     symbolSprite_->SetAnchorPoint({ 0.5f, 0.5f });
 
     // 切り替えるテクスチャの順番
@@ -32,7 +34,7 @@ ResultScene::ResultScene()
     };
 
     creditSprite_ = std::make_unique<Sprite>();
-    creditSprite_->Create(TextureFactory::Handle::CREDIT, { 640.0f, 360.0f });
+    creditSprite_->Create(TextureFactory::Handle::CREDIT, { hWidth, hHeight });
     creditSprite_->SetAnchorPoint({ 0.5f, 0.5f });
     medjed_ = std::make_unique<ResultMedjed>();
 

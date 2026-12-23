@@ -32,11 +32,11 @@ PauseScreen::PauseScreen()
     sprites_[kBlackScreen]->SetSize({ width,height });
 
     sprites_[kBackToGame]->Create(TextureFactory::BUTTON_BACK_TO_GAME, { 0.0f,0.0f }, { 1.0f,1.0f,1.0f,1.0f });
-    pos_[kBackToGame] = { 256.0f + 128.0f,  528.0f + sprites_[kBackToGame]->GetSize().y * 0.5f };
+    pos_[kBackToGame] = { 256.0f + 128.0f,height- 192.0f + sprites_[kBackToGame]->GetSize().y * 0.5f };
     sprites_[kBackToGame]->SetAnchorPoint({ 0.5f,0.5f });
 
     sprites_[kBackToTitle]->Create(TextureFactory::BUTTON_BACK_TO_TITLE, { 0.0f,0.0f }, { 1.0f,1.0f,1.0f,1.0f });
-    pos_[kBackToTitle] = { width - sprites_[kBackToTitle]->GetSize().x * 0.5f - 256.0f,  528.0f + sprites_[kBackToTitle]->GetSize().y * 0.5f };
+    pos_[kBackToTitle] = { width - sprites_[kBackToTitle]->GetSize().x * 0.5f - 256.0f, height- 192.0f + sprites_[kBackToTitle]->GetSize().y * 0.5f };
     sprites_[kBackToTitle]->SetAnchorPoint({ 0.5f,0.5f });
 
     for (int i = kBackToGame; i < sprites_.size(); ++i) {
@@ -123,7 +123,9 @@ void PauseScreen::Update()
     Vector2 pos = pos_[kBackToGame];
 
     if (isLookGameItem_) {
-        pos.x = 640.0f;
+
+        float width = static_cast<float>(Window::GetClientWidth());
+        pos.x = width*0.5f;
     }
 
     sprites_[kBackToGame]->SetPosition(pos);

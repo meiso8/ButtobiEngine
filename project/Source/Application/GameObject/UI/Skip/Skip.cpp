@@ -4,7 +4,7 @@
 Skip::Skip()
 {
     skipSprite_ = std::make_unique<Sprite>();
-    skipSprite_->Create(TextureFactory::Handle::SKIP, { 1280.0f - 128.0f - 64.0f, 720.0f - 64.0f });
+    skipSprite_->Create(TextureFactory::Handle::SKIP, { static_cast<float>(Window::GetClientWidth()) - 128.0f - 64.0f,  static_cast<float>(Window::GetClientHeight()) - 64.0f });
     skipSprite_->SetAnchorPoint({ 0.5f, 0.5f });
     skipSprite_->SetColor({ 1.0f,1.0f,1.0f,1.0f });
 }

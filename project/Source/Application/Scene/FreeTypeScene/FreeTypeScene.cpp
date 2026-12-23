@@ -16,20 +16,24 @@ FreeTypeScene::FreeTypeScene()
     text_.Initialize(handle_);
     pressSpaceText_.Initialize(handle_);
 
+
+    const float width = static_cast<float>(Window::GetClientWidth());
+    const float height= static_cast<float>(Window::GetClientHeight());
+
     text_.SetString(U"\U00013000ButtobiEngine");
-    text_.SetPosition({ 640, 360 });
+    text_.SetPosition({ width*0.5f,height*0.5f });
     text_.SetColor({ 1, 0, 0, 1 });
     text_.SetAlign(Text::TextAlign::Center);
     text_.SetBlendMode(BlendMode::kBlendModeNormal);
 
     pressSpaceText_.SetString(U"SPACE");
-    pressSpaceText_.SetPosition({ 640, 360 + 128 });
+    pressSpaceText_.SetPosition({ width * 0.5f,height * 0.5f + 128 });
     pressSpaceText_.SetColor({ 1, 0, 0, 1 });
     pressSpaceText_.SetAlign(Text::TextAlign::Center);
     pressSpaceText_.SetBlendMode(BlendMode::kBlendModeNormal);
     sprite_ = std::make_unique<Sprite>();
     sprite_->Create(TextureFactory::NUMBERS, { 0,0 });
-    sprite_->SetSize({ 1280,720 });
+    sprite_->SetSize({ width,height });
 
     skyBoxObj_ = std::make_unique<SkyboxObject3d>();
     skyBoxObj_->Create();

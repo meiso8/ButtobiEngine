@@ -71,7 +71,8 @@ void SoundManager::Update()
 
     if (hasSolarDisc && InputBind::IsClickR()) {
         //サーモグラフィ
-        Sound::PlayOriginSE(SoundFactory::Thermography, 2.0f);
+        Sound::Stop(SoundFactory::Thermography);
+        Sound::PlaySE(SoundFactory::Thermography, 2.0f);
     }
 
     if (hasSolarDisc && InputBind::IsClickPressR()) {

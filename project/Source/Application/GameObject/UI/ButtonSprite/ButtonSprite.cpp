@@ -31,12 +31,12 @@ ButtonSprite::ButtonSprite()
     sprites_[kButton_UI_RB]->SetTexture(TextureFactory::UI_RB);
     sprites_[kButton_UI_X]->SetTexture(TextureFactory::UI_X);
 
-    sprites_[kButton_UI_A]->SetPosition({ 1080.0f,640.0f });
-    sprites_[kButton_UI_L]->SetPosition({ 108.0f,600.0f });
+    sprites_[kButton_UI_A]->SetPosition({ width-200.0f,height-80.0f });
+    sprites_[kButton_UI_L]->SetPosition({ 108.0f,height-120.0f });
     sprites_[kButton_UI_LB]->SetPosition({ 64.0f,32.0f });
-    sprites_[kButton_UI_R]->SetPosition({ 1080.0f,540.0f });
-    sprites_[kButton_UI_RB]->SetPosition({ 1080.0f,48.0f });
-    sprites_[kButton_UI_X]->SetPosition({ 1048.0f+60.0f+16.0f,592.0f+18.0f });
+    sprites_[kButton_UI_R]->SetPosition({ width - 200.0f,height-180.0f });
+    sprites_[kButton_UI_RB]->SetPosition({ width - 200.0f,48.0f });
+    sprites_[kButton_UI_X]->SetPosition({ width -156.0f,height -110.0f });
 
     sprites_[kButton_UI_RB]->SetAnchorPoint({ 0.5f,0.5f });
     sprites_[kButton_UI_X]->SetAnchorPoint({ 0.5f,0.5f });

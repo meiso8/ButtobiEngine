@@ -47,7 +47,7 @@ void SlidePuzzleSystem::Initialize(const Vector3& pos, const float& rotY)
     skipActiveTimer_ = skipButtonActiveTime;
 
     skip_->Initialize();
-    skip_->SetPos({ 1280.0f - 128.0f - 64.0f,  64.0f });
+    skip_->SetPos({ static_cast<float>(Window::GetClientWidth()) - 128.0f - 64.0f,  64.0f});
 }
 
 void SlidePuzzleSystem::InitStaticActiveFlag()
