@@ -41,9 +41,7 @@ ButtonSprite::ButtonSprite()
     sprites_[kButton_UI_RB]->SetAnchorPoint({ 0.5f,0.5f });
     sprites_[kButton_UI_X]->SetAnchorPoint({ 0.5f,0.5f });
 
-    thermoGraphySprite_ = std::make_unique<Sprite>();
-    thermoGraphySprite_->Create(TextureFactory::UI_THERMOGRAPHY, { width*0.5f,height*0.5f});
-    thermoGraphySprite_->SetAnchorPoint({ 0.5f,0.5f });
+
 
     for (auto& sprite : sprites_) {
         sprite->AdjustTextureSize();
@@ -59,8 +57,6 @@ ButtonSprite::~ButtonSprite()
 
 void ButtonSprite::Initialize()
 {
-
-    isGetThermographyFirst_ = false;
     
     isInformationStage_ = false;
     isPreInformationStage_ = false;
@@ -75,11 +71,6 @@ void ButtonSprite::Update()
 {
     if (FlagManager::HasFlag("GetSolarDisc")) {
 
-        if (InputBind::IsClickR()) {
-            if (!isGetThermographyFirst_) {
-                isGetThermographyFirst_ = true;
-            }
-        }
         if (InputBind::IsClickPressR()) {
   
             scaleTimerDuration_ = 0.0f;
@@ -88,7 +79,7 @@ void ButtonSprite::Update()
             sprites_[kButton_UI_RB]->SetColor({ 1.0f,1.0f,1.0f,1.0f });
             size_ = Lerp(size_, { 1.0f,1.0f }, kScaleSpeed_);
             sprites_[kButton_UI_RB]->SetScale(size_);
-            thermoGraphySprite_->SetScale(size_);
+ 
 
         } else {
     
@@ -101,15 +92,11 @@ void ButtonSprite::Update()
                 timer_ = std::fmod(timer_, 1.0f);
                 TransformAni::PoyoPoyo(size_, timer_, 1.0f, 0.0625f);
                 sprites_[kButton_UI_RB]->SetScale(size_);
-                thermoGraphySprite_->SetScale(size_);
             }
         }
     }
 
-    if (!isGetThermographyFirst_) {
-        //サーモ初めましての時のみ描画する
-        thermoGraphySprite_->Update();
-    }
+
 
     isInformationStage_ = StageManager::GetInstance()->GetCurrentStageName() == "InformationStage";
     //インフォメーションステージから抜けた瞬間に
@@ -169,11 +156,6 @@ void ButtonSprite::Draw()
 
     if (FlagManager::HasFlag("GetSolarDisc")) {
 
-
-        if (!isGetThermographyFirst_) {
-            //サーモ初めましての時のみ描画する
-            thermoGraphySprite_->Draw();
-        }
 
         Sprite::PreDraw(kBlendModeScreen);
 

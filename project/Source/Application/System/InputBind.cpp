@@ -48,6 +48,11 @@ bool InputBind::IsClickR()
 {
     return Input::IsTriggerMouse(1) ||Input::IsControllerTriggerButton(XINPUT_GAMEPAD_RIGHT_SHOULDER, 0);
 }
+bool InputBind::IsClickReleaseR()
+{
+    return Input::IsReleaseMouse(1) || Input::IsControllerReleaseButton(XINPUT_GAMEPAD_RIGHT_SHOULDER, 0);
+}
+
 bool InputBind::IsClickPressR()
 {
     return Input::IsPressMouse(1) || Input::IsControllerPressButton(XINPUT_GAMEPAD_RIGHT_SHOULDER, 0);

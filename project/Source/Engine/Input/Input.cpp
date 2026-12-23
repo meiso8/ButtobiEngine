@@ -297,6 +297,18 @@ bool Input::IsControllerTriggerButton(UINT16 button, DWORD dwUserIndex)
     return false;
 }
 
+bool Input::IsControllerReleaseButton(UINT16 button, DWORD dwUserIndex)
+{
+    if (isControllerConnected_[dwUserIndex])
+    {
+        if ((preXinputState_[dwUserIndex].Gamepad.wButtons & button) && !(xinputState_[dwUserIndex].Gamepad.wButtons & button)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 
 bool Input::IsControllerPressLTRT(ButtonType index, DWORD dwUserIndex)
 {
@@ -404,6 +416,17 @@ bool Input::IsTriggerMouse(uint32_t index) {
     assert(index < 4);
 
     if (mouseState_.rgbButtons[index] & 0x80 && !(preMouseState_.rgbButtons[index] & 0x80)) {
+        return true;
+    }
+
+    return false;
+}
+
+bool Input::IsReleaseMouse(uint32_t index)
+{
+    assert(index < 4);
+
+    if (!(mouseState_.rgbButtons[index] & 0x80) && preMouseState_.rgbButtons[index] & 0x80) {
         return true;
     }
 

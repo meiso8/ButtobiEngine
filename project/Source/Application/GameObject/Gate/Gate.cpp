@@ -57,13 +57,7 @@ void Gate::Update()
                 //開き終わったら衝突判定を解除する方向に
                 if (aniObj_->IsAnimEnd()) {
                     //アニメーション終了時
-                    if (!isOpen_) {
-                        //開くアニメーション終了時　オープン
-                        if (!FlagManager::HasFlag("isOpenGate")) {
-                            Sound::PlayOriginSE(SoundFactory::CORRECT);
-                            FlagManager::SetFlag("isOpenGate");
-                        }
-                      
+                    if (!isOpen_) {      
                         isOpen_ = true;
                     }
                 }

@@ -60,6 +60,7 @@ GameScene::GameScene()
     itemManager_->SetPlayerHandMatrix(player_->GetHandMatrixPtr());
     //UI管理
     uIManager_ = std::make_unique<UIManager>();
+    uIManager_->SetThermographyEndFlagPtr(player_->GetIsThermographyEnd());
     //メモ管理
     memoManager_ = std::make_unique<MemoManager>();
 

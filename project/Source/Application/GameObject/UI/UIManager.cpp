@@ -3,12 +3,23 @@
 #include"ItemManager/ItemManager.h"
 #include"Input.h"
 #include"EyeCatch/EyeCatch.h"
+#include"FlagManager/FlagManager.h"
+#include"InputBind.h"
+#include"Sound.h"
 
 UIManager::UIManager()
 {
+
+    const float height = static_cast<float>(Window::GetClientHeight());
+    const float width = static_cast<float>(Window::GetClientWidth());
+
     effectSprite_ = std::make_unique<Sprite>();
     effectSprite_->Create(TextureFactory::WHITE_1X1, { 0.0f,0.0f }, { 1.0f,0.75f,0.75f,1.0f });
-    effectSprite_->SetSize({ 1280.0f,720.0f });
+    effectSprite_->SetSize({ width,height });
+
+    thermoGraphySprite_ = std::make_unique<Sprite>();
+    thermoGraphySprite_->Create(TextureFactory::UI_THERMOGRAPHY, { width * 0.5f,height * 0.5f });
+    thermoGraphySprite_->SetAnchorPoint({ 0.5f,0.5f });
 
     buttonSprite_ = std::make_unique<ButtonSprite>();
 
@@ -38,6 +49,9 @@ void UIManager::Initialize()
     pauseScreen_->Initialize();
     curPos_->Initialize();
     eyeCatch_->Initialize();
+
+    thermoPhase_ = ThermoPhase::NO_THERMO;
+
 }
 
 void UIManager::UpdateGage()
@@ -60,7 +74,7 @@ void UIManager::UpdatePauseScreen()
     } else {
         curPos_->Initialize();
 #ifdef _RELEASE
-        if(!Input::IsPressKey(DIK_ESCAPE)) {
+        if (!Input::IsPressKey(DIK_ESCAPE)) {
             Input::SetCursorPosition(*curPos_->GetScreenPosPtr());
         }
 #endif // _RELEASE
@@ -68,12 +82,7 @@ void UIManager::UpdatePauseScreen()
 
     pauseScreen_->Update();
 
-    if (buttonSprite_->IsThermographyCommandFirst()) {
-        //最初にサーモグラフィーが行われたら
-        
-        //アイキャッチアニメーションを再生する
-        eyeCatch_->Update();
-    }
+    ThermoUpdate();
 
 }
 
@@ -88,25 +97,27 @@ void UIManager::DrawHPGauge()
 void UIManager::DrawPauseScreen()
 {
     pauseScreen_->Draw();
-
-
 }
 
 void UIManager::DrawCurPos()
 {
     Sprite::PreDraw();
 
+    if (thermoPhase_ == ThermoPhase::SHOW_THERMO_UI) {
+        thermoGraphySprite_->Draw();
+    }
     buttonSprite_->Draw();
 
-    if (buttonSprite_->IsThermographyCommandFirst()) {
-        //最初にサーモグラフィーが行われたらで一応囲うが後で修正するかもしれない。
+    
+
+    if (thermoPhase_ >= ThermoPhase::FIRST_THERMO && thermoPhase_ < ThermoPhase::THERMO_END) {
+        //最初にサーモグラフィーが行われている状態でサーモグラフィーがエンドまで届いていないときに描画する
         eyeCatch_->Draw();
     }
 
     if (pauseScreen_->GetIsActive()) {
         curPos_->Draw();
     }
-
 
 }
 
@@ -126,6 +137,46 @@ void UIManager::CreateHpGage(const HPs& enemyHp, const HPs& playerHp)
     hpGauges_[kPlayer]->SetHpPtr(&playerHp);
     hpGauges_[kPlayer]->Setting({ 640.0f,16.0f }, { 640.0f,static_cast<float>(Window::GetClientHeight()) - 136.0f }, { 0.5f,0.0f });
 
+}
+
+void UIManager::ThermoUpdate()
+{
+
+
+
+    if (thermoPhase_ == ThermoPhase::THERMO_END) {
+        return;
+    }
+
+    if (thermoPhase_ == ThermoPhase::NO_THERMO) {
+        if (FlagManager::HasFlag("GetSolarDisc")) {
+            thermoPhase_ = ThermoPhase::SHOW_THERMO_UI;
+        }
+    } else if (thermoPhase_ == ThermoPhase::SHOW_THERMO_UI) {
+
+        thermoGraphySprite_->Update();
+
+        if (InputBind::InputBind::IsClickR()) {
+            thermoPhase_ = ThermoPhase::FIRST_THERMO;
+        }
+    } else if (thermoPhase_ == ThermoPhase::FIRST_THERMO) {
+
+        //最初にサーモグラフィーが行われている状態でサーモグラフィーがエンドまで届いていないときに
+        eyeCatch_->Update();
+
+
+        if (InputBind::IsClickReleaseR()) {
+            //もし途中で離したら　フェーズを戻す
+            thermoPhase_ = ThermoPhase::SHOW_THERMO_UI;
+            eyeCatch_->Initialize();
+        }
+
+        //もし終了を検知したら
+        if (isThermographyEndPtr_ && *isThermographyEndPtr_) {
+            //サーモ成功
+            thermoPhase_ = ThermoPhase::THERMO_END;
+        }
+    }
 }
 
 
