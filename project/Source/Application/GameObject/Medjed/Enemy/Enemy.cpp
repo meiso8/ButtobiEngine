@@ -111,13 +111,17 @@ void Enemy::Init()
     isFootPreCollided_ = false;
 
     bodyPos_->Initialize();
-    bodyPos_->SetScale({ 0.0f,0.0f,0.0f });
+    bodyPos_->SetScale(Math::ZERO);
     bodyPos_->SetObjectName("GiantEnemy");
     bodyPos_->RegisterObject();
     bodyPos_->SetAnimation("Nod");
     bodyPos_->SetMaskVol(0.0f);
 
     poyoAnimTimer_ = 0.0f;
+    if (states_[IEnemy::STATE::APPEAR]) {
+        currentState_->ChangeState(IEnemy::STATE::APPEAR, this);
+    }
+
 
 }
 
