@@ -22,7 +22,7 @@ int32_t Window::clientHeight_ = 720;
 bool Window::isWindowForeground_ = true;
 bool Window::isSetForeground_ = false;
 
- bool Window::isWindowActive_ = true;
+bool Window::isWindowActive_ = true;
 
 // ウィンドウプロシージャ
 LRESULT CALLBACK Window::WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
@@ -138,18 +138,50 @@ void Window::SetWindowForeground()
     ShowWindow(hwnd_, IsIconic(hwnd_) ? SW_RESTORE : SW_SHOW);
 
     HWND  foregroundHWnd = GetForegroundWindow();
-    if (foregroundHWnd==hwnd_) {
+    if (foregroundHWnd == hwnd_) {
         return;
     }
     if (foregroundHWnd) {
+
+
         ShowWindow(foregroundHWnd, SW_MINIMIZE);
+
+        RECT rect;
+        if (GetWindowRect(foregroundHWnd, &rect)) {
+
+            POINT oldPos;
+            GetCursorPos(&oldPos);
+
+            int clickX = rect.left + 100;
+            int clickY = rect.top + 10;
+            SetCursorPos(clickX, clickY);
+            mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0);
+            mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0);
+            SetCursorPos(oldPos.x, oldPos.y);
+        }
+
     }
+
+    BringWindowToTop(hwnd_);
+    SetWindowPos(hwnd_, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+
+    DWORD currentThreadId = GetCurrentThreadId();
+    DWORD foregroundThreadId = GetWindowThreadProcessId(foregroundHWnd, nullptr);
+
+    bool attached = false;
+    if (foregroundThreadId != 0 && foregroundThreadId != currentThreadId) {
+        attached = (AttachThreadInput(currentThreadId, foregroundThreadId, TRUE) != 0);
+    }
+
 
     SetForegroundWindow(hwnd_);
     SetActiveWindow(hwnd_);
     //Windowが一つの時はいらないが、同じアプリ内でWindowをフォーカスするという関数があるんやって～
     SetFocus(hwnd_);
 
+    if (attached) {
+        AttachThreadInput(currentThreadId, foregroundThreadId, FALSE);
+    }
 }
 
 Window::Window(const std::wstring& title, const int32_t& clientWidth, const int32_t& clientHeight)
@@ -253,7 +285,7 @@ void Window::JudgeWindowForeground()
 }
 
 void Window::JudgeWindowActive()
-{   
+{
     HWND hWnd = GetActiveWindow();
     isWindowActive_ = (hwnd_ = hWnd) ? true : false;
 }
