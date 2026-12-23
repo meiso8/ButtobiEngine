@@ -35,7 +35,9 @@ void AppearEnemy::Enter(Enemy* enemy)
     //タイマーを初期化する
     timer_ = 0.0f;
     //アニメーション設定
-    enemy->SetAnimation("Round");
+    enemy->SetAnimation("Nod");
+
+    enemy->SetScale(Math::ZERO);
 }
 
 void AppearEnemy::Exit(Enemy* enemy)
