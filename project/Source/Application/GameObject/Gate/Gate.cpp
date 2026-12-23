@@ -77,10 +77,14 @@ void Gate::Update()
             if (animationName == "Open") {
                 aniObj_->SetAnimation("Close");
 
-            } else if (animationName == "Close" && aniObj_->IsAnimEnd()) {
+            } else {
+
+                if (animationName == "Close"&& aniObj_->IsAnimEnd()) {
+                    aniObj_->SetAnimation("Idle");
+                }
                 //閉じるアニメーション終了時クローズ
                 isOpen_ = false;
-                aniObj_->SetAnimation("Idle");
+               
             }
         }
 
