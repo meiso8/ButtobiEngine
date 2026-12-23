@@ -73,7 +73,7 @@ Enemy::Enemy()
         if (name == "EnemyHead") {
             //目だったら
             group.collider_->SetCollisionMask(CollisionTag::GetTag("PlayerBulletCold") | CollisionTag::GetTag("PlayerBulletCold"));
-            /*     group.collider_->SetCenter({ 0.0f,0.0f,0.125f });*/
+         
         } else {
             group.collider_->SetCollisionMask(CollisionTag::GetTag("Floor"));
             group.collider_->SetCenter({ 0.0f,0.125f,0.0f });
@@ -230,7 +230,7 @@ void Enemy::OnCollision(Collider* collider)
     //デバック用
     OnCollisionCollider();
 
-    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("PlayerBulletCold") || collider->GetCollisionAttribute() == CollisionTag::GetTag("PlayerBulletHot")) {
+    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("PlayerBulletCold")|| collider->GetCollisionAttribute() == CollisionTag::GetTag("PlayerBulletHot")) {
         //プレイヤーの弾の温度によって後で変更する
         if (!characterState_.isHit) {
             characterState_.isHit = true;
@@ -244,12 +244,11 @@ void Enemy::OnCollision(Collider* collider)
             poyoAnimTimer_ = 0.0f;
         }
 
-        if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Player")) {
 
-            Sound::PlaySE(SoundFactory::VOICE_Asobimasyo, 2.0f);
+    }
 
-        }
-
+    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Player")) {
+        Sound::PlayOriginSE(SoundFactory::VOICE_Asobimasyo, 2.0f);
     }
 }
 const Vector3 Enemy::GetInitScale()

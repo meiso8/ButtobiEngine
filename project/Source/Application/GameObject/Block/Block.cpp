@@ -10,13 +10,11 @@
 #include"../Engine/ImGui/DebugUI.h"
 Block::Block()
 {
-    SetCollisionAttribute(CollisionTag::GetTag("Block"));
+    SetCollisionAttribute(CollisionTag::GetTag("Block")| CollisionTag::GetTag("Floor")| CollisionTag::GetTag("Wall"));
 
     SetCollisionMask(
           CollisionTag::GetTag("Player")
         | CollisionTag::GetTag("Enemy") 
-        | CollisionTag::GetTag("Medjed")
-        | CollisionTag::GetTag("DummyMedjed")
     );
     SetAABB({ {-1.0f,-1.0f,-1.0f} ,{1.0f,1.0f,1.0f} });
 }

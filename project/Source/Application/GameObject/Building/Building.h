@@ -33,13 +33,13 @@ public:
         Wall1,
         Wall2,
         Wall3,
-        Floor,
     };
 protected:
     std::unique_ptr<Object3d> buildingPos_ = nullptr;
     Model* model_ = nullptr;
     std::unordered_map<AABBType, AABB>aabbs_;
-    std::unordered_map<AABBType, std::unique_ptr <FieldCollider>>fieldPoses_;
+    std::unordered_map<AABBType, std::unique_ptr <FieldCollider>>walls_;
+    std::unique_ptr<FieldCollider> floor_ = nullptr;
 public:
     Building();
     ~Building();
@@ -48,7 +48,8 @@ public:
     virtual void SetWallPos();
     virtual void Update();
     virtual void Draw();
-  const  std::unordered_map<AABBType, std::unique_ptr<FieldCollider>>& GetFieldPoses() { return fieldPoses_; };
+    const  std::unordered_map<AABBType, std::unique_ptr<FieldCollider>>& GetWalls() { return walls_; };
+    const std::unique_ptr<FieldCollider >& GetFloor() { return floor_; };
 private:
     //壁の厚みを設定する定数
     const float kWallWidth_ = 30.0f;

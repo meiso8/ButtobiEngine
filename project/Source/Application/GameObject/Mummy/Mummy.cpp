@@ -27,13 +27,12 @@ Mummy::Mummy() {
 
     aniObj_->SetModelAndLoadAnimation(coffinModel_);
 
-    SetCollisionAttribute(CollisionTag::GetTag("Block"));
+    SetCollisionAttribute(CollisionTag::GetTag("Wall"));
 
     // プレイヤーや壁と衝突
     SetCollisionMask(
         CollisionTag::GetTag("Player")
-        | CollisionTag::GetTag("Enemy")
-        | CollisionTag::GetTag("Mummy"));
+        | CollisionTag::GetTag("Enemy"));
 
     SetAABB({ {-1.0f, 0.0f, -0.25f}, {1.0f, 0.5f, 0.25f} });
     SetWorldMatrix(aniObj_->GetWorldTransform().matWorld_);

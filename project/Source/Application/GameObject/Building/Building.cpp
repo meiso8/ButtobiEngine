@@ -15,34 +15,35 @@ Building::Building() {
     buildingPos_->SetMeshAndMaterial(model_);
     buildingPos_->SetLightMode(Object3d::LightMode::kLightModeNone);
 
-    fieldPoses_[Wall0] = std::make_unique<FieldCollider>();
-    fieldPoses_[Wall1] = std::make_unique<FieldCollider>();
-    fieldPoses_[Wall2] = std::make_unique<FieldCollider>();
-    fieldPoses_[Wall3] = std::make_unique<FieldCollider>();
-    fieldPoses_[Floor] = std::make_unique<FieldCollider>();
-    fieldPoses_[Floor]->SetCollisionAttribute(CollisionTag::GetTag("Floor"));
+    walls_[Wall0] = std::make_unique<FieldCollider>();
+    walls_[Wall1] = std::make_unique<FieldCollider>();
+    walls_[Wall2] = std::make_unique<FieldCollider>();
+    walls_[Wall3] = std::make_unique<FieldCollider>();
 
-    for (const auto& [type, object] : fieldPoses_) {
-        if (type == Floor) {
-            object->SetTexture(TextureFactory::WHITE_1X1);
-            object->SetTemperature(0.2f);
-        } else {
-            object->SetTexture(TextureFactory::TEST3);
-            object->SetTemperature(0.1f);
-        }
+
+    for (const auto& [type, object] : walls_) {
+        object->SetTexture(TextureFactory::TEST3);
+        object->SetTemperature(0.1f);
     }
+
+    //地面だけ別枠にしておく
+    floor_ = std::make_unique<FieldCollider>();
+    floor_->SetCollisionAttribute(CollisionTag::GetTag("Floor")| CollisionTag::GetTag("Wall"));
+    floor_->SetTexture(TextureFactory::WHITE_1X1);
+    floor_->SetTemperature(0.2f);
+
 }
 
 Building::~Building()
 {
-    fieldPoses_.clear();
+    walls_.clear();
 }
 
 void Building::Init()
 {
     buildingPos_->Initialize();
 
-    for (const auto& [type, pos] : fieldPoses_) {
+    for (const auto& [type, pos] : walls_) {
         pos->Initialize();
     }
 
@@ -50,7 +51,7 @@ void Building::Init()
 
     SetWallPos();
     //床の色をグレーにする
-    fieldPoses_[Floor]->SetColor({ 0.0625f,0.0625f,0.0625f,1.0f });
+    floor_->SetColor({ 0.0625f,0.0625f,0.0625f,1.0f });
 
 }
 
@@ -58,8 +59,8 @@ void Building::SetWallAABB()
 {
     // 奥の壁
     aabbs_[Wall0] = {
-        {-kWallWidth_,kWallMinHeight_, -kWallThickness_},
-        { kWallWidth_, kWallMaxHeight_, kWallThickness_}
+        { -kWallWidth_,kWallMinHeight_, -kWallThickness_ },
+        { kWallWidth_, kWallMaxHeight_, kWallThickness_ }
     };
 
     // 手前の壁
@@ -67,20 +68,22 @@ void Building::SetWallAABB()
 
     // 左の壁
     aabbs_[Wall2] = {
-        {-kWallThickness_,kWallMinHeight_,-kWallWidth_},
-        { kWallThickness_,kWallMaxHeight_, kWallWidth_}
+        { -kWallThickness_,kWallMinHeight_,-kWallWidth_ },
+        { kWallThickness_,kWallMaxHeight_, kWallWidth_ }
     };
 
     // 右の壁
     aabbs_[Wall3] = aabbs_[Wall2];
 
     // 床
-    aabbs_[Floor] = {
-        {-kWallWidth_, -kFloorThickness_, -kWallWidth_},
-        { kWallWidth_, kFloorThickness_,  kWallWidth_}
+    AABB floorAABB = {
+           { -kWallWidth_, -kFloorThickness_, -kWallWidth_ },
+        { kWallWidth_, kFloorThickness_,  kWallWidth_ }
     };
 
-    for (const auto& [type, pos] : fieldPoses_) {
+    floor_->SettingAABB(floorAABB);
+
+    for (const auto& [type, pos] : walls_) {
         pos->SettingAABB(aabbs_[type]);
     }
 }
@@ -88,26 +91,30 @@ void Building::SetWallAABB()
 void Building::SetWallPos()
 {
     // 前後左右の壁と床の位置を設定
-    fieldPoses_[Wall0]->SetPos({ kWallOriginPos_,kWallOriginPos_, -kWallPosXZ_ }); // 奥の壁
-    fieldPoses_[Wall1]->SetPos({ kWallOriginPos_, kWallOriginPos_, kWallPosXZ_ }); // 手前の壁
-    fieldPoses_[Wall2]->SetPos({ -kWallPosXZ_,kWallOriginPos_, kWallOriginPos_ }); // 左の壁
-    fieldPoses_[Wall3]->SetPos({ kWallPosXZ_,kWallOriginPos_, kWallOriginPos_ });  // 右の壁
-    fieldPoses_[Floor]->SetPos({ kWallOriginPos_, kFloorPosY_, kWallOriginPos_ });  // 床
+    walls_[Wall0]->SetPos({ kWallOriginPos_,kWallOriginPos_, -kWallPosXZ_ }); // 奥の壁
+    walls_[Wall1]->SetPos({ kWallOriginPos_, kWallOriginPos_, kWallPosXZ_ }); // 手前の壁
+    walls_[Wall2]->SetPos({ -kWallPosXZ_,kWallOriginPos_, kWallOriginPos_ }); // 左の壁
+    walls_[Wall3]->SetPos({ kWallPosXZ_,kWallOriginPos_, kWallOriginPos_ });  // 右の壁
+    floor_->SetPos({ kWallOriginPos_, kFloorPosY_, kWallOriginPos_ });  // 床
 
 }
 
 void Building::Update()
 {
-    for (const auto& [type, pos] : fieldPoses_) {
+    for (const auto& [type, pos] : walls_) {
         pos->Update();
     }
+
+    floor_->Update();
 }
 
 void Building::Draw()
 {
-    for (const auto& [type, pos] : fieldPoses_) {
+    for (const auto& [type, pos] : walls_) {
         pos->Draw();
     }
+
+    floor_->Draw();
 }
 
 FieldCollider::FieldCollider()
@@ -116,7 +123,7 @@ FieldCollider::FieldCollider()
     cube_->Create(PrimitiveGenerator::CreateCube());
 
     object_ = std::make_unique<Object3d>();
- 
+
     object_->Create();
     object_->SetMeshAndMaterial(cube_.get());
 
@@ -124,15 +131,13 @@ FieldCollider::FieldCollider()
     SetCollisionMask(
         CollisionTag::GetTag("Player")
         | CollisionTag::GetTag("Enemy")
-        | CollisionTag::GetTag("Medjed")
-        | CollisionTag::GetTag("Mummy")
     );
     SetWorldMatrix(object_->GetWorldTransform());
 }
 
 void FieldCollider::Update()
 {
- 
+
     object_->Update();
 
 }
@@ -145,7 +150,7 @@ void FieldCollider::Draw()
 void FieldCollider::Initialize()
 {
     object_->Initialize();
-    object_->SetUVScale({4.0f,1.0f,1.0f});
+    object_->SetUVScale({ 4.0f,1.0f,1.0f });
 }
 
 void FieldCollider::OnCollision(Collider* collider)

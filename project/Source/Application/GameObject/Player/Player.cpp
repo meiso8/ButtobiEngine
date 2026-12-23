@@ -29,38 +29,28 @@
 void Player::OnCollision(Collider* collider)
 {
 
-    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Enemy")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletCold")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletHot")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Medjed")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Mummy")
-
-        ) {
+    if ((collider->GetCollisionAttribute() & CollisionTag::GetTag("Enemy")) != 0|| collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletCold")|| collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletHot")) {
         //敵に当たった時
         OnCollisionEnemy();
     }
 
-    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Floor") || collider->GetCollisionAttribute() == CollisionTag::GetTag("Block")) {
-        //床にヒットした
+    if ((collider->GetCollisionAttribute() & CollisionTag::GetTag("Floor")) != 0) {
+        //床を持っているタグにヒットした
         isFloorHit_ = true;
         //ジャンプしていたら一律ジャンプしていないことにする
         isJump_ = false;
     }
 
     if (
-        collider->GetCollisionAttribute() == CollisionTag::GetTag("DummyMedjed")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Wall")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Medjed")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Enemy")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Mummy")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Floor")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Block")
-
+        (collider->GetCollisionAttribute() & CollisionTag::GetTag("Wall")) != 0
+        || (collider->GetCollisionAttribute() & CollisionTag::GetTag("Enemy")) != 0
         ) {
+        Vector3 prePos = aniObject_->GetTranslate();
         //壁や床との当たり判定をとり、
         ResolveCollision(aniObject_->GetTransform().translate, velocity_, GetCollisionInfo());
-        ////速度を初期化する
-        //velocity_ = { 0.0f,0.0f,0.0f };
+        if (prePos != aniObject_->GetTranslate()) {
+            aniObject_->OnlyWorldTransformUpdate();
+        }
     }
 
     if (collider->GetCollisionAttribute() == CollisionTag::GetTag("CameraUp")) {
@@ -68,11 +58,7 @@ void Player::OnCollision(Collider* collider)
         eyePosition_->ShiftToUp();
 
         isAlpha_ = false;
-
-    } else {
-        //カメラを下に移動する
-        eyePosition_->ShftToDown();
-        isAlpha_ = true;
+        isHitCameraUp_ = true;
     }
 
     //コライダーに当たった時を得る
@@ -95,14 +81,13 @@ Player::Player() {
         CollisionTag::GetTag("Enemy")
         | CollisionTag::GetTag("EnemyBulletCold")
         | CollisionTag::GetTag("EnemyBulletHot")
-        | CollisionTag::GetTag("Medjed")
-        | CollisionTag::GetTag("DummyMedjed")
+        //| CollisionTag::GetTag("Medjed")
+        //| CollisionTag::GetTag("DummyMedjed")
         | CollisionTag::GetTag("Wall")
-        | CollisionTag::GetTag("Mummy")
+        //| CollisionTag::GetTag("Mummy")
         | CollisionTag::GetTag("Water")
         | CollisionTag::GetTag("Floor")
         | CollisionTag::GetTag("StageTrigger")
-        | CollisionTag::GetTag("Block")
         | CollisionTag::GetTag("CameraUp")
         | CollisionTag::GetTag("Sensor")
     );
@@ -188,7 +173,7 @@ void Player::Init(const Vector3& pos, bool usePos)
 
     cameraRotateY_ = 0.0f;
     cameraRotateX_ = 0.0f;
-
+    isHitCameraUp_ = false;
 
     //αかどうか
     isAlpha_ = true;
@@ -211,15 +196,8 @@ void Player::Draw()
 void Player::Update()
 {
 
-    if (characterState_.isHit) {
-        if (hitTimer_ > 0.0f) {
-            hitTimer_ -= TimeManager::DeltaTime();
-        } else {
-            hitTimer_ = 0.0f;
-            characterState_.isHit = false;
-        }
-    }
 
+    Hit();
     Move();
     Jump();
     //Zoom();
@@ -233,6 +211,15 @@ void Player::Update()
         Sound::PlaySE(SoundFactory::SWITCH_ON);
     }
 
+    if (!isHitCameraUp_) {
+        //カメラアップにヒットしていないとき
+        //カメラを下に移動する
+        eyePosition_->ShftToDown();
+        isAlpha_ = true;
+    }
+    //毎フレーム処理
+    isHitCameraUp_ = false;
+
     aniObject_->Update();
     //アニメーションタイマーのアップデート
     aniObject_->UpdateAniTimer();
@@ -242,6 +229,8 @@ void Player::Update()
 
     eyePosition_->Update();
     worldEyePos_ = eyePosition_->GetWorldTransform().GetWorldPosition();
+
+
 }
 
 void Player::Debug()
@@ -267,22 +256,25 @@ void Player::Move()
     velocity_.x = { 0.0f };
     velocity_.z = { 0.0f };
 
-
-    Vector2 controllerPos = { velocity_.x ,velocity_.z };
+    Vector3 direVelocity = { 0.0f,0.0f,0.0f };
+    Vector2 controllerPos = { direVelocity.x ,direVelocity.z };
     if (Input::IsControllerStickPosMove(BUTTON_LEFT, 0, &controllerPos)) {
-        velocity_.x = controllerPos.x;
-        velocity_.z = controllerPos.y;
+        direVelocity.x = controllerPos.x;
+        direVelocity.z = controllerPos.y;
     }
 
-    if (InputBind::IsPressMoveL()) { velocity_.x = -1.0f; }
-    if (InputBind::IsPressMoveR()) { velocity_.x = 1.0f; }
-    if (InputBind::IsPressMoveF()) { velocity_.z = 1.0f; }
-    if (InputBind::IsPressMoveB()) { velocity_.z = -1.0f; }
+    if (InputBind::IsPressMoveL()) { direVelocity.x = -1.0f; }
+    if (InputBind::IsPressMoveR()) { direVelocity.x = 1.0f; }
+    if (InputBind::IsPressMoveF()) { direVelocity.z = 1.0f; }
+    if (InputBind::IsPressMoveB()) { direVelocity.z = -1.0f; }
 
-    float length = Length(Vector2{ velocity_.x,velocity_.z });
+    float length = Length(Vector2{ direVelocity.x,direVelocity.z });
     speed_ = (InputBind::IsPressSpeedButton() || length <= 0.75f) ? 0.0625f : 0.25f;
 
-    if (fabs(velocity_.x) > 0.0f || fabs(velocity_.z) > 0.0f) {
+
+    auto& translate = aniObject_->GetTransform().translate;
+
+    if (fabs(direVelocity.x) > 0.0f || fabs(direVelocity.z) > 0.0f) {
 
         if (!isJump_) {
             if (soundTimer_ == 0.0f) {
@@ -308,19 +300,24 @@ void Player::Move()
 
         //速度を正規化しそれぞれ足す
          // x, z 成分だけ正規化 
-        Vector3 horizontal = Normalize(Vector3{ velocity_.x, 0.0f, velocity_.z });
+        Vector3 horizontal = Normalize(Vector3{ direVelocity.x, 0.0f, direVelocity.z });
 
-        auto& transform = aniObject_->GetTransform();
-        Vector3 targetTranslate = transform.translate + (forward * horizontal.z + right * horizontal.x) * speed_;
 
-        transform.translate = Lerp(transform.translate, targetTranslate, 0.5f);
+        Vector3 newVel = (forward * horizontal.z + right * horizontal.x) * speed_;
 
+        newVel *= 0.5f;
+
+        velocity_.x += newVel.x;
+        velocity_.z += newVel.z;
 
         aniObject_->SetAnimation("Walk");
 
     } else {
         aniObject_->SetAnimation("Idle");
     }
+    translate.x += velocity_.x;
+    translate.z += velocity_.z;
+
 
 
 }
@@ -328,7 +325,6 @@ void Player::Move()
 void Player::Jump()
 {
     if (!canJump_) { return; }
-
 
 
     if (isFloorHit_) {
@@ -346,18 +342,28 @@ void Player::Jump()
 
     }
 
-    velocity_.y = std::clamp(velocity_.y, -1.0f, kJumpSpeed_);
+
 
     velocity_.y -= TimeManager::DeltaTime() * 0.98f;
+    velocity_.y = std::clamp(velocity_.y, -1.0f, kJumpSpeed_);
+
+    auto* stageManager = StageManager::GetInstance();
+    bool isWaterStage = stageManager->GetCurrentStageName() == "WaterStage";
     auto& transform = aniObject_->GetTransform();
     transform.translate.y += velocity_.y;
 
 
-    auto* stageManager = StageManager::GetInstance();
-    bool isWaterStage = stageManager->GetCurrentStageName() == "WaterStage";
+
     if (!isWaterStage) {
-        //水のステージじゃないときは固定
-        transform.translate.y = std::clamp(transform.translate.y, 0.0f, 10.0f);
+
+        if (transform.translate.y <= 0.0f) {
+            //水のステージじゃないときは固定
+            transform.translate.y = 0.0f;
+            isFloorHit_ = true;
+            //ジャンプしていたら一律ジャンプしていないことにする
+            isJump_ = false;
+        }
+
     }
 }
 
@@ -393,6 +399,18 @@ void Player::Zoom()
         }
     }
     zoomTimer_ = std::clamp(zoomTimer_, 0.0f, 1.0f);
+}
+
+void Player::Hit()
+{
+    if (characterState_.isHit) {
+        if (hitTimer_ > 0.0f) {
+            hitTimer_ -= TimeManager::DeltaTime();
+        } else {
+            hitTimer_ = 0.0f;
+            characterState_.isHit = false;
+        }
+    }
 }
 
 const Vector3& Player::GetEyeForward()
@@ -444,7 +462,7 @@ void Player::Thermography()
             } else {
                 thermography_ = 1.0f;
                 isThermographyEnd_ = true;
-   
+
             }
         }
 

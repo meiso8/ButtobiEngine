@@ -148,7 +148,7 @@ void InformationStage::CheckCollision(CollisionManager& collisionManager, RaySpr
 
 
     //かべ
-    for (auto& [type, object] : room_.get()->GetFieldPoses()) {
+    for (auto& [type, object] : room_.get()->GetWalls()) {
         collisionManager.AddCollider(object.get());
     }
 

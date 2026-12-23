@@ -84,14 +84,13 @@ void DummyMummy::OnCollision(Collider* collider)
         return;
     }
 
-    // 自分自身との衝突は無視 
-    if (collider == this) { return; }
-
-    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Wall")) {
+    if ((collider->GetCollisionAttribute() & CollisionTag::GetTag("Wall")) !=0 ||
+        (collider->GetCollisionAttribute() & CollisionTag::GetTag("Mummy")) != 0
+        ) {
         ResolveCollision(aniObj_->GetTransform().translate, velocity_, GetCollisionInfo());
     }
 
-    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Mummy")) {
+    if (collider->GetCollisionAttribute() & CollisionTag::GetTag("Mummy")) {
         isHitCollision_ = true;
     }
 
@@ -100,7 +99,7 @@ void DummyMummy::OnCollision(Collider* collider)
 void DummyMummy::SetCollisionType(const bool isMummy)
 {
     if (isMummy) {
-        SetCollisionAttribute(CollisionTag::GetTag("Mummy")); // ミイラの衝突属性
+        SetCollisionAttribute(CollisionTag::GetTag("Mummy")| CollisionTag::GetTag("Enemy")); // ミイラの衝突属性
         SetCollisionMask(
             CollisionTag::GetTag("Player")
             | CollisionTag::GetTag("Enemy")
@@ -128,6 +127,5 @@ void DummyMummy::Look(const Vector3& target)
     if (Length(direction) > 0.0f) {
         aniObj_->GetTransform().rotate.y = std::atan2(direction.x, direction.z); // Y軸回転（ラジアン）
     }
-
 
 }

@@ -21,7 +21,6 @@ Papyrus::Papyrus() {
     SetCollisionMask(
         CollisionTag::GetTag("Player") 
         | CollisionTag::GetTag("Enemy")
-        | CollisionTag::GetTag("Mummy")
     ); // プレイヤーや壁と衝突
 
     // memoのサイズに合わせる

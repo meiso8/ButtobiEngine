@@ -24,9 +24,7 @@ void Medjed::OnCollision(Collider* collider)
 
     }
 
-
-    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Wall") || collider->GetCollisionAttribute() == CollisionTag::GetTag("DummyMedjed")) {
-        velocity_ *= -0.8f;
+    if (collider->GetCollisionAttribute() & CollisionTag::GetTag("Wall")) {
         ResolveCollision(aniObj_->GetTransform().translate, velocity_, GetCollisionInfo());
     }
 
@@ -62,7 +60,7 @@ Medjed::Medjed() {
     aniObj_->SetModelAndLoadAnimation(GetModelPtr());
     aniObj_->SetUseOutLine(true);
     SetAABB(GetLocalAABB());
-    SetCollisionAttribute(CollisionTag::GetTag("Medjed"));
+    SetCollisionAttribute(CollisionTag::GetTag("Medjed")| CollisionTag::GetTag("Enemy"));
     SetCollisionMask(
         CollisionTag::GetTag("Player")
         | CollisionTag::GetTag("Wall") |

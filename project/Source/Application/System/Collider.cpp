@@ -22,10 +22,9 @@ Vector3 ParentMatrix::GetParentScaleByMatrix(const Matrix4x4& mat)
     return scale;
 }
 
-void Collider::InitCalculatedThisFrameAndCollidedFlag()
+void Collider::InitCollisionFlag()
 {
-    //計算フラグの初期化
-    isCalculatedThisFrame_ = false;
+
     //当たり判定フラグの初期化
     collisionInfo_.collided = false;
 }
@@ -48,7 +47,7 @@ Collider::Collider()
     float size = 0.5f;
     aabb_ = { {-size ,-size ,-size }, {size,size,size} };
 
-    isCalculatedThisFrame_ = false;
+
 }
 
 Collider::~Collider()
@@ -61,15 +60,13 @@ Collider::~Collider()
 
 const Vector3& Collider::CalculateWorldPos()
 {
-    if (isCalculatedThisFrame_) {
-        return tempWorldTransform_;
-    }
 
     if (worldMat_ == nullptr) {
-        LogFile::Log("no worldMatrix");
+        LogFile::Log("no worldMatrix\n");
         tempWorldTransform_ = { 0.0f, 0.0f, 0.0f };
         return tempWorldTransform_;
     }
+
 
     // 親（Object3d）のワールド行列から「ワールド平行移動量」だけを取り出す
     Vector3 objectWorldPos = Math::GetWorldTransformByMatrix(*worldMat_);
@@ -81,8 +78,6 @@ const Vector3& Collider::CalculateWorldPos()
     object3d_->SetTranslate(tempWorldTransform_);
 #endif // _DEVELOP
 
-    //計算終了
-    isCalculatedThisFrame_ = true;
 
     return tempWorldTransform_;
 }
@@ -225,4 +220,5 @@ void ResolveCollision(Vector3& pos, Vector3& velocity, const CollisionInfo& info
     if (normalVelocity < 0.0f) {
         velocity -= info.normal * normalVelocity;
     }
+
 }

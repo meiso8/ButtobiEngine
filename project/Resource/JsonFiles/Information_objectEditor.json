@@ -76,7 +76,7 @@
             "shininess": 250.0,
             "temperature": 0.0,
             "textureFilePath": "Resource/Textures/cloudy.dds",
-            "textureHandle": 53,
+            "textureHandle": 51,
             "transform": {
                 "rotate": {
                     "x": 0.0,
@@ -260,7 +260,6 @@
             },
             "type": "MESH"
         },
-     
         {
             "color": {
                 "w": 0.0,
@@ -343,7 +342,7 @@
             "transform": {
                 "rotate": {
                     "x": 0.0,
-                    "y": -6.2478227615356445,
+                    "y": 0.5052815675735474,
                     "z": 0.0
                 },
                 "scale": {
@@ -352,7 +351,7 @@
                     "z": 1.0
                 },
                 "translate": {
-                    "x": 0.27468621730804443,
+                    "x": -2.4415929317474365,
                     "y": 0.0,
                     "z": -3.25
                 }

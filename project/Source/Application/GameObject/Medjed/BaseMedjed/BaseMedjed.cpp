@@ -42,8 +42,8 @@ BaseMedjed::BaseMedjed()
     object3d_->SetUseOutLine(true);
 
     SetAABB(localAABB_);
-    SetCollisionAttribute(CollisionTag::GetTag("DummyMedjed"));
-    SetCollisionMask(CollisionTag::GetTag("Player") | CollisionTag::GetTag("Medjed"));
+    SetCollisionAttribute(CollisionTag::GetTag("Wall"));
+    SetCollisionMask(CollisionTag::GetTag("Player"));
     SetWorldMatrix(object3d_->GetWorldTransform());
 
 }
@@ -79,7 +79,6 @@ void BaseMedjed::Update()
     if (IsHide()) {
         return;
     }
-  /*  SetColor({ 1.0f,1.0f,1.0f,1.0f });*/
 
     object3d_->Update();
 

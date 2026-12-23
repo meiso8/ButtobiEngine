@@ -17,11 +17,11 @@ void InformationRoom::SetWallPos() {
     constexpr float wallThickness = 1.0f;
     constexpr float halfWall = wallThickness * 0.5f;
 
-    fieldPoses_[Wall0]->SetPos({ 0.0f, 0.0f, -halfDepth }); // 奥
-    fieldPoses_[Wall1]->SetPos({ 0.0f, 0.0f,  halfDepth }); // 手前
-    fieldPoses_[Wall2]->SetPos({ -halfWidth, 0.0f, 0.0f }); // 左
-    fieldPoses_[Wall3]->SetPos({ halfWidth, 0.0f, 0.0f }); // 右
-    fieldPoses_[Floor]->SetPos({ 0.0f, -halfWall, 0.0f });   // 床（指定通り）
+    walls_[Wall0]->SetPos({ 0.0f, 0.0f, -halfDepth }); // 奥
+    walls_[Wall1]->SetPos({ 0.0f, 0.0f,  halfDepth }); // 手前
+    walls_[Wall2]->SetPos({ -halfWidth, 0.0f, 0.0f }); // 左
+    walls_[Wall3]->SetPos({ halfWidth, 0.0f, 0.0f }); // 右
+
 };
 void InformationRoom::SetWallAABB() {
     AABB wallLongX = {
@@ -39,12 +39,7 @@ void InformationRoom::SetWallAABB() {
     aabbs_[Wall2] = wallLongZ;
     aabbs_[Wall3] = wallLongZ;
 
-    aabbs_[Floor] = {
-        { -4.5f, -0.5f, -4.5f },
-        {  4.5f,  0.5f,  4.5f }
-    };
-
-    for (const auto& [type, pos] : fieldPoses_) {
+    for (const auto& [type, pos] : walls_) {
         pos->SettingAABB(aabbs_[type]);
     }
 };
