@@ -18,7 +18,9 @@ Gate::Gate()
 
     SetWorldMatrix(aniObj_->GetWorldTransform().matWorld_);
     //AABBを設定（仮のサイズ）
-    SetAABB({ {-0.75f, 0.0f, -0.25f}, {0.75f, 2.0f, 0.25f} });
+    SetAABB({ { -0.75f, 0.0f, -0.25f },{ 0.75f, 2.0f, 0.25f } });
+
+
 }
 
 void Gate::Initialize()
@@ -27,6 +29,7 @@ void Gate::Initialize()
     canOpen_ = false;
     isHitSensor_ = false;
     isOpen_ = false;
+
     aniObj_->Initialize();
     aniObj_->SetTranslate({ -1.0f,0.0f,0.0f });
     aniObj_->SetRotate({ 0.0f,Math::kPi,0.0f });
@@ -45,34 +48,45 @@ void Gate::Update()
     const auto animationName = aniObj_->GetCurrentAnimation();
 
     if (canOpen_) {
-        if (aniObj_->IsAnimEnd()) {
-            //アニメーション終了時
 
-            if (isHitSensor_) {
-                if (animationName == "Idle") {
-                    Sound::PlayOriginSE(SoundFactory::GATE);
-                    //アイドル状態の時開くアニメーション
-                    aniObj_->SetAnimation("Open");
-                }   else if (animationName == "Open") {
-                    //開くアニメーション終了時　オープン
-                    isOpen_ = true;
+        if (isHitSensor_) {
+            //センサーにヒットしたとき
+
+            if (animationName == "Open") {
+                //開き終わったら衝突判定を解除する方向に
+                if (aniObj_->IsAnimEnd()) {
+                    //アニメーション終了時
+                    if (!isOpen_) {
+                        //開くアニメーション終了時　オープン
+                        Sound::PlayOriginSE(SoundFactory::CORRECT);
+                        isOpen_ = true;
+                    }
                 }
 
             } else {
-                //プレイヤーが任意の場所から離れたら
-                if (animationName == "Open") {
-                    aniObj_->SetAnimation("Close");
-                } else if (animationName == "Close") {
-                    //閉じるアニメーション終了時クローズ
-                    isOpen_ = false;
-                    aniObj_->SetAnimation("Idle");
-                }
+                //アイドル状態かクローズアニメーションの時
+                //音声を鳴らす
+                Sound::PlayOriginSE(SoundFactory::GATE);
+                //アイドル状態の時開くアニメーション
+                aniObj_->SetAnimation("Open");
             }
 
+        } else {
+            //Hitセンサーから離れた
+
+            if (animationName == "Open") {
+                aniObj_->SetAnimation("Close");
+
+            } else if (animationName == "Close" && aniObj_->IsAnimEnd()) {
+                //閉じるアニメーション終了時クローズ
+                isOpen_ = false;
+                aniObj_->SetAnimation("Idle");
+            }
         }
+
     }
 
-
+    // 開いているときのコライダー設定。
     if (isOpen_) {
         SetCollisionAttribute(CollisionTag::GetTag("unKnown"));
     } else {
@@ -83,7 +97,6 @@ void Gate::Update()
     //アニメーション ループしない
     aniObj_->UpdateAniTimer(false);
 
-
 }
 
 void Gate::Draw()
@@ -93,4 +106,5 @@ void Gate::Draw()
 
 void Gate::OnCollision(Collider* collider)
 {
+
 }

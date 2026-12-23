@@ -10,7 +10,8 @@ public:
     void Update();
     void Draw();
     void OnCollision(Collider* collider) override;
-
+    /// @brief オープンできるかのフラグ
+    /// @param isOpen フラグ
     void SetCanOpen(const bool isOpen) {
         canOpen_ = isOpen;
     };
@@ -22,5 +23,6 @@ private:
     bool isOpen_ = false;
     bool canOpen_ = false;
     bool isHitSensor_ = false;
+
 };
 
