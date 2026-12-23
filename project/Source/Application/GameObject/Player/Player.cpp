@@ -307,7 +307,7 @@ void Player::Move()
 
 
         //速度を正規化しそれぞれ足す
-     // x, z 成分だけ正規化 
+         // x, z 成分だけ正規化 
         Vector3 horizontal = Normalize(Vector3{ velocity_.x, 0.0f, velocity_.z });
 
         auto& transform = aniObject_->GetTransform();
@@ -504,6 +504,11 @@ void Player::UpdateAlpha()
 void Player::MouseLook()
 {
 
+    if (!Window::GetWindowForeGround()||!Window::GetWindowActive()) {
+        //windowが非アクティブならリターン
+        return;
+    }
+
     if (eyePosition_->IsCameraUpOrDown()) {
         //上昇時または下降時は回転を固定する
         aniObject_->GetTransform().rotate.y = 0.0f;
@@ -526,9 +531,9 @@ void Player::MouseLook()
         cameraRotateX_,
         -Math::kHPi,
         Math::kHPi);
+
     auto& transform = aniObject_->GetTransform();
     transform.rotate.y = Lerp(transform.rotate.y, cameraRotateY_, 0.5f);
-
 
     eyePosition_->MouseLook(cameraRotateX_);
 

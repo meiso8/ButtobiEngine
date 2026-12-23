@@ -37,11 +37,11 @@ private:
     /// @brief エンドリクエストフラグ
     bool endRequest_ = false;
     /// @brief ログファイル
-    std::unique_ptr<LogFile> logFile = nullptr;
+    std::unique_ptr<LogFile> logFile_ = nullptr;
     /// @brief ウィンドウクラス
-    std::unique_ptr<Window> wc = nullptr;
+    std::unique_ptr<Window> wc_ = nullptr;
     /// @brief 入力
-    std::unique_ptr<Input> input = nullptr;
+    std::unique_ptr<Input> input_ = nullptr;
     /// @brief 時間管理
     std::unique_ptr<TimeManager> time_ = nullptr;
     /// @brief DirectXCommon後で改変する
@@ -65,7 +65,7 @@ private:
     std::unique_ptr<DepthTexture> depthTexture_ = nullptr;
 
 #ifdef USE_IMGUI
-    ImGuiClass imGuiClass = {};
+    ImGuiClass imGuiClass_ = {};
 #endif // USE_IMGUI
 
     /// @brief 方向ライト

@@ -59,10 +59,8 @@ void ItemSlot::OnTriggerItemPickup(const std::shared_ptr<Item>& item)
     }
 }
 
-void ItemSlot::Update()
+void ItemSlot::SlotUpdate()
 {
-    ToScreen();
-
     Vector2 pos = Input::GetCursorPosition();
 
     for (auto& sprite : slotSprites_) {
@@ -73,14 +71,11 @@ void ItemSlot::Update()
         }
 
     }
-
-
-
 }
 
 void ItemSlot::ToScreen()
 {
-    itemCamera_->UpdateMatrix(); // ← カメラ行列を更新！
+    itemCamera_->UpdateMatrix(); // カメラ行列を更新
     matViewport = MakeViewportMatrix(0, 0, width, height, 0,1);  
 
     matInverseVPV = Inverse(itemCamera_->GetViewProjectionMatrix() * matViewport);

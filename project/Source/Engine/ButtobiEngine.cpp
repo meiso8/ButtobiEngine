@@ -44,12 +44,12 @@ void ButtobiEngine::Create(const std::wstring& title, const int32_t clientWidth,
     //main関数始まってすぐに登録すると良い
     SetUnhandledExceptionFilter(ExportDump);
     //ログファイルの生成
-    logFile = std::make_unique<LogFile>();
+    logFile_ = std::make_unique<LogFile>();
     //WindowClassの生成f
-    wc = std::make_unique<Window>(title, clientWidth, clientHeight);
+    wc_ = std::make_unique<Window>(title, clientWidth, clientHeight);
     //InputClassの生成
-    input = std::make_unique<Input>();
-    input->Initialize(*wc);
+    input_ = std::make_unique<Input>();
+    input_->Initialize(*wc_);
 
     //コントローラーの振動管理
     VibrateManager::Initialize();
@@ -61,14 +61,14 @@ void ButtobiEngine::Create(const std::wstring& title, const int32_t clientWidth,
     directXCommon_->InitializeDevice();
 
     //コマンドリスト管理
-    commandListManager_ = std::make_unique<CommandListManager>(*directXCommon_->GetDeviceClass(), *wc);
+    commandListManager_ = std::make_unique<CommandListManager>(*directXCommon_->GetDeviceClass(), *wc_);
     //バリアの設定
     directXCommon_->InitializeBarrier(*commandListManager_);
     //リソース作成前にデバイスをセットする
     ResourceFactory::SetDevice(directXCommon_->GetDeviceClass());
 
     //スワップチェインの生成
-    swapChainClass_ = std::make_unique<SwapChain>(*wc, directXCommon_->GetDXGIFactory().GetDxgiFactory(), commandListManager_->GetCommandQueue());
+    swapChainClass_ = std::make_unique<SwapChain>(*wc_, directXCommon_->GetDXGIFactory().GetDxgiFactory(), commandListManager_->GetCommandQueue());
 
     BaseDescriptor::SetDevice(directXCommon_->GetDeviceClass());
     //rtvManagerの生成
@@ -87,13 +87,13 @@ void ButtobiEngine::Create(const std::wstring& title, const int32_t clientWidth,
     //深度テクスチャの作成
     depthTexture_ = std::make_unique<DepthTexture>();
     depthTexture_->SetDevice(directXCommon_->GetDeviceClass());
-    depthTexture_->CreateResource(srvDescriptorHeap_.get(), wc->GetClientWidth(), wc->GetClientHeight());
+    depthTexture_->CreateResource(srvDescriptorHeap_.get(), wc_->GetClientWidth(), wc_->GetClientHeight());
     depthTexture_->InitializeDepthStencilView(dsvDescriptorHeap_.get());
 
 #ifdef USE_IMGUI
     //ImGuiの初期化。
-    imGuiClass.Initialize(
-        *wc,
+    imGuiClass_.Initialize(
+        *wc_,
         srvDescriptorHeap_.get(),
         *directXCommon_->GetDeviceClass(),
         *swapChainClass_
@@ -151,7 +151,7 @@ void ButtobiEngine::Create(const std::wstring& title, const int32_t clientWidth,
     );
 
     //スプライト用カメラ
-    SpriteCamera::Initialize(static_cast<float>(wc->GetClientWidth()), static_cast<float>(wc->GetClientHeight()));
+    SpriteCamera::Initialize(static_cast<float>(wc_->GetClientWidth()), static_cast<float>(wc_->GetClientHeight()));
     LogFile::Log("Initialize　SpriteCamera");
 
     //アイキャッチの作成
@@ -169,12 +169,12 @@ void ButtobiEngine::Update() {
     if (Window::ProcessMessage()) {
         endRequest_ = true;
     }
-
+    wc_->Update();
     //キーボード情報の取得開始
-    input->Update();
+    input_->Update();
 #ifdef USE_IMGUI
     //ImGuiにここからフレームが始まる旨を伝える
-    imGuiClass.FrameStart();
+    imGuiClass_.FrameStart();
 
 #endif
 
@@ -245,7 +245,7 @@ void ButtobiEngine::Debug()
     ImGui::End();
 
     //Loaderをここで
-    imGuiClass.DrawModelLoaderWindowAndCheckDroppedFile(srvDescriptorHeap_.get());
+    imGuiClass_.DrawModelLoaderWindowAndCheckDroppedFile(srvDescriptorHeap_.get());
     //深度テクスチャのDebug
     depthTexture_->DebugViewer(srvDescriptorHeap_.get());
 
@@ -417,7 +417,7 @@ void ButtobiEngine::PreCommandSet() {
 
 #ifdef USE_IMGUI
     //ImGuiの内部コマンドを生成する
-    imGuiClass.Render();
+    imGuiClass_.Render();
 #endif
     //ポストエフェクトの前設定
     directXCommon_->RenderTexturePreDraw(*commandListManager_, dsvDescriptorHeap_.get(), depthTexture_.get());
@@ -479,7 +479,7 @@ void ButtobiEngine::PostCommandSet(const bool isLoadEnd) {
 
 #ifdef USE_IMGUI
     //諸々の描画処理が終了タイミングでImGuiの描画コマンドを積む
-    imGuiClass.DrawImGui(commandList);
+    imGuiClass_.DrawImGui(commandList);
 
 #endif // _DEBUG
     commandListManager_->PostDraw(directXCommon_->GetMainBarrier(), *swapChainClass_);
@@ -552,7 +552,7 @@ void ButtobiEngine::Finalize() {
 
 #ifdef USE_IMGUI
     //ImGuiの終了処理 ゲームループが終わったら行う
-    imGuiClass.ShutDown();
+    imGuiClass_.ShutDown();
 #endif
 
     //深度テクスチャのリセット
@@ -574,12 +574,12 @@ void ButtobiEngine::Finalize() {
     time_.reset();
 
     //入力クラスの終了処理
-    input.reset();
+    input_.reset();
     //ウィンドウクラスの終了処理
-    wc->Finalize();
-    wc.reset();
+    wc_->Finalize();
+    wc_.reset();
     //ログファイルのリセット
 
-    logFile.reset();
+    logFile_.reset();
 
 }

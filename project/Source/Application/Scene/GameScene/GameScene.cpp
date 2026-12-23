@@ -133,7 +133,7 @@ void GameScene::Update() {
         //最初のステージではないならジャンプ可能
         player_->SetCanJump(!isInformationStage);
         
-    //アクティブなら更新しない
+        //アクティブなら更新しない
         player_->Update();
         raySprite_->SetRay(Ray{ .origin = player_->GetEyeWorldPosition(),.diff = player_->GetEyeForward()});
         raySprite_->Update();
@@ -151,8 +151,16 @@ void GameScene::Update() {
     stageManager->Update();
 
     itemManager_->Update();
-    uIManager_->UpdatePauseScreen();
-    memoManager_->Update();
+
+    if (Window::GetWindowForeGround()) {
+        //WindowActiveなら
+        // ItemManager UpdateUI
+        // MemoManager
+        // UIManagerを更新する
+        itemManager_->UpdateUI();
+        uIManager_->UpdatePauseScreen();
+        memoManager_->Update();
+    }
 
     CheckAllCollision();
 

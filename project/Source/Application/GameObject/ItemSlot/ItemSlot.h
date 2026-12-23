@@ -15,7 +15,7 @@ public:
     ~ItemSlot();
     void Init();
     void OnTriggerItemPickup(const std::shared_ptr<Item>& item);
-    void Update();
+    void SlotUpdate();
     void ToScreen();
     bool AddItem(const std::shared_ptr<Item>& item);
     void UseItem(int index);
