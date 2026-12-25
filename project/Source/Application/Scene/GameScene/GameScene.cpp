@@ -28,7 +28,7 @@
 #include"../Stage/AnubisStage/AnubisStage.h"
 #include"../Stage/MeltStage/MeltStage.h"
 #include"../Stage/BastetStage/BastetStage.h"
-
+#include"../Stage/BalanceStage/BalanceStage.h"
 
 #include"../Stage/DebugStage/DebugStage.h"
 #include"../Stage/DebugAnubisStage/DebugAnubisStage.h"
@@ -36,6 +36,7 @@
 #include"ObjectManager/ObjectManager.h"
 #include"RaySprite/RaySprite.h"
 #include"FlagManager/FlagManager.h"
+
 
 GameScene::GameScene()
 {
@@ -300,6 +301,7 @@ void GameScene::SetStages()
     stageManager->SetMap("AnubisStage", std::move(std::make_unique<AnubisStage>()));
     stageManager->SetMap("MeltStage", std::move(std::make_unique<MeltStage>()));
     stageManager->SetMap("BastetStage", std::move(std::make_unique<BastetStage>()));
+    stageManager->SetMap("BalanceStage", std::move(std::make_unique<BalanceStage>()));
 
     stageManager->SetMap("DebugStage", std::move(std::make_unique<DebugStage>()));
     stageManager->SetMap("DebugAnnubisStage", std::move(std::make_unique<DebugAnubisStage>()));

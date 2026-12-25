@@ -7,6 +7,7 @@
 #include"SoundManager/SoundManager.h"
 #include"Particle/Particle.h"
 #include"Puzzle/SlidePuzzleSystem.h"
+
 StageManager::~StageManager()
 {
     LogFile::Log("Destroy StageManager");

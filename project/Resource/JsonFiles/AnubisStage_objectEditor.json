@@ -119,45 +119,6 @@
         },
         {
             "color": {
-                "w": 1.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "Plane",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object744444",
-            "nextStageName": "",
-            "openFlagName": "",
-            "shininess": 0.0,
-            "temperature": 0.0,
-            "textureFilePath": "Resource/Textures/UI/UI_A.png",
-            "textureHandle": 48,
-            "transform": {
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 35.0880012512207
-                }
-            },
-            "type": "MESH"
-        },
-        {
-            "color": {
                 "w": 0.0,
                 "x": 1.0,
                 "y": 1.0,
@@ -614,82 +575,82 @@
             },
             "type": "MESH"
         },
-        {
-            "color": {
-                "w": 1.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "directoryPath": "Resource/Models/UpStairs",
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "UpStairs.obj",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object17",
-            "nextStageName": "AmenStage",
-            "openFlagName": "",
-            "shininess": 250.0,
-            "temperature": 0.0,
-            "transform": {
-                "rotate": {
-                    "x": 0.0,
-                    "y": -0.0,
-                    "z": 0.0
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 0.0,
-                    "y": -0.22030577063560486,
-                    "z": 24.281574249267578
-                }
-            },
-            "type": "StageChangeTrigger"
+      {
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
         },
-        {
-            "color": {
-                "w": 1.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "directoryPath": "Resource/Models/UpStairs",
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "UpStairs.obj",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object18",
-            "nextStageName": "AmenStage",
-            "openFlagName": "",
-            "shininess": 250.0,
-            "temperature": 0.0,
-            "transform": {
-                "rotate": {
-                    "x": -3.1415908336639404,
-                    "y": 0.0015925478655844927,
-                    "z": -3.1415908336639404
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 0.010423573665320873,
-                    "y": -0.18772436678409576,
-                    "z": -23.910863876342773
-                }
-            },
-            "type": "StageChangeTrigger"
+        "directoryPath": "Resource/Models/UpStairs",
+        "disabled": false,
+        "environmentCoefficient": 0.0,
+        "file_name": "UpStairs.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "lightMode": 2,
+        "name": "UpStairs",
+        "nextStageName": "BalanceStage",
+        "openFlagName": "",
+        "shininess": 250.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": -0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 0.0,
+            "y": -0.22030577063560486,
+            "z": 24.281574249267578
+          }
         },
+        "type": "StageChangeTrigger"
+      },
+      {
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/UpStairs",
+        "disabled": false,
+        "environmentCoefficient": 0.0,
+        "file_name": "UpStairs.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "lightMode": 2,
+        "name": "Object18",
+        "nextStageName": "MummyStage",
+        "openFlagName": "",
+        "shininess": 250.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": -3.1415908336639404,
+            "y": 0.0015925478655844927,
+            "z": -3.1415908336639404
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 0.010423573665320873,
+            "y": -0.18772436678409576,
+            "z": -23.910863876342773
+          }
+        },
+        "type": "StageChangeTrigger"
+      },
         {
             "color": {
                 "w": 1.0,

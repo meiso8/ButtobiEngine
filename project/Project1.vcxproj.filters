@@ -198,7 +198,7 @@
       <Filter>Application\GameObject\FirstStory\FirstStoryZero</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryScene.cpp">
-      <Filter>Application\Scene\FirstStoryScene</Filter>
+      <Filter>Application\Stage\Scene\FirstStoryScene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\System\FlagManager\FlagManager.cpp">
       <Filter>Application\System\FlagManager</Filter>
@@ -210,7 +210,7 @@
       <Filter>Engine\Text\FreeTypeManager</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\Scene\FreeTypeScene\FreeTypeScene.cpp">
-      <Filter>Application\Scene\FreeTypeScene</Filter>
+      <Filter>Application\Stage\Scene\FreeTypeScene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Game.cpp">
       <Filter>Application\Game</Filter>
@@ -219,7 +219,7 @@
       <Filter>Application\GameObject\Character\Mummy\DummyMummy</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\Scene\GameScene\GameScene.cpp">
-      <Filter>Application\Scene\GameScene</Filter>
+      <Filter>Application\Stage\Scene\GameScene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\GameObject\Gate\Gate.cpp">
       <Filter>Application\GameObject\BackGround\Gate</Filter>
@@ -450,7 +450,7 @@
       <Filter>Application\GameObject\Character\Medjed\ResultMedjed</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\Scene\ResultScene\ResultScene.cpp">
-      <Filter>Application\Scene\ResultScene</Filter>
+      <Filter>Application\Stage\Scene\ResultScene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\GameObject\Bullet\RhythmBullet.cpp">
       <Filter>Application\GameObject\RhythmBullet</Filter>
@@ -483,7 +483,7 @@
       <Filter>Engine\DirectXCommon\ScisscorRect</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\Scene\SecondStoryScene\SecondStoryScene.cpp">
-      <Filter>Application\Scene\SecondStoryScene</Filter>
+      <Filter>Application\Stage\Scene\SecondStoryScene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\GameObject\Beam\ShotBeamManager.cpp">
       <Filter>Application\System\ShotBeamManager</Filter>
@@ -576,7 +576,7 @@
       <Filter>Engine\TimeManager</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\Scene\TitleScene\TitleScene.cpp">
-      <Filter>Application\Scene\TitleScene</Filter>
+      <Filter>Application\Stage\Scene\TitleScene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\GameObject\TransformAni\TransformAni.cpp">
       <Filter>Application\System\TransformAni</Filter>
@@ -623,6 +623,7 @@
     <ClCompile Include="Source\Engine\Mesh\Font\Font.cpp">
       <Filter>Engine\Text\Font</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Application\Stage\BalanceStage\BalanceStage.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Engine\Math\Structs\AABB.h">
@@ -827,7 +828,7 @@
       <Filter>Application\GameObject\FirstStory\FirstStoryZero</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryScene.h">
-      <Filter>Application\Scene\FirstStoryScene</Filter>
+      <Filter>Application\Stage\Scene\FirstStoryScene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\System\FlagManager\FlagManager.h">
       <Filter>Application\System\FlagManager</Filter>
@@ -839,7 +840,7 @@
       <Filter>Engine\Text\FreeTypeManager</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\Scene\FreeTypeScene\FreeTypeScene.h">
-      <Filter>Application\Scene\FreeTypeScene</Filter>
+      <Filter>Application\Stage\Scene\FreeTypeScene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Game.h">
       <Filter>Application\Game</Filter>
@@ -848,7 +849,7 @@
       <Filter>Application\GameObject\Character\Mummy\DummyMummy</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\Scene\GameScene\GameScene.h">
-      <Filter>Application\Scene\GameScene</Filter>
+      <Filter>Application\Stage\Scene\GameScene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\GameObject\Gate\Gate.h">
       <Filter>Application\GameObject\BackGround\Gate</Filter>
@@ -1112,7 +1113,7 @@
       <Filter>Application\GameObject\Character\Medjed\ResultMedjed</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\Scene\ResultScene\ResultScene.h">
-      <Filter>Application\Scene\ResultScene</Filter>
+      <Filter>Application\Stage\Scene\ResultScene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\GameObject\Bullet\RhythmBullet.h">
       <Filter>Application\GameObject\RhythmBullet</Filter>
@@ -1151,7 +1152,7 @@
       <Filter>Engine\DirectXCommon\ScisscorRect</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\Scene\SecondStoryScene\SecondStoryScene.h">
-      <Filter>Application\Scene\SecondStoryScene</Filter>
+      <Filter>Application\Stage\Scene\SecondStoryScene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\GameObject\Beam\ShotBeamManager.h">
       <Filter>Application\System\ShotBeamManager</Filter>
@@ -1262,7 +1263,7 @@
       <Filter>Engine\TimeManager</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\Scene\TitleScene\TitleScene.h">
-      <Filter>Application\Scene\TitleScene</Filter>
+      <Filter>Application\Stage\Scene\TitleScene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\GameObject\TransformAni\TransformAni.h">
       <Filter>Application\System\TransformAni</Filter>
@@ -1342,6 +1343,7 @@
     <ClInclude Include="Source\Engine\Mesh\Font\Font.h">
       <Filter>Engine\Text\Font</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Application\Stage\BalanceStage\BalanceStage.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -1355,9 +1357,6 @@
     </Filter>
     <Filter Include="Application">
       <UniqueIdentifier>{43904613-9674-4696-bd6b-cd58ec81299f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Scene">
-      <UniqueIdentifier>{bb80fc65-5191-4c42-8368-0c080cc97d98}</UniqueIdentifier>
     </Filter>
     <Filter Include="Application\Stage">
       <UniqueIdentifier>{71681db8-ee4e-428e-b262-5bac4e6a4c61}</UniqueIdentifier>
@@ -1505,15 +1504,6 @@
     </Filter>
     <Filter Include="Engine\DirectXCommon\PSO\ComputeShaderPSO">
       <UniqueIdentifier>{b0e6d2f1-069d-46e2-97ab-2899f36b4b01}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Scene\FreeTypeScene">
-      <UniqueIdentifier>{84644eb2-ca16-4da1-abde-016df64eb66c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Scene\GameScene">
-      <UniqueIdentifier>{b40935b9-aa44-40e6-9b88-cf9ab0ae4db4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Scene\FirstStoryScene">
-      <UniqueIdentifier>{3cadc127-5667-4860-a7dd-f04c57edf365}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Particle">
       <UniqueIdentifier>{80413265-b451-4289-b1f3-b3634d0bf077}</UniqueIdentifier>
@@ -1782,9 +1772,6 @@
     <Filter Include="Application\GameObject\Character\Medjed\ResultMedjed">
       <UniqueIdentifier>{9967b5b5-f8b2-482e-b415-c2831974f1ed}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Scene\ResultScene">
-      <UniqueIdentifier>{03e43318-4955-4c80-bfec-88d2e746e89a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\GameObject\RhythmBullet">
       <UniqueIdentifier>{056e3aaa-9f5b-4556-8845-7a3224114ecc}</UniqueIdentifier>
     </Filter>
@@ -1799,9 +1786,6 @@
     </Filter>
     <Filter Include="Engine\Animation\Animation">
       <UniqueIdentifier>{b43eb871-0278-4841-8017-3a4adbb7539b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Application\Scene\SecondStoryScene">
-      <UniqueIdentifier>{e4fa3057-646e-47e3-9176-c11fd8d8bcfb}</UniqueIdentifier>
     </Filter>
     <Filter Include="Application\System\ShotBeamManager">
       <UniqueIdentifier>{ea12517f-6fcc-419f-a9f0-88b8ddabc2a0}</UniqueIdentifier>
@@ -1977,9 +1961,6 @@
     <Filter Include="Engine\VibrateManager">
       <UniqueIdentifier>{592a6ff1-08ff-4904-842f-2f26b7448a8e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Application\Scene\TitleScene">
-      <UniqueIdentifier>{487bd9df-4ae4-48e8-93a1-045946af13dc}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Application\System\TransformAni">
       <UniqueIdentifier>{04431035-d73d-471a-b2e5-fd90a559462c}</UniqueIdentifier>
     </Filter>
@@ -2084,6 +2065,27 @@
     </Filter>
     <Filter Include="Engine\Object3d\ObjectCommand\ObjectCommandManager">
       <UniqueIdentifier>{713a288d-ee51-4504-931e-859c7eb3da62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\Scene">
+      <UniqueIdentifier>{bb80fc65-5191-4c42-8368-0c080cc97d98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\Scene\FreeTypeScene">
+      <UniqueIdentifier>{84644eb2-ca16-4da1-abde-016df64eb66c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\Scene\GameScene">
+      <UniqueIdentifier>{b40935b9-aa44-40e6-9b88-cf9ab0ae4db4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\Scene\FirstStoryScene">
+      <UniqueIdentifier>{3cadc127-5667-4860-a7dd-f04c57edf365}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\Scene\ResultScene">
+      <UniqueIdentifier>{03e43318-4955-4c80-bfec-88d2e746e89a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\Scene\SecondStoryScene">
+      <UniqueIdentifier>{e4fa3057-646e-47e3-9176-c11fd8d8bcfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application\Stage\Scene\TitleScene">
+      <UniqueIdentifier>{487bd9df-4ae4-48e8-93a1-045946af13dc}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

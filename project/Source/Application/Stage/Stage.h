@@ -34,7 +34,7 @@ protected:
     MemoManager* GetMemoManager() { return memoManager_; };
     UIManager* GetUIManager() { return  uiManager_; };
     LightingManager* GetLightManager() { return  lightingManager_; };
-    const   std::vector<std::unique_ptr<LevelEditor::ObjectSet>>& GetObjectSet() { return objects_; }
+    const std::vector<std::unique_ptr<LevelEditor::ObjectSet>>& GetObjectSet() { return objects_; }
     Object3d* GetObj(const std::string& name);
     StageChangeTrigger* GetStageTrigger(const std::string& name);
 public:
