@@ -39,11 +39,11 @@ void AnubisBlockMap::Initialize()
         blocks_[i]->Initialize();
         Vector3 pos = {
             static_cast<float>(i) * blockSize*2.0f + offsetX,
-            -0.25f,
+            0.0f,
             7.0f
         };
 
-        blocks_[i]->SetPos(pos);
+        blocks_[i]->SetPos(pos,-0.25f);
     }
 }
 
@@ -124,7 +124,7 @@ void AnubisBlockMap::ResetPushMap()
         if (block->GetIsPush()) {
             block->Reset(false);
             //戻す位置を設定
-            block->SetEndPos();
+            block->SetEndPos(-0.25f);
         }
     }
 

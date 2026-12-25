@@ -1,45 +1,45 @@
 {
     "name": "GameScene",
     "objects": [
-        {
-            "color": {
-                "w": 0.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "Plane",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object6111",
-            "nextStageName": "",
-            "openFlagName": "",
-            "shininess": 0.0,
-            "temperature": 0.5,
-            "textureFilePath": "Resource/Textures/ht.png",
-            "textureHandle": 23,
-            "transform": {
-                "rotate": {
-                    "x": 1.5699999332427979,
-                    "y": -0.0,
-                    "z": 0.0
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 0.00418660044670105,
-                    "y": 0.0007003554492257535,
-                    "z": -4.8414106369018555
-                }
-            },
-            "type": "MESH"
+      {
+        "color": {
+          "w": 0.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
         },
+        "disabled": false,
+        "environmentCoefficient": 0.0,
+        "file_name": "Plane",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "lightMode": 2,
+        "name": "Object6111",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 0.0,
+        "temperature": 0.5,
+        "textureFilePath": "Resource/Textures/Glyph/ht.png",
+        "textureHandle": 23,
+        "transform": {
+          "rotate": {
+            "x": 1.5699999332427979,
+            "y": -0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 0.00418660044670105,
+            "y": 0.0007003554492257535,
+            "z": -4.8414106369018555
+          }
+        },
+        "type": "MESH"
+      },
         {
             "color": {
                 "w": 0.007843137718737125,

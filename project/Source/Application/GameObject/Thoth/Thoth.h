@@ -17,6 +17,10 @@ public:
     const bool GetIsActive() { return isActive_; }
 private:
     std::unique_ptr<Object3d>object_ = nullptr;
+    /// @brief ヒント
+    std::unique_ptr<Object3d>hintWord_ = nullptr;
+    /// @brief あったかいの文字
+    std::unique_ptr<Object3d>smtWord_ = nullptr;
     bool isActive_ = false;
     float timer_ = 0.0f;
 };

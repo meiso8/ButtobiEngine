@@ -40,45 +40,45 @@
             },
             "type": "MESH"
         },
-        {
-            "color": {
-                "w": 0.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "Plane",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object6222222",
-            "nextStageName": "",
-            "openFlagName": "",
-            "shininess": 0.0,
-            "temperature": 0.5,
-            "textureFilePath": "Resource/Textures/h.png",
-            "textureHandle": 24,
-            "transform": {
-                "rotate": {
-                    "x": -3.1415908336639404,
-                    "y": 0.0015925478655844927,
-                    "z": -3.1415908336639404
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": -0.006029806565493345,
-                    "y": 1.199048399925232,
-                    "z": 14.626447677612305
-                }
-            },
-            "type": "MESH"
+      {
+        "color": {
+          "w": 0.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
         },
+        "disabled": false,
+        "environmentCoefficient": 0.0,
+        "file_name": "Plane",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "lightMode": 2,
+        "name": "Object6222222",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 0.0,
+        "temperature": 0.5,
+        "textureFilePath": "Resource/Textures/Glyph/h.png",
+        "textureHandle": 24,
+        "transform": {
+          "rotate": {
+            "x": -3.1415908336639404,
+            "y": 0.0015925478655844927,
+            "z": -3.1415908336639404
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": -0.006029806565493345,
+            "y": 1.199048399925232,
+            "z": 14.626447677612305
+          }
+        },
+        "type": "MESH"
+      },
         {
             "color": {
                 "w": 1.0,
@@ -117,45 +117,45 @@
             },
             "type": "MESH"
         },
-        {
-            "color": {
-                "w": 0.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "Plane",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object855555",
-            "nextStageName": "",
-            "openFlagName": "",
-            "shininess": 0.0,
-            "temperature": 0.5,
-            "textureFilePath": "Resource/Textures/nb.png",
-            "textureHandle": 21,
-            "transform": {
-                "rotate": {
-                    "x": 1.5699999332427979,
-                    "y": 5.386000156402588,
-                    "z": 0.0
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": -9.368569374084473,
-                    "y": -0.05138899013400078,
-                    "z": 4.325231552124023
-                }
-            },
-            "type": "MESH"
+      {
+        "color": {
+          "w": 0.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
         },
+        "disabled": false,
+        "environmentCoefficient": 0.0,
+        "file_name": "Plane",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "lightMode": 2,
+        "name": "Object855555",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 0.0,
+        "temperature": 0.5,
+        "textureFilePath": "Resource/Textures/Glyph/nb.png",
+        "textureHandle": 21,
+        "transform": {
+          "rotate": {
+            "x": 1.5699999332427979,
+            "y": 5.386000156402588,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": -9.368569374084473,
+            "y": 0.01,
+            "z": 4.325231552124023
+          }
+        },
+        "type": "MESH"
+      },
         {
             "color": {
                 "w": 1.0,

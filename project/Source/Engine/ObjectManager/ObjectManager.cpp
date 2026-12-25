@@ -371,8 +371,7 @@ void ObjectManager::Save()
         if (auto model = dynamic_cast<const Model*>(primitive)) {
             objectJson["directoryPath"] = model->GetModelData()->directoryPath_;
         } else {
-            //テクスチャハンドルを設定する
-            objectJson["textureHandle"] = object->GetTextureHandle();
+            //テクスチャファイルパス
             objectJson["textureFilePath"] = object->GetTextureFilePath();
         }
 
