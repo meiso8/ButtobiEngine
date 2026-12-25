@@ -163,60 +163,60 @@
             },
             "type": "MESH"
         },
-        {
-            "collider": {
-                "center": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                },
-                "maskTag": 4294967295,
-                "size": {
-                    "x": 2.0,
-                    "y": 2.0,
-                    "z": 2.0
-                },
-                "tag": "unKnown",
-                "type": "Sphere"
-            },
-            "color": {
-                "w": 1.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "Plane",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object4444444",
-            "nextStageName": "",
-            "openFlagName": "",
-            "shininess": 250.0,
-            "temperature": 1.0,
-            "textureFilePath": "Resource/Textures/sm.png",
-            "textureHandle": 17,
-            "transform": {
-                "rotate": {
-                    "x": 0.0,
-                    "y": -0.0,
-                    "z": 0.0
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 3.4763097763061523,
-                    "y": 1.0994948148727417,
-                    "z": 9.165742874145508
-                }
-            },
-            "type": "MESH"
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
         },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "disabled": false,
+        "environmentCoefficient": 0.0,
+        "file_name": "Plane",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "lightMode": 2,
+        "name": "Object4444444",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 250.0,
+        "temperature": 1.0,
+        "textureFilePath": "Resource/Textures/Glyph/sm.png",
+        "textureHandle": 17,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": -0.0,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 3.4763097763061523,
+            "y": 1.0994948148727417,
+            "z": 9.165742874145508
+          }
+        },
+        "type": "MESH"
+      },
         {
             "collider": {
                 "center": {

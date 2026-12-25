@@ -49,11 +49,6 @@ void TextureFactory::Load()
 
     Texture::LoadAndMapHandle("Resource/Textures/waterTexture.png", WATER_TEXTURE);
     Texture::LoadAndMapHandle("Resource/Textures/fire.png", FIRE);
-    Texture::LoadAndMapHandle("Resource/Textures/nb.png", GLYPH_NB);
-    Texture::LoadAndMapHandle("Resource/Textures/sm.png", GLYPH_SM);
-    Texture::LoadAndMapHandle("Resource/Textures/h.png", GLYPH_H);
-    Texture::LoadAndMapHandle("Resource/Textures/ht.png", GLYPH_HT);
-    Texture::LoadAndMapHandle("Resource/Textures/n.png", GLYPH_N);
 
     Texture::LoadAndMapHandle("Resource/Textures/UI/UI_A.png", UI_A);
     Texture::LoadAndMapHandle("Resource/Textures/UI/UI_L.png", UI_L);

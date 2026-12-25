@@ -104,7 +104,6 @@ void LevelEditor::CreateObject(std::vector<std::unique_ptr<ObjectSet>>& objects)
             if (!objectData.materialData.textureFilePath.empty()) {
                 //テクスチャファイルパスを入れる。
                 newObjectData->obj_->SetSRVHandle(Texture::AddTextureHandle(objectData.materialData.textureFilePath));
-
             }
        
         }

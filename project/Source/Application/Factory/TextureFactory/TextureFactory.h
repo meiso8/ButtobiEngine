@@ -70,12 +70,7 @@ public:
      
         //壁のヒエログリフをテスト描画している
         TEST3,
-        //床にちりばめられしヒエログリフ達
-        GLYPH_NB,
-        GLYPH_SM,
-        GLYPH_HT,
-        GLYPH_H,
-        GLYPH_N,
+
         // spdtの暗号
         HIERO_S,
         HIERO_P,
