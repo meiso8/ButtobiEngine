@@ -1,0 +1,642 @@
+{
+    "name": "GameScene",
+    "objects": [
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": -3.1415908336639404,
+            "y": 0.0015925478655844927,
+            "z": -3.1415908336639404
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 6.172227382659912,
+            "y": 4.166556755080819e-05,
+            "z": 23.31540870666504
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": -3.1415908336639404,
+            "y": 0.0015925478655844927,
+            "z": -3.1415908336639404
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": -6.62665319442749,
+            "y": 3.846740582957864e-05,
+            "z": 23.113975524902344
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": -1.5699999332427979,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 0.9999999403953552,
+            "y": 1.0,
+            "z": 1.0000001192092896
+          },
+          "translate": {
+            "x": 7.921504974365234,
+            "y": -3.3579155456209264e-08,
+            "z": -4.9505534172058105
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": 1.5699999332427979,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": -7.835757732391357,
+            "y": 0.0,
+            "z": -4.936206817626953
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": 1.5699999332427979,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": -7.811194896697998,
+            "y": 0.0,
+            "z": 4.74628210067749
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": -1.5699999332427979,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 7.620306015014648,
+            "y": 0.0,
+            "z": 5.09382438659668
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": 1.5699999332427979,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": -7.884093761444092,
+            "y": 0.0,
+            "z": 14.849129676818848
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": -1.5699999332427979,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 7.423182010650635,
+            "y": 0.0,
+            "z": 15.060320854187012
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": -1.5699999332427979,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 7.627442359924316,
+            "y": 0.0,
+            "z": -14.580937385559082
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "collider": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "maskTag": 4294967295,
+          "size": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "tag": "unKnown",
+          "type": "Sphere"
+        },
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/Anubis",
+        "disabled": false,
+        "environmentCoefficient": 1.0,
+        "file_name": "Anubis.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "Anubis",
+        "nextStageName": "",
+        "openFlagName": "",
+        "shininess": 100.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": 0.0,
+            "y": 1.5699999332427979,
+            "z": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": -7.922228813171387,
+            "y": 0.0,
+            "z": -14.374555587768555
+          }
+        },
+        "type": "MESH"
+      },
+      {
+        "color": {
+          "w": 1.0,
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "directoryPath": "Resource/Models/UpStairs",
+        "disabled": false,
+        "environmentCoefficient": 0.0,
+        "file_name": "UpStairs.obj",
+        "glassFactor": 0.0,
+        "isLocked": false,
+        "isUseOutLine": false,
+        "lightMode": 2,
+        "name": "UpStairs",
+        "nextStageName": "AnubisStage",
+        "openFlagName": "",
+        "playerSpawnData": {
+          "transform": {
+            "rotate": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "translate": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "shininess": 250.0,
+        "temperature": 0.0,
+        "transform": {
+          "rotate": {
+            "x": -3.1415908336639404,
+            "y": 0.0015925478655844927,
+            "z": -3.1415908336639404
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "translate": {
+            "x": 0.010423573665320873,
+            "y": -0.18772435188293457,
+            "z": -23.910863876342773
+          }
+        },
+        "type": "StageChangeTrigger"
+      },
+        {
+            "color": {
+                "w": 2.802596928649634e-45,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/Player",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "player.gltf",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "Player",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.0,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.7045353651046753,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.33640941977500916,
+                    "y": 0.0,
+                    "z": 5.247106552124023
+                }
+            },
+            "type": "EMPTY"
+        }
+    ]
+}

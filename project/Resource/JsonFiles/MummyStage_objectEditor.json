@@ -2,6 +2,21 @@
     "name": "GameScene",
     "objects": [
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
             "color": {
                 "w": 0.0,
                 "x": 1.0,
@@ -13,6 +28,7 @@
             "file_name": "Plane",
             "glassFactor": 0.0,
             "isLocked": false,
+            "isUseOutLine": false,
             "lightMode": 2,
             "name": "Object6",
             "nextStageName": "",
@@ -20,7 +36,7 @@
             "shininess": 0.0,
             "temperature": 1.0,
             "textureFilePath": "Resource/Textures/sm.png",
-            "textureHandle": 22,
+            "textureHandle": 31,
             "transform": {
                 "rotate": {
                     "x": 1.5699999332427979,
@@ -41,6 +57,61 @@
             "type": "MESH"
         },
         {
+            "collider": {
+                "center": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "maskTag": 4294967295,
+                "size": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "tag": "unKnown",
+                "type": "Sphere"
+            },
+            "color": {
+                "w": 0.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "Plane",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": false,
+            "lightMode": 2,
+            "name": "BalanceStageDoor",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.5,
+            "textureFilePath": "Resource/Textures/white1x1.png",
+            "textureHandle": 0,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": -0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.8054674863815308,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": 1.0891622304916382,
+                    "z": 10.92679214477539
+                }
+            },
+            "type": "MESH"
+        },
+        {
             "color": {
                 "w": 1.0,
                 "x": 1.0,
@@ -53,10 +124,30 @@
             "file_name": "DownStairs.obj",
             "glassFactor": 0.0,
             "isLocked": false,
+            "isUseOutLine": false,
             "lightMode": 2,
             "name": "Object",
             "nextStageName": "WaterStage",
             "openFlagName": "",
+            "playerSpawnData": {
+                "transform": {
+                    "rotate": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "scale": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "translate": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                }
+            },
             "shininess": 250.0,
             "temperature": 0.0,
             "transform": {
@@ -90,10 +181,30 @@
             "file_name": "Plane",
             "glassFactor": 0.0,
             "isLocked": true,
+            "isUseOutLine": false,
             "lightMode": 2,
             "name": "GoToMedjedStage",
             "nextStageName": "MedjedStage",
             "openFlagName": "GoMedjedStage",
+            "playerSpawnData": {
+                "transform": {
+                    "rotate": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "scale": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "translate": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                }
+            },
             "shininess": 250.0,
             "temperature": 0.5,
             "textureFilePath": "Resource/Textures/white1x1.png",
@@ -124,12 +235,93 @@
                 "y": 1.0,
                 "z": 1.0
             },
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "Cube",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": true,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 1.0,
+            "temperature": 0.5,
+            "textureFilePath": "Resource/Textures/Memos/book.png",
+            "textureHandle": 115,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 2.0,
+                    "y": 0.5625,
+                    "z": 0.125
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": 1.0,
+                    "z": 4.800000190734863
+                }
+            },
+            "type": "EMPTY"
+        },
+        {
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "Cube",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": true,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 1.0,
+            "temperature": 0.5,
+            "textureFilePath": "Resource/Textures/Memos/memo05.png",
+            "textureHandle": 116,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": -0.5699999928474426,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 0.5,
+                    "y": 0.009999999776482582,
+                    "z": 0.5
+                },
+                "translate": {
+                    "x": -1.0,
+                    "y": 0.10000000149011612,
+                    "z": -2.0
+                }
+            },
+            "type": "EMPTY"
+        },
+        {
+            "color": {
+                "w": 2.802596928649634e-45,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
             "directoryPath": "Resource/Models/Player",
             "disabled": false,
             "environmentCoefficient": 0.0,
             "file_name": "player.gltf",
             "glassFactor": 0.0,
             "isLocked": false,
+            "isUseOutLine": false,
             "lightMode": 2,
             "name": "Player",
             "nextStageName": "",
@@ -139,7 +331,46 @@
             "transform": {
                 "rotate": {
                     "x": 0.0,
-                    "y": -0.0694512128829956,
+                    "y": -0.07757444679737091,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 2.8836441040039063,
+                    "y": 0.0,
+                    "z": 9.105180740356445
+                }
+            },
+            "type": "EMPTY"
+        },
+        {
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/mummy",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "coffin.gltf",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": true,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.10000000149011612,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 1.5700000524520874,
                     "z": 0.0
                 },
                 "scale": {
@@ -149,8 +380,47 @@
                 },
                 "translate": {
                     "x": 0.0,
-                    "y": 0.0,
-                    "z": -5.0
+                    "y": 0.75,
+                    "z": 0.0
+                }
+            },
+            "type": "EMPTY"
+        },
+        {
+            "color": {
+                "w": 1.0,
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "directoryPath": "Resource/Models/mummy",
+            "disabled": false,
+            "environmentCoefficient": 0.0,
+            "file_name": "mummy.obj",
+            "glassFactor": 0.0,
+            "isLocked": false,
+            "isUseOutLine": true,
+            "lightMode": 2,
+            "name": "Object",
+            "nextStageName": "",
+            "openFlagName": "",
+            "shininess": 250.0,
+            "temperature": 0.20000000298023224,
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 1.5700000524520874,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": 0.75,
+                    "z": 0.0
                 }
             },
             "type": "EMPTY"
@@ -168,6 +438,7 @@
             "file_name": "Papyrus.obj",
             "glassFactor": 0.0,
             "isLocked": false,
+            "isUseOutLine": false,
             "lightMode": 2,
             "name": "Papyrus",
             "nextStageName": "",
@@ -206,6 +477,7 @@
             "file_name": "medjed.gltf",
             "glassFactor": 0.0,
             "isLocked": false,
+            "isUseOutLine": false,
             "lightMode": 2,
             "name": "FirstMedjed",
             "nextStageName": "",
