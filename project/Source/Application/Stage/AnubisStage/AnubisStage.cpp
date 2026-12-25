@@ -4,7 +4,7 @@
 
 AnubisStage::AnubisStage()
 {
-    backGround_ = std::make_unique<BackGround>();
+
     fountain_ = std::make_unique<Fountain>();
     anubisBlockMap_ = std::make_unique<AnubisBlockMap>();
     thoth_ = std::make_unique<Thoth>();
@@ -15,7 +15,6 @@ void AnubisStage::Initialize()
     anubisBlockMap_->Initialize();
     anubisBlockMap_->Update();
 
-    backGround_->Initialize();
     fountain_->Initialize();
     thoth_->Initialize();
 
@@ -50,7 +49,6 @@ void AnubisStage::Update()
         }
     }
 
-    backGround_->Update();
     fountain_->Update();
     thoth_->Update();
 
@@ -59,7 +57,7 @@ void AnubisStage::Update()
 void AnubisStage::Draw()
 {
     fountain_->Draw();
-    backGround_->Draw();
+
     anubisBlockMap_->Draw();
     //なぞ解きをクリアしたらトートが出てくる
     thoth_->Draw();
@@ -75,11 +73,6 @@ void AnubisStage::DrawSprite()
 void AnubisStage::CheckCollision(CollisionManager& collisionManager,RaySprite& raySprite)
 {
     anubisBlockMap_->RayCastHit(raySprite);
-
-    // 壁との当たり判定
-    for (auto& [type, object] : backGround_->GetBuilding()->GetWalls()) {
-        collisionManager.AddCollider(object.get());
-    }
 
     collisionManager.AddCollider(fountain_.get());
 
