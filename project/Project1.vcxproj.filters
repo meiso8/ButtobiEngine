@@ -624,6 +624,7 @@
       <Filter>Engine\Text\Font</Filter>
     </ClCompile>
     <ClCompile Include="Source\Application\Stage\BalanceStage\BalanceStage.cpp" />
+    <ClCompile Include="Source\Application\GameObject\Balance\Balance.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Engine\Math\Structs\AABB.h">
@@ -1344,6 +1345,7 @@
       <Filter>Engine\Text\Font</Filter>
     </ClInclude>
     <ClInclude Include="Source\Application\Stage\BalanceStage\BalanceStage.h" />
+    <ClInclude Include="Source\Application\GameObject\Balance\Balance.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
