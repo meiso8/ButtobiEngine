@@ -46,14 +46,9 @@ public:
     /// @param endPos 置きたい終点位置
     /// @param name アイテム名
     void UseItemFromSlot(const Vector3& startPos, const Vector3& endPos, const char* name);
-    /// @brief プレイヤーの手の行列をセットする
-    /// @param matrix 行列
-    void SetPlayerHandMatrix(const Matrix4x4* matrix) { playerHandMatrix_ = matrix; }
 private:
     /// @brief アイテムの辞書登録
     std::map<std::string, std::shared_ptr<Item>> items_;
     //アイテムスロットクラス
     ItemSlot itemSlot_{};
-    //プレイヤーの手の行列
-    const Matrix4x4* playerHandMatrix_ = nullptr;
 };

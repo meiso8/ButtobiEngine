@@ -181,6 +181,7 @@ copy "$(ProjectDir)externals\texconv\texconv.exe" "$(TargetDir)texconv.exe"</Com
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Application\GameObject\Feather\Feather.cpp" />
     <ClCompile Include="Source\Application\GameObject\Balance\Balance.cpp" />
     <ClCompile Include="Source\Application\Stage\BalanceStage\BalanceStage.cpp" />
     <ClCompile Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.cpp" />
@@ -659,6 +660,7 @@ copy "$(ProjectDir)externals\texconv\texconv.exe" "$(TargetDir)texconv.exe"</Com
     <ClCompile Include="Source\Application\System\VoiceSystem\VoiceSystem.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Application\GameObject\Feather\Feather.h" />
     <ClInclude Include="Source\Application\GameObject\Balance\Balance.h" />
     <ClInclude Include="Source\Application\Stage\BalanceStage\BalanceStage.h" />
     <ClInclude Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.h" />

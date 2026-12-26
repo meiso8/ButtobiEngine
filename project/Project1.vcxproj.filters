@@ -625,6 +625,7 @@
     </ClCompile>
     <ClCompile Include="Source\Application\Stage\BalanceStage\BalanceStage.cpp" />
     <ClCompile Include="Source\Application\GameObject\Balance\Balance.cpp" />
+    <ClCompile Include="Source\Application\GameObject\Feather\Feather.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Engine\Math\Structs\AABB.h">
@@ -1346,6 +1347,7 @@
     </ClInclude>
     <ClInclude Include="Source\Application\Stage\BalanceStage\BalanceStage.h" />
     <ClInclude Include="Source\Application\GameObject\Balance\Balance.h" />
+    <ClInclude Include="Source\Application\GameObject\Feather\Feather.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">

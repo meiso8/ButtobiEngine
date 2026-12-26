@@ -39,6 +39,9 @@ Balance::Balance()
 
 Balance::~Balance()
 {
+    for (auto& worldTransfrom : dishTransforms_) {
+        worldTransfrom.parent_ = nullptr;
+    }
 }
 
 void Balance::Initialize()
@@ -62,8 +65,10 @@ void Balance::Initialize()
     isGameOver_ = false;
     isGameClear_ = false;
 
-    dishMat_[Balance::DishType::Left] = aniObj_->GetWorldJointMatrix("Dish_L");
-    dishMat_[Balance::DishType::Right] = aniObj_->GetWorldJointMatrix("Dish_R");
+    dishTransforms_[Balance::DishType::Left].Initialize();
+    dishTransforms_[Balance::DishType::Right].Initialize();
+    dishTransforms_[Balance::DishType::Left].matWorld_ = aniObj_->GetWorldJointMatrix("Dish_L");
+    dishTransforms_[Balance::DishType::Right].matWorld_ = aniObj_->GetWorldJointMatrix("Dish_R");
 }
 
 void Balance::Update()
@@ -72,9 +77,8 @@ void Balance::Update()
     aniObj_->Update();
     aniObj_->UpdateAniTimer(false);
 
-    dishMat_[Balance::DishType::Left] = aniObj_->GetWorldJointMatrix("Dish_L");
-    dishMat_[Balance::DishType::Right] = aniObj_->GetWorldJointMatrix("Dish_R");
-
+    dishTransforms_[Balance::DishType::Left].matWorld_ = aniObj_->GetWorldJointMatrix("Dish_L");
+    dishTransforms_[Balance::DishType::Right].matWorld_ = aniObj_->GetWorldJointMatrix("Dish_R");
 }
 
 void Balance::Draw()

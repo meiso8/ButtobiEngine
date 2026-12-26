@@ -1,7 +1,7 @@
 #pragma once
 #include"../Stage.h"
 class Balance;
-
+class Feather;
 class BalanceStage :public Stage
 {
 private:
@@ -11,6 +11,8 @@ private:
     bool isMelt_ = false;
     /// @brief 天秤
     std::unique_ptr<Balance>balance_ = nullptr;
+    /// @brief マアトの羽
+    std::unique_ptr<Feather>feather_ = nullptr;
 public:
 
     BalanceStage();

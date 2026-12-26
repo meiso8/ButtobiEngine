@@ -4,7 +4,7 @@
 #include"Balance/Balance.h"
 #include"FlagManager/FlagManager.h"
 #include"SoundManager/SoundManager.h"
-
+#include"Feather/Feather.h"
 namespace {
     constexpr float kMeltTime = 20.0f;
 }
@@ -13,16 +13,21 @@ BalanceStage::BalanceStage()
 {
     //天秤
     balance_ = std::make_unique<Balance>();
-
+    //羽
+    feather_ = std::make_unique<Feather>();
 
 }
 
 void BalanceStage::Initialize()
 {
+    //溶け時間
     meltTime_ = 0.0f;
+    //溶けフラグ
     isMelt_ = false;
     //天秤の初期化
     balance_->Initialize();
+    //羽の初期化
+    feather_->Initialize();
 }
 
 void BalanceStage::StageTransitionInitialize()
@@ -40,10 +45,11 @@ void BalanceStage::StageTransitionInitialize()
     balance_->Register();
 
     //方針
-    balance_->GetMat(Balance::DishType::Left);
-    balance_->GetMat(Balance::DishType::Right);
+    const WorldTransform& leftDish = balance_->GetTransform(Balance::DishType::Left);
+    const WorldTransform& rightDish = balance_->GetTransform(Balance::DishType::Right);
 
     //アイテムをそれぞれ入れる。
+    feather_->SetParent(leftDish);
 
 
 }
@@ -53,25 +59,25 @@ void BalanceStage::Update()
 
 #ifdef _DEVELOP
 
-    if (ImGui::Begin("Game")) {
-        ImGui::Checkbox("isMelt", &isMelt_);
-        static bool isLeft = false;
-        ImGui::Checkbox("isLeft", &isLeft);
-        Balance::DishType type = isLeft ? Balance::DishType::Left : Balance::DishType::Right;
-        static int weight = 0;
+    ImGui::Begin("Game");
+    ImGui::Checkbox("isMelt", &isMelt_);
+    static bool isLeft = false;
+    ImGui::Checkbox("isLeft", &isLeft);
+    Balance::DishType type = isLeft ? Balance::DishType::Left : Balance::DishType::Right;
+    static int weight = 0;
 
-        ImGui::SliderInt("weight", &weight, 0, 5);
-        if (ImGui::Button("Add")) {
-            balance_->Add(type, weight);
-        }
-        static bool isHotHeart = false;
-        ImGui::Checkbox("isHotHeart", &isHotHeart);
-
-        if (ImGui::Button("Remove")) {
-            balance_->Remove(type, weight, isHotHeart);
-        }
-        ImGui::End();
+    ImGui::SliderInt("weight", &weight, 0, 5);
+    if (ImGui::Button("Add")) {
+        balance_->Add(type, weight);
     }
+    static bool isHotHeart = false;
+    ImGui::Checkbox("isHotHeart", &isHotHeart);
+
+    if (ImGui::Button("Remove")) {
+        balance_->Remove(type, weight, isHotHeart);
+    }
+
+    ImGui::End();
 #endif
 
     //溶けちゃうよ～
@@ -106,12 +112,16 @@ void BalanceStage::Update()
 
     //天秤の更新処理
     balance_->Update();
+    //マアトの羽
+    feather_->Update();
 }
 
 void BalanceStage::Draw()
 {
     //天秤の描画処理
     balance_->Draw();
+    //マアトの羽の描画処理
+    feather_->Draw();
 }
 
 void BalanceStage::DrawSprite()

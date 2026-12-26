@@ -66,7 +66,7 @@ void SkinningModel::SetRootSignatureAndGraphicsPipeline(
 
 Matrix4x4* SkinningModel::GetJointMatrix(const std::string jointName)
 {
-    return  Bone::GetJointMatrix(jointName, *skeleton_);
+    return Bone::GetJointMatrix(jointName, *skeleton_);
 }
 
 void SkinningModel::CreateInputVertexResource()

@@ -225,7 +225,6 @@ void Player::Update()
     aniObject_->UpdateAniTimer();
 
     headMatrix_ = aniObject_->GetWorldJointMatrix("Head");
-    handMatrix_ = aniObject_->GetWorldJointMatrix("Hand.L");
 
     eyePosition_->Update();
     worldEyePos_ = eyePosition_->GetWorldTransform().GetWorldPosition();
