@@ -1,18 +1,28 @@
 #include "BalanceStage.h"
 #include"TimeManager.h"
 #include"DebugUI.h"
+#include"Balance/Balance.h"
+#include"FlagManager/FlagManager.h"
+#include"SoundManager/SoundManager.h"
+
 namespace {
     constexpr float kMeltTime = 20.0f;
 }
 
 BalanceStage::BalanceStage()
 {
+    //天秤
+    balance_ = std::make_unique<Balance>();
+
+
 }
 
 void BalanceStage::Initialize()
 {
     meltTime_ = 0.0f;
     isMelt_ = false;
+    //天秤の初期化
+    balance_->Initialize();
 }
 
 void BalanceStage::StageTransitionInitialize()
@@ -22,9 +32,19 @@ void BalanceStage::StageTransitionInitialize()
 
     GetMemoManager()->GenerateMemos({});
 
-    GetPlayer()->Init({ 0.0f, 0.0f, 0.0f });
+    GetPlayer()->Init({ 0.0f, 0.0f, -10.0f });
 
+    //あったかい心臓をつ冷たい心臓を1つ
     GetItemManager()->GenerateItems({});
+
+    balance_->Register();
+
+    //方針
+    balance_->GetMat(Balance::DishType::Left);
+    balance_->GetMat(Balance::DishType::Right);
+
+    //アイテムをそれぞれ入れる。
+
 
 }
 
@@ -35,6 +55,21 @@ void BalanceStage::Update()
 
     if (ImGui::Begin("Game")) {
         ImGui::Checkbox("isMelt", &isMelt_);
+        static bool isLeft = false;
+        ImGui::Checkbox("isLeft", &isLeft);
+        Balance::DishType type = isLeft ? Balance::DishType::Left : Balance::DishType::Right;
+        static int weight = 0;
+
+        ImGui::SliderInt("weight", &weight, 0, 5);
+        if (ImGui::Button("Add")) {
+            balance_->Add(type, weight);
+        }
+        static bool isHotHeart = false;
+        ImGui::Checkbox("isHotHeart", &isHotHeart);
+
+        if (ImGui::Button("Remove")) {
+            balance_->Remove(type, weight, isHotHeart);
+        }
         ImGui::End();
     }
 #endif
@@ -53,10 +88,30 @@ void BalanceStage::Update()
         }
     }
 
+    if (balance_->GetIsGameClear()) {
+        if (!FlagManager::HasFlag("ClearBalance")) {
+            FlagManager::SetFlag("ClearBalance");
+            //正解音を鳴らす
+            SoundManager::PlayCorrectSE();
+        }
+    }
+
+    if (balance_->GetIsGameOver()) {
+        //ゲームオーバー時
+        if (!isMelt_) {
+            //溶けちゃう
+            isMelt_ = true;
+        }
+    }
+
+    //天秤の更新処理
+    balance_->Update();
 }
 
 void BalanceStage::Draw()
 {
+    //天秤の描画処理
+    balance_->Draw();
 }
 
 void BalanceStage::DrawSprite()
@@ -65,4 +120,6 @@ void BalanceStage::DrawSprite()
 
 void BalanceStage::CheckCollision(CollisionManager& collisionManager, RaySprite& raySprite)
 {
+    //天秤の当たり判定
+    collisionManager.AddCollider(balance_.get());
 }

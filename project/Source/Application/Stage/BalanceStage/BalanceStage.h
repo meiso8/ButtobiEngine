@@ -1,5 +1,6 @@
 #pragma once
 #include"../Stage.h"
+class Balance;
 
 class BalanceStage :public Stage
 {
@@ -8,6 +9,8 @@ private:
     float meltTime_ = 0.0f;
     /// @brief 溶けるかどうか
     bool isMelt_ = false;
+    /// @brief 天秤
+    std::unique_ptr<Balance>balance_ = nullptr;
 public:
 
     BalanceStage();
