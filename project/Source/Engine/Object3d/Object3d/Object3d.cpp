@@ -226,6 +226,10 @@ std::filesystem::path Object3d::GetTextureFilePath(const TEXTURE_USAGE& textureU
     return Texture::GetFilePathFromSRV(textureHandles_[textureUsage]);
 }
 
+Object3d::Object3d()
+{
+}
+
 Object3d::~Object3d()
 {
     Finalize();

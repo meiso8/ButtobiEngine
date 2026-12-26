@@ -301,7 +301,7 @@ public:
     const Primitive* GetPrimitive() { return primitive_; }
 
     // ==============重要==================
-    Object3d() = default;
+    Object3d();
     virtual ~Object3d();
     void Finalize();
     /// @brief メッシュの情報を設定しその情報からマテリアルを設定する

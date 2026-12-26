@@ -10,19 +10,40 @@ public:
         Left,
         Right,
     };
-
+    /// @brief コンストラクタ
     Balance();
+    /// @brief デストラクタ
     ~Balance();
+    /// @brief 初期化処理
     void Initialize();
+    /// @brief 更新処理
     void Update();
+    /// @brief 描画処理
     void Draw();
+    /// @brief 衝突判定
+    /// @param collider 
     void OnCollision(Collider* collider) override;
+    /// @brief オブジェクトマネージャー絵の登録を外部から
     void Register();
+    /// @brief ゲームオーバーフラグ
+    /// @return ゲームオーバーかどうか
     bool GetIsGameOver() { return isGameOver_; };
+    /// @brief ゲームクリアフラグ
+    /// @return ゲームクリアかどうか
     bool GetIsGameClear() { return isGameClear_; };
+    /// @brief 天秤にアイテムを乗せる処理
+    /// @param type タイプ
+    /// @param weight 重さ
     void Add(DishType type, const int weight);
+    /// @brief 天秤からアイテムを取る処理
+    /// @param type タイプ
+    /// @param weight 重さ
+    /// @param isHotHeart　熱い心臓フラグ 
     void Remove(DishType type, const int weight, bool isHotHeart);
-    const Matrix4x4* GetMat(DishType type) { return &dishMat_[type]; };
+    /// @brief ワールドトランスフォームを得る
+    /// @param type 右か左かのお皿
+    /// @return ワールドトランスフォーム
+    const WorldTransform& GetTransform(DishType type) { return dishTransforms_[type]; };
 private:
     std::unique_ptr<AnimationObject3d> aniObj_ = nullptr;
     //操作数
@@ -35,7 +56,7 @@ private:
     bool isGameClear_ = false;
     //熱い心臓を得たか
     bool hasGotHotHeart_ = false;
-    std::array<Matrix4x4, 2>dishMat_{};
+    std::array<WorldTransform, 2>dishTransforms_{};
 private:
     void Judge();
     void UpdateAnimation();

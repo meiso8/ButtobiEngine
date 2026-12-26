@@ -55,9 +55,6 @@ public:
     const WorldTransform& GetBodyWorldTransform() const{
         return aniObject_->GetWorldTransform();
     }
-    /// @brief 手の位置のマトリックスポインタを得る
-    /// @return 手の位置
-    const Matrix4x4* GetHandMatrixPtr() { return &handMatrix_; }
     /// @brief HPの構造体を得る
     /// @return HP構造体
     const HPs* GetHpsPtr() { return &characterState_.hps; }
@@ -172,8 +169,6 @@ private:
 #pragma region//jointの行列を格納
     /// @brief 頭
     Matrix4x4 headMatrix_{};
-    /// @brief 手
-    Matrix4x4 handMatrix_{};
 #pragma endregion
 
     //アニメーション付きオブジェクト

@@ -25,7 +25,7 @@ Joint* Bone::GetJoint(const std::string name, Skeleton& skeleton)
         int32_t index = skeleton.jointMap.at(name);
         return &skeleton.joints[index];
     } else {
-        LogFile::Log("Joint : NotFound");
+        LogFile::Log("Joint : NotFound\n");
         return nullptr;
     }
 
