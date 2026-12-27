@@ -42,7 +42,7 @@ void BalanceStage::StageTransitionInitialize()
     //あったかい心臓をつ冷たい心臓を1つ
     GetItemManager()->GenerateItems({});
 
-    balance_->Register();
+    //balance_->Register();
 
     //方針
     const WorldTransform& leftDish = balance_->GetTransform(Balance::DishType::Left);
