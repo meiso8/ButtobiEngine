@@ -72,17 +72,12 @@ public:
     /// @brief 敵に衝突したときの処理
     /// @param hitPoint 
     const void OnCollisionEnemy(const int hitPoint = 10);
-
-
     /// @brief　死亡判定を得る 
     /// @return 死亡判定
     const bool IsDead() { return characterState_.isDead; }
     /// @brief ズームタイマーを得る
     /// @return ズームタイマー
     const float& GetZoomTimer() { return zoomTimer_; }
-
-
-
     /// @brief ジャンプ可能かを設定する
     /// @param canJump ジャンプ可能か
     void SetCanJump(const bool canJump) { canJump_ = canJump; };

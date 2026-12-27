@@ -10,11 +10,12 @@
 #include"Window.h"
 #include"TimeManager.h"
 #include"Log.h"
+#include"PostProcessManager/PostProcessManager.h"
 
 TitleScene::TitleScene()
 {
 
-    float hWidth = static_cast<float>(Window::GetClientWidth())*0.5f;
+    float hWidth = static_cast<float>(Window::GetClientWidth()) * 0.5f;
     float hHeight = static_cast<float>(Window::GetClientHeight()) * 0.5f;
 
     //タイトル画像 
@@ -73,6 +74,13 @@ void TitleScene::Initialize()
     Sound::StopAllSound();
 
     titleSprite_->SetScale({ 1.0f,1.0f });
+
+    ///ディゾルブを1に
+    PostProcessManager::GetInstance()->
+        GetPostEffectMaterial(PostProcessManager::kModel)->
+        GetMaterialForDissolve()
+        ->maskVal = 1.0f;
+
 }
 
 void TitleScene::Update()
