@@ -5,43 +5,20 @@
 
 void GoldHeart::Init()
 {
-    isAnimEnd_ = false;
-    isUsed_ = false;
-
-    isGet_ = false;
-    aniTimer_ = 0.0f;
-    object_->Initialize();
-    //鏡面反射する
-    object_->SetEnvironmentCoefficient(1.0f);
-    auto& transform = object_->GetTransform();
-    transform.translate.y = -1.2f;
-    //熱々
-    object_->SetTemperature(1.0f);
-    startPos_ = { 0.0f };
-    endPos_ = { 0.0f };
+    Item::Init();
+    SetTranslate({0.0f,-1.2f,0.0f});
 }
 
 void GoldHeart::Update()
 {
 
-    if (isUsed_) {
+    if (IsUsed()) {
         UpdateAniTimer(2.0f);
-        float localTimer = aniTimer_ * 0.5f;
-        object_->SetTranslate(Lerp(startPos_, endPos_, localTimer));
+        float localTimer = GetAniTimer() * 0.5f;
+        const auto& [start, end] = GetStartEndPos();
+        SetTranslate(Lerp(start, end, localTimer));
     }
 
-    object_->Update();
+    Item::Update();
 
-}
-
-void GoldHeart::Use()
-{
-    //アニメーションタイマーをリセットする
-    aniTimer_ = 0.0f;
-    //アニメーション終了を初期化する
-    isAnimEnd_ = false;
-    isUsed_ = true;
-    //取得はしていない
-    isGet_ = false;
-    //ミイラにはめ込む
 }

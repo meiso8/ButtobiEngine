@@ -41,10 +41,7 @@ void DirectXCommon::RenderTexturePreDraw(CommandListManager& commandListManager,
 
     auto* commandList = commandListManager.GetCommandList(CommandListManager::kMain);
 
-    barrierMain_.SettingBarrier(
-        depthTexture->GetResource(),
-        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
-        D3D12_RESOURCE_STATE_DEPTH_WRITE);
+    SettingDepthBarrier(depthTexture, true);
 
     auto& renderTextureDataNormal = renderTexture_->GetRenderTextureData(RenderTexture::kNormal0);
     auto& renderTextureDataThermography = renderTexture_->GetRenderTextureData(RenderTexture::kThermography);
@@ -93,12 +90,71 @@ void DirectXCommon::RenderTexturePreDraw(CommandListManager& commandListManager,
 }
 
 
-void DirectXCommon::DrawRenderTexture(SwapChain& swapChainClass,RtvDescriptorHeap* rtvDescriptorHeap)
+void DirectXCommon::SettingDepthBarrier(DepthTexture* depthTexture,const bool toWrite)
+{
+    if (toWrite) {
+        barrierMain_.SettingBarrier(
+            depthTexture->GetResource(),
+            D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+            D3D12_RESOURCE_STATE_DEPTH_WRITE);
+
+    } else {
+        barrierMain_.SettingBarrier(
+            depthTexture->GetResource(),
+            D3D12_RESOURCE_STATE_DEPTH_WRITE,
+            D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+    }
+
+}
+
+void DirectXCommon::PrepareDepthFor3DUI(SwapChain& swapChainClass, CommandListManager& commandListManager, DsvDescriptorHeap* dsvDescriptorHeap, DepthTexture* depthTexture)
+{
+    auto* commanList = commandListManager.GetCommandList(CommandListManager::kMain);
+
+    SettingDepthBarrier(depthTexture, true);
+
+    // SV_TARGET0 用 (メインカラー)
+    auto rtvHandle = swapChainClass.GetHandle();
+
+    //描画用のRTVとDSVを設定する 
+    D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle = dsvDescriptorHeap->GetDescriptorHeap()->GetCPUDescriptorHandleForHeapStart();
+    commanList->OMSetRenderTargets(1, &rtvHandle, false, &dsvHandle);
+    //指定した深度で画面全体をクリアする
+    commanList->ClearDepthStencilView(dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
+
+}
+
+void DirectXCommon::PostCommandFor3DUI(SwapChain& swapChainClass, RtvDescriptorHeap* rtvDescriptorHeap )
+{
+    auto& renderTextureDataThermography = renderTexture_->GetRenderTextureData(RenderTexture::kThermography);
+    barrierMain_.SettingBarrierRTVforSRV(renderTextureDataThermography.resource.Get());
+
+
+    auto* ppm = PostProcessManager::GetInstance();
+
+    ppm->ClearEffects(PostProcessManager::kModel);
+
+    ppm->AddEffect(PSO::kEffectThermography, PostProcessManager::kModel);
+    ppm->AddEffect(PSO::kEffectDissolve, PostProcessManager::kModel);
+
+    //描画先を画面(バックバッファ)のRTVにする
+    UINT backBufferIndex = swapChainClass.GetCurrentBackBufferIndex();
+
+    //描画先を画面(バックバッファ)のRTVにする
+    //UINT backBufferIndex = swapChainClass.GetCurrentBackBufferIndex();
+
+    auto backBufferRTV = rtvDescriptorHeap->GetCPUDescriptorHandle(0);
+
+    PostProcessManager::GetInstance()->Execute(PostProcessManager::kModel, backBufferRTV, &barrierMain_, kBlendModeMultiply);
+   
+
+}
+
+void DirectXCommon::DrawRenderTexture(SwapChain& swapChainClass, RtvDescriptorHeap* rtvDescriptorHeap)
 {
     auto* ppm = PostProcessManager::GetInstance();
 
     PostProcessManager::Layer modelLayer = PostProcessManager::kModel;
-
 
     ppm->AddEffect(PSO::kEffectGrayScale, modelLayer);
     ppm->AddEffect(PSO::kEffectDepthBasedOutline, modelLayer);
@@ -115,33 +171,12 @@ void DirectXCommon::DrawRenderTexture(SwapChain& swapChainClass,RtvDescriptorHea
     ppm->AddEffect(PSO::kEffectThermography, modelLayer);
     ppm->AddEffect(PSO::kEffectDissolve, modelLayer);
 
-    PostProcessManager::Layer spriteLayer = PostProcessManager::kSprite;
-    ppm->SetRenderTexture(renderTextureForSprite_.get(), spriteLayer);
-    ppm->ClearEffects(spriteLayer);
-    ppm->AddEffect(PSO::kEffectThermography, spriteLayer);
-    ppm->AddEffect(PSO::kEffectDissolve, spriteLayer);
-
     //描画先を画面(バックバッファ)のRTVにする
     UINT backBufferIndex = swapChainClass.GetCurrentBackBufferIndex();
 
     auto backBufferRTV = rtvDescriptorHeap->GetCPUDescriptorHandle(backBufferIndex);
 
     ppm->Execute(modelLayer, backBufferRTV, &barrierMain_, kBlendModeMultiply);
-
-
-}
-
-void DirectXCommon::DrawRenderTextureForSprite(SwapChain& swapChainClass,RtvDescriptorHeap* rtvDescriptorHeap)
-{   
-    auto* ppm = PostProcessManager::GetInstance();
-    //描画先を画面(バックバッファ)のRTVにする
-// バックバッファは PreDraw で既に RENDER_TARGET 状態になっています
-    UINT backBufferIndex = swapChainClass.GetCurrentBackBufferIndex();
-
-    auto backBufferRTV = rtvDescriptorHeap->GetCPUDescriptorHandle(backBufferIndex);
-    PostProcessManager::Layer spriteLayer = PostProcessManager::kSprite;
-    // スプライトのエフェクトをバックバッファに「上書き（アルファブレンド）」出力
-    ppm->Execute(spriteLayer, backBufferRTV, &barrierMain_, kBlendModeNormal);
 
 }
 
@@ -157,10 +192,7 @@ void DirectXCommon::RenderTexturePostDraw(DepthTexture* depthTexture)
 
     renderTexture_->CopyClickPixelCommand(center.x, center.y, true);
 
-    barrierMain_.SettingBarrier(
-        depthTexture->GetResource(),
-        D3D12_RESOURCE_STATE_DEPTH_WRITE,
-        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+    SettingDepthBarrier(depthTexture,false);
 
     auto& renderTextureData = renderTexture_->GetRenderTextureData(RenderTexture::kNormal0);
     barrierMain_.SettingBarrierRTVforSRV(renderTextureData.resource.Get());

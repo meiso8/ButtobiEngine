@@ -78,7 +78,7 @@ void StageManager::TransitionStage()
         LogFile::Log("Start FadeOut");
         //メモマネージャー
         memoManager_->Initialize();
-        LogFile::Log("Initialize MemoManager");
+
         
         //サウンド管理
         SoundManager::InitSound();

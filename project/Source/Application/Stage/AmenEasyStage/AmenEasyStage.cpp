@@ -37,7 +37,7 @@ void AmenEasyStage::StageTransitionInitialize()
     GetPlayer()->Init({ 0.0f, 0.0f, -5.0f });
 
     GetItemManager()->GenerateItems({});
-    ////アイテムの生成を初期化する
+    //アイテムの生成を初期化する
     isGenerateItem_ = false;
 
     //スライドパズルシステム
@@ -57,11 +57,16 @@ void AmenEasyStage::Update()
     if (!isGenerateItem_ && slidePuzzleSystem_->GetIsGameEnd()) {
         //太陽円盤を生成する
         GetItemManager()->GenerateItems({ "SolarDisc" });
-
         auto item = GetItemManager()->GetItem("SolarDisc");
-        item->SetTranslate(slidePuzzleSystem_->GetPuzzleObj()->GetWorldPosition() + Vector3{0.0f,- 0.15f, 0.0f});
+      
+       //未取得の時
+       Vector3 pos = slidePuzzleSystem_->GetPuzzleObj()->GetWorldPosition();
+       item->SetGenerateTransform(pos + Vector3{ 0.0f,-0.15f, 0.0f });
 
-        FlagManager::SetFlag("ClearAmenEasyPuzzle");
+       if (!FlagManager::HasFlag("ClearAmenEasyPuzzle")) {
+           FlagManager::SetFlag("ClearAmenEasyPuzzle");
+       }
+        
         isGenerateItem_ = true;
     }
 

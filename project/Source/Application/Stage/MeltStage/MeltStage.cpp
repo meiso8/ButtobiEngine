@@ -23,9 +23,6 @@ void MeltStage::Initialize()
 
     //バステトの初期化は一度だけにしておく
     bastet_->Initialize();
-   
-    //空メモ
-    GetMemoManager()->GenerateMemos({ });
 
     isFirstSound_ = false;
 }
@@ -41,6 +38,8 @@ void MeltStage::StageTransitionInitialize()
     bastet_->LoadMap("MeltStage_BastetStep");
     //アイテム生成する
     GetItemManager()->GenerateItems({ "Glass" });
+    //空メモ
+    GetMemoManager()->GenerateMemos({});
     isGenerateScarab_ = false;
 
     meltBlockMap_->Register();
@@ -65,7 +64,7 @@ void MeltStage::Update()
     auto ItemManager = GetItemManager();
     auto item = ItemManager->GetItem("Glass");
 
-    if (ItemManager && item && item->IsUsed() && item->GetMelt()) {
+    if (ItemManager && item && item->IsUsed() && item->IsMelt()) {
 
         if (!isGenerateScarab_) {
             //正解音が鳴る
@@ -76,16 +75,14 @@ void MeltStage::Update()
       
             //スカラベを生成していないとき
             ItemManager->GenerateItems({ "Scarab" });
-
             std::shared_ptr scarab = ItemManager->GetItem("Scarab");
             //ガラスが溶け終わったら位置を変更する
             Vector3 pos = item->GetWorldPosition() + Vector3{ 0.0f,0.125f,0.0f };
-            scarab->SetTranslate(pos);
+            scarab->SetGenerateTransform(pos);
+
             isGenerateScarab_ = true;
-            FlagManager::SetFlag("GetScarab");
+    
         }
-
-
 
     };
 

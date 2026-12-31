@@ -25,6 +25,7 @@ public:
     virtual void Update();
     virtual void DrawModel() = 0;
     virtual void DrawSprite() = 0;
+    virtual void Draw3DUI();
     virtual void SceneChangeUpdate();
     bool GetIsEndScene() {
         if (sceneChange_ == nullptr) {

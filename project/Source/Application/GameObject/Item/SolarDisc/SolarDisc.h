@@ -1,18 +1,18 @@
 #pragma once
 #include"../Item.h"
+#include"FlagManager/FlagManager.h"
 
 class SolarDisc : public Item {
 public:
     SolarDisc() {
-        name_ = "SolarDisc";
-        description_ = "見えないものが見えるようになる";
-        SetModel("SolarDisc.obj");
-        object_->SetLightMode(Object3d::kLightModeLReflectance);
-        object_->SetObjectName(name_);
-        object_->RegisterObject();
+        //UseStageには何も入れない。
+        SetObj("SolarDisc.obj", "SolarDisc", "見えないものが見えるようになる","",0.5f, Object3d::kLightModeLReflectance);
     }
 
-    ~SolarDisc() { object_->UnRegisterObject(); }
-   void Init()override;
-    void Use() override;
+   void Use() override {
+   
+   };
+   void Get()override {
+       FlagManager::SetFlag("GetSolarDisc");
+   }
 };

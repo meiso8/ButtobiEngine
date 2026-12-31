@@ -1,19 +1,20 @@
 #pragma once
 #include"../Item.h"
+#include"FlagManager/FlagManager.h"
 
 class Glass : public Item {
 public:
     void Init()override;
     Glass() {
-        name_ = "Glass";
-        description_ = "古代エジプト文明のガラスの壺";
-        SetModel("glass.obj");
-        object_->SetLightMode(Object3d::kLightModeLReflectance);
-        object_->SetObjectName(name_);
-        object_->RegisterObject();
-        useStage_ = "MeltStage";
+        SetObj("glass.obj","Glass", "古代エジプト文明のガラスの壺", "MeltStage", 0.2f, Object3d::kLightModeLReflectance,0.0f, 0.03125f * 0.75f);
+        SetGlass(0.667f,1.0f);
     }
-    ~Glass() { object_->UnRegisterObject(); }
     void Update()override;
-    void Use() override;
-};
+    void Use() override {
+        //トランスフォーム
+        SetRotate(Math::ZERO);
+    };
+    void Get()override {
+        FlagManager::SetFlag("GetGlass");
+    }
+}; 

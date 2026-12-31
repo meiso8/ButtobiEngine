@@ -59,7 +59,7 @@ void SoundManager::PlayGOGOGOSE()
 
 void SoundManager::PlayCancelSE()
 {
-    Sound::PlayOriginSE(SoundFactory::BUZZER);
+    Sound::PlaySE(SoundFactory::BUZZER);
 }
 
 
@@ -169,7 +169,7 @@ void SoundManager::MeltUpdate()
 void SoundManager::InformationUpdate()
 {
 
-    if (FlagManager::HasFlag("GetTicketAnimEnd")) {
+    if (FlagManager::HasFlag("GetTicket")) {
         Sound::PlayBGM(SoundFactory::NOISE, bgmVolFactor_*0.5f);
     }
  

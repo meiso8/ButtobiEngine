@@ -1,33 +1,29 @@
 #pragma once
-#include "ItemSlot/ItemSlot.h"
+#include<memory>
+#include<unordered_map>
+#include"Vector3.h"
+#include"../../GameObject/Item/Item.h"
 
 class RaySprite;
+
+class Camera;
+class ItemSlot;
 
 class ItemManager {
 public:
 
-    /// @brief アイテムスロット取得関数
-    /// @return アイテムスロット
-    ItemSlot& GetItemSlot() { return itemSlot_; }
     ~ItemManager();
     /// @brief コンストラクタ
     ItemManager();
+    void SetItemSlotPtr(ItemSlot* itemSlotPtr) { itemSlotPtr_ = itemSlotPtr; };
     /// @brief 初期化
     void Init();
     /// @brief 更新
     void Update();
-    void UpdateUI();
-    /// @brief アイテムの描画
-    void DrawItemSlotItem();
     /// @brief 描画関数
     /// @param camera カメラ
     void Draw(Camera& camera);
-    /// @brief UIの描画
-    void DrawUI();
-    /// @brief アイテムがあるかどうかのフラグ取得関数
-    /// @param name アイテム名
-    /// @return アイテムがあるかどうかのフラグ
-    bool HasItem(const std::string& name);
+
     /// @brief アイテム取得関数
     /// @param name アイテム名
     /// @return アイテム
@@ -39,8 +35,8 @@ public:
 
     /// @brief アイテムがレイにヒットしているかを判定する関数
     /// @param raySprite レイスプライトクラスを入れる
-    /// @return レイにヒットしているアイテムを返す
-    std::shared_ptr<Item> RaycastHitItem( RaySprite& raySprite);
+    /// @return item
+    const std::shared_ptr<Item> RaycastHitItem(RaySprite& raySprite);
     /// @brief アイテムスロットからアイテムを使う関数
     /// @param startPos 置きたい始点位置
     /// @param endPos 置きたい終点位置
@@ -48,7 +44,6 @@ public:
     void UseItemFromSlot(const Vector3& startPos, const Vector3& endPos, const char* name);
 private:
     /// @brief アイテムの辞書登録
-    std::map<std::string, std::shared_ptr<Item>> items_;
-    //アイテムスロットクラス
-    ItemSlot itemSlot_{};
+    std::unordered_map<std::string, std::shared_ptr<Item>> items_;
+     ItemSlot* itemSlotPtr_ = nullptr;
 };

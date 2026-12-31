@@ -15,25 +15,30 @@ public:
     ~ItemSlot();
     void Init();
     void OnTriggerItemPickup(const std::shared_ptr<Item>& item);
-    void SlotUpdate();
+    void Update();
     void ToScreen();
     bool AddItem(const std::shared_ptr<Item>& item);
-    void UseItem(int index);
+    const bool CanUseItem(const std::shared_ptr<Item>& otherItem);
     void CombineItems(int indexA, int indexB);
     void DrawUI();
     void Draw();
-    void GetAnimation(const std::shared_ptr<Item>& item, const Vector2& screenPos);
+
     const std::array<std::shared_ptr<Item>, kMaxSlots_>& GetItemInSlot() {return  slots_; };
-  
+    const bool IsHoverSlot() { return isHoverSlot_; };
 private:
     std::unique_ptr<Camera> itemCamera_ = nullptr;
     std::array<std::shared_ptr<Item>, kMaxSlots_> slots_;
     std::array<std::unique_ptr<Sprite>, kMaxSlots_> slotSprites_;
+    std::unique_ptr<Sprite>handSprite_ = nullptr;
+    std::unique_ptr<Sprite>frameSprite_ = nullptr;
+    Matrix4x4 matViewport_;
+    Matrix4x4 matInverseVPV_;
 
-    Matrix4x4 matViewport;
-    Matrix4x4 matInverseVPV;
-
-    float width = 0.0f;
-    float height = 0.0f;
-
+    float width_ = 0.0f;
+    float height_ = 0.0f;
+    int selectIndex_ = -1;
+    bool isHoverSlot_ = false;
+    const float kSpeed_ = 12.0f;
+    Vector2 handSpritePos_ = {0.0f};
+    bool hasSelectItem_ = false;
 };

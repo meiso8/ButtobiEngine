@@ -8,6 +8,7 @@
 #include"FreeTypeManager/FreeTypeManager.h"
 #include"DebugUI.h"
 #include<utf8.h>
+#include"Log.h"
 
 bool MemoManager::isLookItem_ = false;
 
@@ -90,6 +91,10 @@ MemoManager::~MemoManager()
 void MemoManager::Initialize()
 {
     isLookItem_ = false;
+
+    memos_.clear(); // 既存のメモをクリア
+
+    LogFile::Log("Initialize MemoManager");
 }
 
 void MemoManager::Update()

@@ -60,8 +60,11 @@ public:
     /// @brief 描画前処理
     /// @param color 画面の色を指定する
     void RenderTexturePreDraw(CommandListManager& commandListManager, DsvDescriptorHeap* dsvDescriptorHeap, DepthTexture* depthTexture);
+    void SettingDepthBarrier(DepthTexture* depthTexture,const bool toWrite);
+    void PrepareDepthFor3DUI(SwapChain& swapChainClass, CommandListManager& commandListManager, DsvDescriptorHeap* dsvDescriptorHeap, DepthTexture* depthTexture);
+    void PostCommandFor3DUI(SwapChain& swapChainClass, RtvDescriptorHeap* rtvDescriptorHeap);
     void DrawRenderTexture(SwapChain& swapChainClass,RtvDescriptorHeap* rtvDescriptorHeap);
-    void DrawRenderTextureForSprite(SwapChain& swapChainClass,RtvDescriptorHeap* rtvDescriptorHeap);
+
     void RenderTexturePostDraw(DepthTexture* depthTexture);
 
     void SettingIdTextureBarrierPre();

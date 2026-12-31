@@ -21,15 +21,9 @@ CurPos::CurPos()
 void CurPos::Update()
 {
 
-    if (!Input::GetIsControllerConnected(0)) {
-
-    }
-
 #ifdef _DEVELOP
     ImGui::SliderFloat2("curPos", &curPosSpeed_.x, -10.0f, 10.0f);
 #endif // _DEVELOP
-
-
 
     //コントローラー動いているとき
     if (Input::IsControllerStickPosMove(BUTTON_LEFT, 0, &curPosSpeed_)) {
@@ -64,7 +58,6 @@ void CurPos::Update()
 
 
 Vector2 SnapCursorToNearestSprite(const Vector2& cursorPos, const std::vector<std::unique_ptr<Sprite>>& sprites, float snapThreshold) {
-
 
     float minDist = std::numeric_limits<float>::max();
     Vector2 snappedPos = cursorPos;

@@ -36,6 +36,7 @@
 #include"ObjectManager/ObjectManager.h"
 #include"RaySprite/RaySprite.h"
 #include"FlagManager/FlagManager.h"
+#include "ItemSlot/ItemSlot.h"
 
 
 GameScene::GameScene()
@@ -57,6 +58,8 @@ GameScene::GameScene()
     collisionManager_ = std::make_unique<CollisionManager>();
     //アイテム管理
     itemManager_ = std::make_unique<ItemManager>();
+    itemSlot_  = std::make_unique<ItemSlot>();
+    itemManager_->SetItemSlotPtr(itemSlot_.get());
     //UI管理
     uIManager_ = std::make_unique<UIManager>();
     uIManager_->SetThermographyEndFlagPtr(player_->GetIsThermographyEnd());
@@ -84,6 +87,8 @@ void GameScene::Initialize() {
     uIManager_->Initialize();
     //アイテム管理の初期化
     itemManager_->Init();
+    //アイテムスロット
+    itemSlot_->Init();
     //メモマネージャー
     memoManager_->Initialize();
     //カメラを初期化する
@@ -134,7 +139,7 @@ void GameScene::Update() {
         player_->SetCanJump(!isInformationStage);
         
         //アクティブなら更新しない
-        player_->Update();
+        player_->Update(itemSlot_->IsHoverSlot());
         raySprite_->SetRay(Ray{ .origin = player_->GetEyeWorldPosition(),.diff = player_->GetEyeForward()});
         raySprite_->Update();
 
@@ -151,13 +156,14 @@ void GameScene::Update() {
     stageManager->Update();
 
     itemManager_->Update();
+    itemSlot_->ToScreen();
 
     if (Window::GetWindowForeGround()) {
         //WindowActiveなら
-        // ItemManager UpdateUI
+        // ItemSlot 
         // MemoManager
         // UIManagerを更新する
-        itemManager_->UpdateUI();
+        itemSlot_->Update();
         uIManager_->UpdatePauseScreen();
         memoManager_->Update();
     }
@@ -181,7 +187,6 @@ void GameScene::CheckAllCollision()
         return;
     }
 
-
 #ifdef _DEVELOP
     collisionManager_->UpdateAllCollider();
 #endif
@@ -189,8 +194,8 @@ void GameScene::CheckAllCollision()
     //// ========================//Ray================================
 
     //アイテムがヒットしているか
-    auto hitItem = itemManager_->RaycastHitItem(*raySprite_);
-    if (hitItem) { itemManager_->GetItemSlot().OnTriggerItemPickup(hitItem); }
+    auto& item = itemManager_->RaycastHitItem(*raySprite_);
+    if (item) { itemSlot_->OnTriggerItemPickup(item); };
 
     //メモがヒットしているかどうか
     memoManager_->RayCastHit(*raySprite_);
@@ -239,7 +244,7 @@ void GameScene::Debug()
 
     //太陽円盤取得フラグ
     bool isGetDisc = FlagManager::HasFlag("GetSolarDisc");
-    ImGui::Checkbox("isGetDisc", &isGetDisc);
+    ImGui::Checkbox("isGetSolarDisc", &isGetDisc);
     FlagManager::SetFlag("GetSolarDisc", isGetDisc);
 
     //コライダーの描画フラグ
@@ -322,8 +327,7 @@ void GameScene::DrawModel() {
     //プレイヤーの描画
     player_->Draw();
 
-    //アイテムを手前に描画する
-    itemManager_->DrawItemSlotItem();
+
 
 #ifdef _DEVELOP
     collisionManager_->DrawAllCollider();
@@ -331,10 +335,10 @@ void GameScene::DrawModel() {
 }
 
 void GameScene::DrawSprite() {
+    
 
     Sprite::PreDraw();
-
-    itemManager_->DrawUI();
+    itemSlot_->DrawUI();
     uIManager_->DrawPauseScreen();
     //ステージごとのスプライトを描画する
     StageManager::GetInstance()->DrawSprite();
@@ -345,5 +349,12 @@ void GameScene::DrawSprite() {
     raySprite_->Draw();
     uIManager_->DrawEffect();
     sceneChange_->Draw();
+
+}
+
+void GameScene::Draw3DUI()
+{    
+    //アイテムを手前に描画する
+    itemSlot_->Draw();
 
 }

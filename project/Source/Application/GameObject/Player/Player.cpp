@@ -193,7 +193,7 @@ void Player::Draw()
 }
 
 
-void Player::Update()
+void Player::Update(const bool isHoverSlot)
 {
 
 
@@ -203,7 +203,7 @@ void Player::Update()
     //Zoom();
 
     Thermography();
-    MouseLook();
+    MouseLook(isHoverSlot);
     UpdateAlpha();
 
     //クリックしたらサウンド
@@ -514,7 +514,7 @@ void Player::UpdateAlpha()
 
 }
 
-void Player::MouseLook()
+void Player::MouseLook(const bool isHoverSlot)
 {
 
     if (!Window::GetWindowForeGround() || !Window::GetWindowActive()) {
@@ -525,6 +525,11 @@ void Player::MouseLook()
     if (eyePosition_->IsCameraUpOrDown()) {
         //上昇時または下降時は回転を固定する
         aniObject_->GetTransform().rotate.y = 0.0f;
+        return;
+    }
+
+    if (isHoverSlot) {
+        //スロットに当たっているときはリターン
         return;
     }
 

@@ -181,8 +181,11 @@ copy "$(ProjectDir)externals\texconv\texconv.exe" "$(TargetDir)texconv.exe"</Com
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Application\GameObject\Item\IHeart\IHeart.cpp" />
+    <ClCompile Include="Source\Application\GameObject\Item\HeavyColdHeart\HeavyColdHeart.cpp" />
     <ClCompile Include="Source\Application\GameObject\Feather\Feather.cpp" />
     <ClCompile Include="Source\Application\GameObject\Balance\Balance.cpp" />
+    <ClCompile Include="Source\Application\GameObject\Item\ColdHeart\ColdHeart.cpp" />
     <ClCompile Include="Source\Application\Stage\BalanceStage\BalanceStage.cpp" />
     <ClCompile Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.cpp" />
     <ClCompile Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.cpp" />
@@ -362,7 +365,6 @@ copy "$(ProjectDir)externals\texconv\texconv.exe" "$(TargetDir)texconv.exe"</Com
     <ClCompile Include="Source\Application\GameObject\ItemManager\ItemManager.cpp" />
     <ClCompile Include="Source\Application\GameObject\SoundManager\SoundManager.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\GoldHeart\GoldHeart.cpp" />
-    <ClCompile Include="Source\Application\GameObject\Item\Crowbar\Crowbar.cpp" />
     <ClCompile Include="Source\Application\GameObject\ItemSlot\ItemSlot.cpp" />
     <ClCompile Include="Source\Application\GameObject\MedjedManager\MedjedManager.cpp" />
     <ClCompile Include="Source\Engine\FreeTypeManager\FreeTypeManager.cpp">
@@ -660,8 +662,11 @@ copy "$(ProjectDir)externals\texconv\texconv.exe" "$(TargetDir)texconv.exe"</Com
     <ClCompile Include="Source\Application\System\VoiceSystem\VoiceSystem.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Application\GameObject\Item\IHeart\IHeart.h" />
+    <ClInclude Include="Source\Application\GameObject\Item\HeavyColdHeart\HeavyColdHeart.h" />
     <ClInclude Include="Source\Application\GameObject\Feather\Feather.h" />
     <ClInclude Include="Source\Application\GameObject\Balance\Balance.h" />
+    <ClInclude Include="Source\Application\GameObject\Item\ColdHeart\ColdHeart.h" />
     <ClInclude Include="Source\Application\Stage\BalanceStage\BalanceStage.h" />
     <ClInclude Include="Source\Application\Stage\DebugAnubisStage\DebugAnubisStage.h" />
     <ClInclude Include="Source\Application\Scene\FirstStoryScene\FirstStoryZero\FirstStoryZero.h" />
@@ -766,7 +771,6 @@ copy "$(ProjectDir)externals\texconv\texconv.exe" "$(TargetDir)texconv.exe"</Com
     <ClInclude Include="Source\Application\GameObject\ItemManager\ItemManager.h" />
     <ClInclude Include="Source\Application\GameObject\SoundManager\SoundManager.h" />
     <ClInclude Include="Source\Application\GameObject\Item\GoldHeart\GoldHeart.h" />
-    <ClInclude Include="Source\Application\GameObject\Item\Crowbar\Crowbar.h" />
     <ClInclude Include="Source\Application\GameObject\ItemSlot\ItemSlot.h" />
     <ClInclude Include="Source\Application\GameObject\MedjedManager\MedjedManager.h" />
     <ClInclude Include="Source\Application\Factory\ModelFactory\ModelFactory.h" />

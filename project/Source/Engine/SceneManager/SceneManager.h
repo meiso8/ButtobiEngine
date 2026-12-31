@@ -13,6 +13,7 @@ public:
     static void Update();
     static void DrawModel();
     static void DrawSprite();
+    static void Draw3DUI();
     static void Debug();
     static void SetMap(const std::string& name, std::unique_ptr<BaseScene> scene);
     static void SetNextScene(const std::string& name);

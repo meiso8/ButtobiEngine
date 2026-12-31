@@ -1,22 +1,19 @@
 #pragma once
 #include "../Item.h"
+#include"FlagManager/FlagManager.h"
+
 class Scarab :
     public Item
 {
 public:
     Scarab() {
-        name_ = "Scarab";
-        description_ = "フンコロガシのスカラベ";
-        SetModel("scarab.obj");
-        object_->SetObjectName(name_);
-        object_->RegisterObject();
-        useStage_ = "MeltStage";
+        SetObj("scarab.obj", "Scarab", "フンコロガシのスカラベ","MeltStage");
     }
-
-    ~Scarab() { object_->UnRegisterObject(); }
     void Use() override {
-        isUsed_ = true;
-        isGet_ = false;
+
+    }   
+    void Get()override {
+        FlagManager::SetFlag("GetGlass");
     }
 };
 

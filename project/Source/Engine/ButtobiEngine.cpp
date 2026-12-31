@@ -450,8 +450,9 @@ void ButtobiEngine::GameDraw()
     //GPUパーティクルの描画
     if (camera) {
         gpuParticleManager_->Draw(*camera);
-
     }
+
+
 }
 
 void ButtobiEngine::PostCommandSet(const bool isLoadEnd) {
@@ -470,6 +471,14 @@ void ButtobiEngine::PostCommandSet(const bool isLoadEnd) {
     if (isLoadEnd) {
         //ポストエフェクト
         directXCommon_->DrawRenderTexture(*swapChainClass_, rtvDescriptorHeap_.get());
+      
+        directXCommon_->PrepareDepthFor3DUI(*swapChainClass_, *commandListManager_, dsvDescriptorHeap_.get(), depthTexture_.get());
+
+        SceneManager::Draw3DUI();
+
+        directXCommon_->SettingDepthBarrier(depthTexture_.get(), false);
+
+
         SceneManager::DrawSprite();
 
     } else {
