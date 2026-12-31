@@ -7,7 +7,7 @@
 #include"DebugUI.h"
 #include"RaySprite/RaySprite.h"
 #include"SoundManager/SoundManager.h"
-#include "../Item/Crowbar/Crowbar.h"
+
 #include "../Item/SunMedal/SunMedal.h"
 #include "../Item/GoldHeart/GoldHeart.h"
 #include"../Item/SunRod/SunRod.h"
@@ -15,14 +15,13 @@
 #include"../Item/Glass/Glass.h"
 #include"../Item/Scarab/Scarab.h"
 #include"../Item/Ticket/Ticket.h"
+
 #include"Line.h"
 #include"FlagManager/FlagManager.h"
 #include"ObjectManager/ObjectManager.h"
 #include"Object3d.h"
+#include"../ItemSlot/ItemSlot.h"
 
-namespace {
-     std::string solarDiscFlagName = "GetSolarDisc";
-}
 
 ItemManager::~ItemManager()
 {
@@ -57,9 +56,7 @@ void ItemManager::GenerateItems(const std::vector<std::string>& itemNames)
 
         if (name == "Ticket") {
             item = std::make_shared<Ticket>();
-        }  else if (name == "Crowbar") {
-            item = std::make_shared<Crowbar>();
-        } else if (name == "SunMedal") {
+        }else if (name == "SunMedal") {
             item = std::make_shared<SunMedal>();
         } else if (name == "GoldHeart") {
             item = std::make_shared<GoldHeart>();
@@ -87,9 +84,6 @@ void ItemManager::Init() {
     }
 
     items_.clear(); // 既存のアイテムをクリア
-    itemSlot_.Init();
-    //太陽円盤取得フラグの初期化
-    FlagManager::SetFlag(solarDiscFlagName,false);
 
 }
 
@@ -98,33 +92,13 @@ void ItemManager::Update() {
     for (auto& [name, item] : items_) {
         item->Update();
     }
-
-    if (!FlagManager::HasFlag(solarDiscFlagName)) {
-        //未取得時のみ探す
-        auto item = GetItem("SolarDisc");
-        //取得アニメーションの終了を検知したとき
-        if (item && item->IsGet() && item->IsGetAnimEnd()) {
-            FlagManager::SetFlag(solarDiscFlagName);
-        };
-    }
-
-    itemSlot_.ToScreen();
-}
-
-void ItemManager::UpdateUI()
-{
-    itemSlot_.SlotUpdate();
-}
-
-void ItemManager::DrawItemSlotItem()
-{
-    itemSlot_.Draw();
 }
 
 void ItemManager::Draw(Camera& camera) {
 
     for (auto& [name, item] : items_) {
         if (!item) continue;
+
         if (item->IsGet()) {
             //スロットの方で描画するので抜ける
             continue;
@@ -140,15 +114,6 @@ void ItemManager::Draw(Camera& camera) {
     }
 }
 
-void ItemManager::DrawUI() {
-
-    itemSlot_.DrawUI();
-}
-
-bool ItemManager::HasItem(const std::string& name) {
-    auto item = GetItem(name);
-    return item && item->IsGet();
-}
 
 std::shared_ptr<Item> ItemManager::GetItem(const std::string& name) {
     auto it = items_.find(name);
@@ -159,45 +124,39 @@ std::shared_ptr<Item> ItemManager::GetItem(const std::string& name) {
 }
 
 
-std::shared_ptr<Item> ItemManager::RaycastHitItem( RaySprite& raySprite) {
-
+const std::shared_ptr<Item> ItemManager::RaycastHitItem( RaySprite& raySprite) {
 
     for (auto& [name, item] : items_) {
         if (!item) continue;
 
-        // すでに取得済みのアイテムはレイキャスト（クリック判定）の対象外にする
-        if (item->IsGet()) continue;
+        // すでに取得済み,または使用済みアイテムはレイキャスト（クリック判定）の対象外にする
+        if (item->IsGet()||item->IsUsed()) continue;
 
-        const auto& obj = item->GetObject3d();
-        if (!obj) continue;
+        const uint32_t id = item->GetObjectID();
 
-        if (raySprite.Intersect(item.get())|| obj->GetObjectID() == ObjectManager::GetInstance()->GetHoverID()) {
+        if (id == 0) { continue;}
 
+        if (raySprite.Intersect(item.get())|| id == ObjectManager::GetInstance()->GetHoverID()) {
             raySprite.CanSelect(item.get());
             if (InputBind::IsClick()) {
+
                 return item;
+   
             }
-
-
         }
     }
+
     return nullptr;
+
 }
 
 void ItemManager::UseItemFromSlot(const Vector3& startPos, const Vector3& endPos, const char* name)
 {
-
     auto item = GetItem(name);
 
     if (InputBind::IsClick()) {
-
-        if (item && !item->IsUsed() && item->IsGet()) {
-            SoundManager::PlayCorrectSE();
-            item->Use();
+        if (itemSlotPtr_->CanUseItem(item)) {
             item->SetStartEndPos(startPos, endPos);
-            item->SetRotate(item->GetUseRotate());
-            //スケールの初期化
-            item->InitScale();
-        }
+        };
     }
 }

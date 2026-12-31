@@ -1,17 +1,15 @@
 #pragma once
 #include"../Item.h"
+#include"FlagManager/FlagManager.h"
 
 class SunMedal : public Item {
 public:
     SunMedal() {
-        name_ = "SunMedal";
-        description_ = "神聖な力を秘めたメダル。";
-        SetModel("sunMedal.obj");
-        object_->SetObjectName(name_);
-        object_->RegisterObject();
+        SetObj("sunMedal.obj", "SunMedal", "神聖な力を秘めたメダル。","");
     }
-
-    ~SunMedal() { object_->UnRegisterObject(); }
     void Use() override {
+    }
+    void Get()override {
+        FlagManager::SetFlag("GetSunMedal");
     }
 };

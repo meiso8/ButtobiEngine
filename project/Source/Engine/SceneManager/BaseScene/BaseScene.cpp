@@ -20,6 +20,10 @@ void BaseScene::Update()
 }
 
 
+void BaseScene::Draw3DUI()
+{
+}
+
 void BaseScene::SceneChangeUpdate()
 {
 

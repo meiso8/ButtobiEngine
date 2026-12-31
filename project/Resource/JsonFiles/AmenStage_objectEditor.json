@@ -1,235 +1,196 @@
 {
-    "name": "GameScene",
-    "objects": [
-      {
-        "color": {
-          "w": 0.0,
+  "name": "GameScene",
+  "objects": [
+    {
+      "color": {
+        "w": 0.0,
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "disabled": false,
+      "environmentCoefficient": 0.0,
+      "file_name": "Plane",
+      "glassFactor": 0.0,
+      "isLocked": false,
+      "lightMode": 2,
+      "name": "Object6111",
+      "nextStageName": "",
+      "openFlagName": "",
+      "shininess": 0.0,
+      "temperature": 0.5,
+      "textureFilePath": "Resource/Textures/Glyph/ht.png",
+      "textureHandle": 23,
+      "transform": {
+        "rotate": {
+          "x": 1.5699999332427979,
+          "y": -0.0,
+          "z": 0.0
+        },
+        "scale": {
           "x": 1.0,
           "y": 1.0,
           "z": 1.0
         },
-        "disabled": false,
-        "environmentCoefficient": 0.0,
-        "file_name": "Plane",
-        "glassFactor": 0.0,
-        "isLocked": false,
-        "lightMode": 2,
-        "name": "Object6111",
-        "nextStageName": "",
-        "openFlagName": "",
-        "shininess": 0.0,
-        "temperature": 0.5,
-        "textureFilePath": "Resource/Textures/Glyph/ht.png",
-        "textureHandle": 23,
-        "transform": {
-          "rotate": {
-            "x": 1.5699999332427979,
-            "y": -0.0,
-            "z": 0.0
-          },
-          "scale": {
-            "x": 1.0,
-            "y": 1.0,
-            "z": 1.0
-          },
-          "translate": {
-            "x": 0.00418660044670105,
-            "y": 0.0007003554492257535,
-            "z": -4.8414106369018555
-          }
-        },
-        "type": "MESH"
-      },
-        {
-            "color": {
-                "w": 0.007843137718737125,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "Plane",
-            "glassFactor": 0.0,
-            "isLocked": true,
-            "lightMode": 2,
-            "name": "Object",
-            "nextStageName": "AnubisStage",
-            "openFlagName": "GetScarab",
-            "shininess": 0.0,
-            "temperature": 0.5,
-            "textureFilePath": "Resource/Textures/white1x1.png",
-            "textureHandle": 0,
-            "transform": {
-                "rotate": {
-                    "x": 0.0,
-                    "y": -0.0,
-                    "z": 0.0
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.3017481565475464,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 13.768769264221191,
-                    "y": 1.2806496620178223,
-                    "z": 25.495498657226563
-                }
-            },
-            "type": "StageChangeTrigger"
-        },
-        {
-            "color": {
-                "w": 1.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "directoryPath": "Resource/Models/DownStairs",
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "DownStairs.obj",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object",
-            "nextStageName": "WaterStage",
-            "openFlagName": "",
-            "shininess": 250.0,
-            "temperature": 0.0,
-            "transform": {
-                "rotate": {
-                    "x": -3.1415908336639404,
-                    "y": 0.0015925478655844927,
-                    "z": -3.1415908336639404
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 0.026001034304499626,
-                    "y": -0.12857156991958618,
-                    "z": 19.555145263671875
-                }
-            },
-            "type": "StageChangeTrigger"
-        },
-        {
-            "color": {
-                "w": 1.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "directoryPath": "Resource/Models/UpStairs",
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "UpStairs.obj",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Object",
-            "nextStageName": "InformationStage",
-            "openFlagName": "",
-            "shininess": 250.0,
-            "temperature": 0.0,
-            "transform": {
-                "rotate": {
-                    "x": 3.1415908336639404,
-                    "y": 0.0,
-                    "z": 3.1415908336639404
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": -24.348115921020508
-                }
-            },
-            "type": "StageChangeTrigger"
-        },
-        {
-            "color": {
-                "w": 1.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "directoryPath": "Resource/Models/Amen",
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "Amen.obj",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 1,
-            "name": "AmenRa",
-            "nextStageName": "",
-            "openFlagName": "",
-            "shininess": 250.0,
-            "temperature": 0.10000000149011612,
-            "transform": {
-                "rotate": {
-                    "x": 0.0,
-                    "y": 3.1415927410125732,
-                    "z": 0.0
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            "type": "EMPTY"
-        },
-        {
-            "color": {
-                "w": 1.0,
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "directoryPath": "Resource/Models/Player",
-            "disabled": false,
-            "environmentCoefficient": 0.0,
-            "file_name": "player.gltf",
-            "glassFactor": 0.0,
-            "isLocked": false,
-            "lightMode": 2,
-            "name": "Player",
-            "nextStageName": "",
-            "openFlagName": "",
-            "shininess": 250.0,
-            "temperature": 0.0,
-            "transform": {
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.19917502999305725,
-                    "z": 0.0
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
-                },
-                "translate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": -5.0
-                }
-            },
-            "type": "EMPTY"
+        "translate": {
+          "x": 0.00418660044670105,
+          "y": 0.0007003554492257535,
+          "z": -4.8414106369018555
         }
-    ]
+      },
+      "type": "MESH"
+    },
+    {
+      "color": {
+        "w": 1.0,
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "directoryPath": "Resource/Models/DownStairs",
+      "disabled": false,
+      "environmentCoefficient": 0.0,
+      "file_name": "DownStairs.obj",
+      "glassFactor": 0.0,
+      "isLocked": false,
+      "lightMode": 2,
+      "name": "Object",
+      "nextStageName": "WaterStage",
+      "openFlagName": "",
+      "shininess": 250.0,
+      "temperature": 0.0,
+      "transform": {
+        "rotate": {
+          "x": -3.1415908336639404,
+          "y": 0.0015925478655844927,
+          "z": -3.1415908336639404
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "translate": {
+          "x": 0.026001034304499626,
+          "y": -0.12857156991958618,
+          "z": 19.555145263671875
+        }
+      },
+      "type": "StageChangeTrigger"
+    },
+    {
+      "color": {
+        "w": 1.0,
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "directoryPath": "Resource/Models/UpStairs",
+      "disabled": false,
+      "environmentCoefficient": 0.0,
+      "file_name": "UpStairs.obj",
+      "glassFactor": 0.0,
+      "isLocked": false,
+      "lightMode": 2,
+      "name": "Object",
+      "nextStageName": "InformationStage",
+      "openFlagName": "",
+      "shininess": 250.0,
+      "temperature": 0.0,
+      "transform": {
+        "rotate": {
+          "x": 3.1415908336639404,
+          "y": 0.0,
+          "z": 3.1415908336639404
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "translate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -24.348115921020508
+        }
+      },
+      "type": "StageChangeTrigger"
+    },
+    {
+      "color": {
+        "w": 1.0,
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "directoryPath": "Resource/Models/Amen",
+      "disabled": false,
+      "environmentCoefficient": 0.0,
+      "file_name": "Amen.obj",
+      "glassFactor": 0.0,
+      "isLocked": false,
+      "lightMode": 1,
+      "name": "AmenRa",
+      "nextStageName": "",
+      "openFlagName": "",
+      "shininess": 250.0,
+      "temperature": 0.10000000149011612,
+      "transform": {
+        "rotate": {
+          "x": 0.0,
+          "y": 3.1415927410125732,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "translate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "type": "EMPTY"
+    },
+    {
+      "color": {
+        "w": 1.0,
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "directoryPath": "Resource/Models/Player",
+      "disabled": false,
+      "environmentCoefficient": 0.0,
+      "file_name": "player.gltf",
+      "glassFactor": 0.0,
+      "isLocked": false,
+      "lightMode": 2,
+      "name": "Player",
+      "nextStageName": "",
+      "openFlagName": "",
+      "shininess": 250.0,
+      "temperature": 0.0,
+      "transform": {
+        "rotate": {
+          "x": 0.0,
+          "y": 0.19917502999305725,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "translate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -5.0
+        }
+      },
+      "type": "EMPTY"
+    }
+  ]
 }

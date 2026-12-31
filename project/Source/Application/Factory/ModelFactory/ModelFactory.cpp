@@ -15,7 +15,6 @@ void ModelFactory::Load() {
 
     ModelManager::LoadModel("Resource/Models/Heart/heart.obj");
     ModelManager::LoadModel("Resource/Models/sunMedal/sunMedal.obj");
-    ModelManager::LoadModel("Resource/Models/sunMedal/crowbarItem.obj");
     ModelManager::LoadModel("Resource/Models/SolarDisc/SolarDisc.obj");
 
     ModelManager::LoadModel("Resource/Models/Papyrus/Papyrus.obj");

@@ -10,6 +10,9 @@
 #include"DebugUI.h"
 
 #include"FlagManager/FlagManager.h"
+#include"../../GameObject/Item/Item.h"
+
+
 MummyStage::MummyStage()
 {
     papyrus_ = std::make_unique<Papyrus>();

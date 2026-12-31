@@ -2,9 +2,9 @@
 #include"TimeManager.h"
 #include<cmath>
 
-void TransformAni::RotateY(WorldTransform& worldTransform, const float& rotateSpeed)
+void TransformAni::RotateY(WorldTransform& worldTransform, const float& rotateSpeed,const float constRotateX)
 {
-    worldTransform.eTransform_.rotate.x = 1.0f;
+    worldTransform.eTransform_.rotate.x = constRotateX;
     worldTransform.eTransform_.rotate.y += TimeManager::DeltaTime() * Math::kPi *rotateSpeed;
 }
 

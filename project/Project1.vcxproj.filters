@@ -143,9 +143,6 @@
     <ClCompile Include="Source\Engine\DepthTexture\DepthTexture.cpp">
       <Filter>Engine\DirectXCommon\DepthTexture</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Application\GameObject\Item\Crowbar\Crowbar.cpp">
-      <Filter>Application\GameObject\Item\Crowbar</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Engine\DescriptorHeap\DescriptorHandle\DescriptorHandle.cpp">
       <Filter>Engine\DirectXCommon\Descriptor\DescriptorHandle</Filter>
     </ClCompile>
@@ -626,6 +623,9 @@
     <ClCompile Include="Source\Application\Stage\BalanceStage\BalanceStage.cpp" />
     <ClCompile Include="Source\Application\GameObject\Balance\Balance.cpp" />
     <ClCompile Include="Source\Application\GameObject\Feather\Feather.cpp" />
+    <ClCompile Include="Source\Application\GameObject\Item\ColdHeart\ColdHeart.cpp" />
+    <ClCompile Include="Source\Application\GameObject\Item\HeavyColdHeart\HeavyColdHeart.cpp" />
+    <ClCompile Include="Source\Application\GameObject\Item\IHeart\IHeart.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Engine\Math\Structs\AABB.h">
@@ -774,9 +774,6 @@
     </ClInclude>
     <ClInclude Include="Source\Engine\DepthTexture\DepthTexture.h">
       <Filter>Engine\DirectXCommon\DepthTexture</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Application\GameObject\Item\Crowbar\Crowbar.h">
-      <Filter>Application\GameObject\Item\Crowbar</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\DescriptorHeap\DescriptorHandle\DescriptorHandle.h">
       <Filter>Engine\DirectXCommon\Descriptor\DescriptorHandle</Filter>
@@ -1348,6 +1345,9 @@
     <ClInclude Include="Source\Application\Stage\BalanceStage\BalanceStage.h" />
     <ClInclude Include="Source\Application\GameObject\Balance\Balance.h" />
     <ClInclude Include="Source\Application\GameObject\Feather\Feather.h" />
+    <ClInclude Include="Source\Application\GameObject\Item\ColdHeart\ColdHeart.h" />
+    <ClInclude Include="Source\Application\GameObject\Item\HeavyColdHeart\HeavyColdHeart.h" />
+    <ClInclude Include="Source\Application\GameObject\Item\IHeart\IHeart.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">

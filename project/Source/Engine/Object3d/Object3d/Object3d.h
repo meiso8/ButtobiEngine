@@ -196,11 +196,12 @@ public:
     void InitWaveDataIndex(const uint32_t& index);
 
     // ==============溶けデータ==================
-
     const Melt& GetMeltData() { return *meltResource_.data; };
     void SetMelteData(const Melt& data) { *meltResource_.data = data; }
-    void SetMeltDataTime(const float& time) { meltResource_.data->time = time; }
-    void SetMeltDataMeltTime(const float& meltTime) { meltResource_.data->meltTime = meltTime; }
+    void SetMeltDataTime(const float time) { meltResource_.data->time = time; }
+    void SetMeltDataMeltTime(const float meltTime) { meltResource_.data->meltTime = meltTime; }
+    void SetMeltDataSize(const float size) { meltResource_.data->size = size; };
+    void SetMeltDataThickness(const float thickness) { meltResource_.data->thickness = thickness; };
     void InitMeltData();
 
     // ==============マテリアルデータ==================
@@ -221,7 +222,7 @@ public:
     //輝度
     float32_t& GetShininess() { return material_->shininess; }
     //環境反射度
-    void SetEnvironmentCoefficient(const float& environmentCoefficient) { material_->environmentCoefficient = environmentCoefficient; }
+    void SetEnvironmentCoefficient(const float environmentCoefficient) { material_->environmentCoefficient = environmentCoefficient; }
     //環境反射度
     float32_t& GetEnvironmentCoefficient() { return material_->environmentCoefficient; }
     //温度の設定

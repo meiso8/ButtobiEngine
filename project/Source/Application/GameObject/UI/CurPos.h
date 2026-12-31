@@ -14,14 +14,12 @@ private:
     std::unique_ptr<Sprite>  curPos_ = nullptr;
     Vector2 curPosSpeed_ = {0.0f};
     const float kSpeed_ = 12.0f;
-    SlidePuzzleSystem* slidePuzzleSystem_ = nullptr;
 public:
     CurPos();
     void Update();
     void Draw();
     void Initialize();
     Vector2* GetScreenPosPtr() { return &screenPos_; };
-    void SetSlidePuzzleSystem(SlidePuzzleSystem* puzzle) { slidePuzzleSystem_ = puzzle; };
 };
 
 Vector2 SnapCursorToNearestSprite(const Vector2& cursorPos, const std::vector<std::unique_ptr<Sprite>>& sprites, float snapThreshold = 70.0f);

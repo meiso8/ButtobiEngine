@@ -25,6 +25,7 @@ class SphereMesh;
 class CubeMesh;
 class Model;
 class RaySprite;
+class ItemSlot;
 
 class GameScene :public BaseScene {
 
@@ -35,6 +36,7 @@ public:
     void Update()override;
     void DrawModel()override;
     void DrawSprite()override;
+    void Draw3DUI()override;
     void CheckAllCollision();
     void BackToTitle();
     void SetSceneChange();
@@ -45,6 +47,8 @@ private:
     std::unique_ptr<RaySprite> raySprite_ = nullptr;
     std::unique_ptr<LightingManager>lightingManager_ = nullptr;
     std::shared_ptr<ItemManager> itemManager_ = nullptr;
+    //アイテムスロットクラス
+    std::unique_ptr<ItemSlot> itemSlot_ = nullptr;
     std::unique_ptr<UIManager> uIManager_ = nullptr;
     std::unique_ptr<MemoManager>memoManager_ = nullptr;
 #pragma endregion

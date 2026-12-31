@@ -19,7 +19,6 @@ void InformationStage::GenerateTicket()
 InformationStage::InformationStage()
 {
     room_ = std::make_unique<InformationRoom>();
-
     //ワールド
     world_ = std::make_unique<World>();
 
@@ -35,6 +34,8 @@ InformationStage::InformationStage()
 
     ticketMac_ = std::make_unique<TicketMac>();
 
+
+
 }
 
 void InformationStage::Initialize()
@@ -47,7 +48,6 @@ void InformationStage::Initialize()
 
     passwordText_->Initialize();
 
-    isGenerateTicket_ = false;
 }
 
 void InformationStage::StageTransitionInitialize()
@@ -65,11 +65,13 @@ void InformationStage::StageTransitionInitialize()
     ticketMac_->Initialize();
 
     GetItemManager()->GenerateItems({});
+
+    isGenerateTicket_ = false;
 }
 
 void InformationStage::Update()
 {
-   
+
     room_->Update();
 
     gate_->SetHitSensor(gateSensor_->GetHitPlayer());
@@ -80,32 +82,27 @@ void InformationStage::Update()
     auto ticket = itemManager->GetItem("Ticket");
 
     if (ticket) {
-  
+
         if (ticket->IsGet()) {
             //もし、チケットを手に入れたら
-       
-            FlagManager::SetFlag("GetTicket");
-
-            if (ticket->IsGetAnimEnd()) {
-              
-                gate_->SetCanOpen(true);
-
+            if (FlagManager::HasFlag("GetTicket")) {
+                
                 auto lightManager = GetLightManager();
 
-                if (!FlagManager::HasFlag("GetTicketAnimEnd")) {
-                    FlagManager::SetFlag("GetTicketAnimEnd");
+                if (!FlagManager::HasFlag("TurnOffInformationLight")) {
+                    FlagManager::SetFlag("TurnOffInformationLight");
+                    gate_->SetCanOpen(true);
                     lightManager->SetPointLightIntensity(0.25f);
                     Sound::PlaySE(SoundFactory::LIGHT);
                 }
+       
 
                 lightManager->UpdateInformationStageLight();
-       
             }
-            
+
         } else {
-            Vector3 pos = ticketMac_->GetWorldPosition() + Vector3{ 0.2f,0.8f,-0.25f };
+            Vector3 pos = ticketMac_->GetWorldPosition() + Vector3{ 0.22f,0.8f,-0.25f };
             ticket->SetStartEndPos(pos, pos + Vector3{ 0.0f, 0.0f, -0.05f });
-            ticket->SetRotate({ Math::kPi,-Math::kHPi,0.0f });
         }
     }
 

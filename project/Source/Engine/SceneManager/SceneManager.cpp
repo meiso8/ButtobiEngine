@@ -38,6 +38,11 @@ void SceneManager::DrawSprite()
     currentScene_->DrawSprite();
 }
 
+void SceneManager::Draw3DUI()
+{
+    currentScene_->Draw3DUI();
+}
+
 void SceneManager::Debug()
 {
 

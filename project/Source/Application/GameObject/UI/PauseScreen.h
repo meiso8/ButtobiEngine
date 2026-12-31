@@ -35,8 +35,6 @@ private:
     std::array < Vector2, kMaxLayer> pos_;
     std::array<std::unique_ptr<Sprite>, kMaxLayer> sprites_;
 public:
-
-    static void SetisActive(const bool flag) { isActive_ = flag; };
     static void SetIsPause(const bool flag) { isPause_ = flag; };
     static void SetIsBackToTitle(const bool flag) { isBackToTitle_ = flag; };
 
