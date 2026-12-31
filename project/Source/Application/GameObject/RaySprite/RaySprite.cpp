@@ -104,15 +104,14 @@ bool RaySprite::CanSelect(Collider* collider, const float kMaxDistance)
 void RaySprite::SetSprite(Collider* collider)const
 {
     //アイテムのタグからテクスチャをセットする
-    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Item")||
-        collider->GetCollisionAttribute() == CollisionTag::GetTag("Block")||
-        collider->GetCollisionAttribute() == CollisionTag::GetTag("Fire")) {
+    if ((collider->GetCollisionAttribute() & CollisionTag::GetTag("Item")) != 0 ||
+        (collider->GetCollisionAttribute() & CollisionTag::GetTag("Block")) != 0 ||
+        (collider->GetCollisionAttribute() & CollisionTag::GetTag("Fire")) != 0)  {
         sprite_->SetTexture(TextureFactory::HAND);
     }
 
-    if (collider->GetCollisionAttribute() == CollisionTag::GetTag("Memo")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Medjed")
-        || collider->GetCollisionAttribute() == CollisionTag::GetTag("Enemy")
+    if ((collider->GetCollisionAttribute() & CollisionTag::GetTag("Memo")) !=0
+        || (collider->GetCollisionAttribute() & CollisionTag::GetTag("Enemy")) != 0
         ) {
         sprite_->SetTexture(TextureFactory::EYE);
     }
@@ -120,7 +119,7 @@ void RaySprite::SetSprite(Collider* collider)const
     if (collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletCold")
         || collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletHot")
         ) {
-       /* sprite_->SetTexture(TextureFactory::EYE);*/
+        sprite_->SetTexture(TextureFactory::REFLECTION);
     }
 
 }
