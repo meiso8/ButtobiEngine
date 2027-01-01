@@ -183,8 +183,8 @@ void BalanceStage::CheckCollision(CollisionManager& collisionManager, RaySprite&
             }
 
             if (GetItemManager()->UseItemFromSlot(
-                { 0.1f,0.5f,0.2f },
-                { 0.1f,0.25f,0.2f },
+                { 0.3f,0.5f,0.25f },
+                { 0.3f,0.25f,0.25f },
                 "ColdHeart", worldTransform)) {
 
                 auto coldHeart = GetItemManager()->GetItem("ColdHeart");
@@ -194,8 +194,8 @@ void BalanceStage::CheckCollision(CollisionManager& collisionManager, RaySprite&
             };
 
             if (GetItemManager()->UseItemFromSlot(
-                { -0.1f,0.75f,-0.25f },
-                { -0.1f,0.5f,-0.25f },
+                { -0.3f,0.75f,0.25f },
+                { -0.3f,0.5f,0.25f },
                 "HeavyColdHeart", worldTransform)) {
                 auto heavyColdHeart = GetItemManager()->GetItem("HeavyColdHeart");
                 auto heart = dynamic_cast<IHeart*>(heavyColdHeart.get());

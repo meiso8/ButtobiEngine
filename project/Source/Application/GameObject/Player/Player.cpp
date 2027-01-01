@@ -29,7 +29,9 @@
 void Player::OnCollision(Collider* collider)
 {
 
-    if ((collider->GetCollisionAttribute() & CollisionTag::GetTag("Enemy")) != 0|| collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletCold")|| collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletHot")) {
+    if ((collider->GetCollisionAttribute() & CollisionTag::GetTag("Enemy")) != 0||
+        collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletCold")|| 
+        collider->GetCollisionAttribute() == CollisionTag::GetTag("EnemyBulletHot")) {
         //敵に当たった時
         OnCollisionEnemy();
     }
@@ -90,6 +92,7 @@ Player::Player() {
         | CollisionTag::GetTag("StageTrigger")
         | CollisionTag::GetTag("CameraUp")
         | CollisionTag::GetTag("Sensor")
+        | CollisionTag::GetTag("Balance")
     );
 
     //それぞれのObject3dを作る
@@ -193,17 +196,14 @@ void Player::Draw()
 }
 
 
-void Player::Update(const bool isHoverSlot)
+void Player::Update()
 {
-
-
     Hit();
     Move();
     Jump();
-    //Zoom();
 
     Thermography();
-    MouseLook(isHoverSlot);
+    MouseLook();
     UpdateAlpha();
 
     //クリックしたらサウンド
@@ -262,10 +262,10 @@ void Player::Move()
         direVelocity.z = controllerPos.y;
     }
 
-    if (InputBind::IsPressMoveL()) { direVelocity.x = -1.0f; }
-    if (InputBind::IsPressMoveR()) { direVelocity.x = 1.0f; }
-    if (InputBind::IsPressMoveF()) { direVelocity.z = 1.0f; }
-    if (InputBind::IsPressMoveB()) { direVelocity.z = -1.0f; }
+    if (InputBind::IsPressMoveL(false)) { direVelocity.x = -1.0f; }
+    if (InputBind::IsPressMoveR(false)) { direVelocity.x = 1.0f; }
+    if (InputBind::IsPressMoveF(false)) { direVelocity.z = 1.0f; }
+    if (InputBind::IsPressMoveB(false)) { direVelocity.z = -1.0f; }
 
     float length = Length(Vector2{ direVelocity.x,direVelocity.z });
     speed_ = (InputBind::IsPressSpeedButton() || length <= 0.75f) ? 0.0625f : 0.25f;
@@ -366,39 +366,6 @@ void Player::Jump()
     }
 }
 
-void Player::Zoom()
-{
-    const float deltaTime = TimeManager::DeltaTime();
-
-    if (InputBind::IsClickPress()) {
-
-        zoomStartTimer_ += deltaTime;
-        zoomStartTimer_ = std::clamp(zoomStartTimer_, 0.0f, 0.2f);
-
-
-
-        if (zoomStartTimer_ >= 0.2f) {
-            if (!isZoom_) {
-                isZoom_ = true;
-                Sound::PlaySE(SoundFactory::FALL);
-            }
-
-            zoomTimer_ += deltaTime * 2.0f;
-
-        }
-
-    } else {
-
-        zoomStartTimer_ = 0.0f;
-
-        if (zoomTimer_ > 0.0f) {
-            zoomTimer_ -= deltaTime * 2.0f;
-        } else {
-            isZoom_ = false;
-        }
-    }
-    zoomTimer_ = std::clamp(zoomTimer_, 0.0f, 1.0f);
-}
 
 void Player::Hit()
 {
@@ -514,7 +481,7 @@ void Player::UpdateAlpha()
 
 }
 
-void Player::MouseLook(const bool isHoverSlot)
+void Player::MouseLook()
 {
 
     if (!Window::GetWindowForeGround() || !Window::GetWindowActive()) {
@@ -528,10 +495,7 @@ void Player::MouseLook(const bool isHoverSlot)
         return;
     }
 
-    if (isHoverSlot) {
-        //スロットに当たっているときはリターン
-        return;
-    }
+
 
     Vector2 controllerPos = { cameraRotateY_ ,cameraRotateX_ };
 

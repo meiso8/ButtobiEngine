@@ -5,12 +5,11 @@ class InputBind
 {
 public:
     static bool IsClick();
-    static bool IsClickPress();
 
-    static bool IsPressMoveL();
-    static bool IsPressMoveR();
-    static bool IsPressMoveF();
-    static bool IsPressMoveB();
+    static bool IsPressMoveL(const bool useXbox = true);
+    static bool IsPressMoveR(const bool useXbox = true);
+    static bool IsPressMoveF(const bool useXbox = true);
+    static bool IsPressMoveB(const bool useXbox = true);
 
     static bool IsTriggerMoveL();
     static bool IsTriggerMoveR();

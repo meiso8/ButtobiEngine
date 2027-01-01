@@ -4,21 +4,17 @@ bool InputBind::IsClick() {
     return (Input::IsTriggerMouse(0) || Input::IsControllerTriggerButton(XINPUT_GAMEPAD_A, 0));
 }
 
-bool InputBind::IsClickPress() {
-    return (Input::IsPressMouse(0) || Input::IsControllerPressButton(XINPUT_GAMEPAD_LEFT_SHOULDER, 0));
-}
-
-bool InputBind::IsPressMoveL() {
-    return (Input::IsPressKey(DIK_A)|| Input::IsControllerPressButton(XINPUT_GAMEPAD_DPAD_LEFT, 0));
+bool InputBind::IsPressMoveL(const bool useXbox) {
+    return (Input::IsPressKey(DIK_A)|| useXbox&& Input::IsControllerPressButton(XINPUT_GAMEPAD_DPAD_LEFT, 0));
 };
-bool InputBind::IsPressMoveR() {
-    return (Input::IsPressKey(DIK_D)|| Input::IsControllerPressButton(XINPUT_GAMEPAD_DPAD_RIGHT, 0));
+bool InputBind::IsPressMoveR(const bool useXbox) {
+    return (Input::IsPressKey(DIK_D)|| useXbox&& Input::IsControllerPressButton(XINPUT_GAMEPAD_DPAD_RIGHT, 0));
 };
-bool InputBind::IsPressMoveF() {
-    return (Input::IsPressKey(DIK_W)|| Input::IsControllerPressButton(XINPUT_GAMEPAD_DPAD_UP, 0));
+bool InputBind::IsPressMoveF(const bool useXbox) {
+    return (Input::IsPressKey(DIK_W)|| useXbox&& Input::IsControllerPressButton(XINPUT_GAMEPAD_DPAD_UP, 0));
 };
-bool InputBind::IsPressMoveB() {
-    return (Input::IsPressKey(DIK_S)|| Input::IsControllerPressButton(XINPUT_GAMEPAD_DPAD_DOWN, 0));
+bool InputBind::IsPressMoveB(const bool useXbox) {
+    return (Input::IsPressKey(DIK_S)|| useXbox&& Input::IsControllerPressButton(XINPUT_GAMEPAD_DPAD_DOWN, 0));
 }
 bool InputBind::IsTriggerMoveL()
 {
@@ -38,7 +34,7 @@ bool InputBind::IsTriggerMoveB()
 }
 bool InputBind::IsPressSpeedButton()
 {
-    return  (Input::IsPressKey(DIK_LSHIFT));
+    return (Input::IsPressKey(DIK_LSHIFT));
 }
 bool InputBind::IsTriggerJump()
 {
@@ -59,6 +55,5 @@ bool InputBind::IsClickPressR()
 }
 bool InputBind::IsTriggerMenuKey()
 {
-    //ちょっと後でキーを確認する
-    return (Input::IsTriggerKey(DIK_ESCAPE) || Input::IsControllerTriggerButton(XINPUT_GAMEPAD_START, 0));
+    return (Input::IsControllerTriggerButton(XINPUT_GAMEPAD_LEFT_SHOULDER, 0)||Input::IsTriggerKey(DIK_ESCAPE) || Input::IsControllerTriggerButton(XINPUT_GAMEPAD_START, 0));
 };

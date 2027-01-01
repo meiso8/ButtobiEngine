@@ -104,7 +104,7 @@ void TitleScene::Update()
 
     Input::IsControllerStickPosMoveTrigger(BUTTON_LEFT, 0, &stickPos);
 
-    if (stickPos.y > 0.1f || isMouseMove && IsCollision(mousePos, *startButton_)) {
+    if (stickPos.y > 0.1f || isMouseMove && IsCollision(mousePos, *startButton_)||InputBind::IsTriggerMoveF()) {
         isHoverExitButton_ = false;
 
         if (!isHoverStartButton_) {
@@ -114,7 +114,7 @@ void TitleScene::Update()
         }
     }
 
-    if (stickPos.y < -0.1f || isMouseMove && IsCollision(mousePos, *exitButton_)) {
+    if (stickPos.y < -0.1f || isMouseMove && IsCollision(mousePos, *exitButton_) || InputBind::IsTriggerMoveB()) {
         isHoverStartButton_ = false;
 
         if (!isHoverExitButton_) {

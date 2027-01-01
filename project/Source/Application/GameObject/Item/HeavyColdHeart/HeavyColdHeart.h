@@ -5,7 +5,7 @@ class HeavyColdHeart :public IHeart
 {
 public:
     HeavyColdHeart(){
-        SetObj("heart.obj", "HeavyColdHeart", "300gの冷たい心臓", "BalanceStage", 0.375f, Object3d::kLightModeHalfL, 0.5f, 0.03125f * 2.0f);
+        SetObj("heart.obj", "HeavyColdHeart", "300gの冷たい心臓", "BalanceStage", 0.375f, Object3d::kLightModeHalfL, 0.5f, 0.03125f * 1.4f);
         //赤
         SetColor({ 1.0f,0.1f,0.1f,1.0f });
         SetMass(300);
