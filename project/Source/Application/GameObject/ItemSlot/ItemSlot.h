@@ -24,7 +24,6 @@ public:
     void Draw();
     void ResetAndRemoveFromSlot(const std::shared_ptr<Item>& item);
     const std::array<std::shared_ptr<Item>, kMaxSlots_>& GetItemInSlot() {return  slots_; };
-    const bool IsHoverSlot() { return isHoverSlot_; };
 private:
     std::unique_ptr<Camera> itemCamera_ = nullptr;
     std::array<std::shared_ptr<Item>, kMaxSlots_> slots_;
@@ -37,8 +36,8 @@ private:
     float width_ = 0.0f;
     float height_ = 0.0f;
     int selectIndex_ = -1;
-    bool isHoverSlot_ = false;
     const float kSpeed_ = 12.0f;
     Vector2 handSpritePos_ = {0.0f};
-    bool hasSelectItem_ = false;
+    bool hasSlot_ = false;
+
 };

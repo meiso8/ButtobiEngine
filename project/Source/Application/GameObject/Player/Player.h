@@ -29,7 +29,7 @@ public:
     /// @brief 描画処理
     void Draw();
     /// @brief 更新
-    void Update(const bool isHoverSlot);
+    void Update();
     /// @brief デバッグ表示
     void Debug();
 
@@ -90,11 +90,10 @@ public:
 private:
     void Move();
     void Jump();
-    void Zoom();
     void Hit();
     void PlayerLerpAlpha(const float endAlpha);
     void UpdateAlpha();
-    void MouseLook(const bool isHoverSlot);
+    void MouseLook();
 private:
 
     //目の位置

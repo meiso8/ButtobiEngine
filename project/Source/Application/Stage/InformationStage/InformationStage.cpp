@@ -90,15 +90,13 @@ void InformationStage::Update()
                 gate_->SetCanOpen(true);
 
                 auto lightManager = GetLightManager();
-
+      
                 if (!FlagManager::HasFlag("TurnOffInformationLight")) {
                     FlagManager::SetFlag("TurnOffInformationLight");
-                  
-                    lightManager->SetPointLightIntensity(0.25f);
                     Sound::PlaySE(SoundFactory::LIGHT);
                 }
-       
 
+                lightManager->SetPointLightIntensity(0.25f);
                 lightManager->UpdateInformationStageLight();
             }
 

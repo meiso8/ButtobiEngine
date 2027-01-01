@@ -37,9 +37,9 @@ Balance::Balance()
 
     for (int i = 0; i < dishColliders_.size(); ++i) {
         dishColliders_[i] = std::make_unique<Collider>();
-        SetCollisionAttribute(CollisionTag::GetTag("Wall")| CollisionTag::GetTag("Balance"));
+        dishColliders_[i]->SetCollisionAttribute(CollisionTag::GetTag("Wall")| CollisionTag::GetTag("Balance"));
         // プレイヤーと衝突
-        SetCollisionMask(CollisionTag::GetTag("Player"));
+        dishColliders_[i]->SetCollisionMask(CollisionTag::GetTag("Player"));
         dishColliders_[i]->SetAABB(AABB{ .min = { -0.5f,-0.25f,-0.5f },.max = { 0.5f,0.5f,0.5f } });
         dishColliders_[i]->SetWorldMatrix(dishTransforms_[i].matWorld_);
         

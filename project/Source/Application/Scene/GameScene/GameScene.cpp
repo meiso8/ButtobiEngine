@@ -139,7 +139,7 @@ void GameScene::Update() {
         player_->SetCanJump(!isInformationStage);
         
         //アクティブなら更新しない
-        player_->Update(itemSlot_->IsHoverSlot());
+        player_->Update();
         raySprite_->SetRay(Ray{ .origin = player_->GetEyeWorldPosition(),.diff = player_->GetEyeForward()});
         raySprite_->Update();
 
@@ -147,6 +147,12 @@ void GameScene::Update() {
         if (player_->IsDead()) {
             // ステージごとの初期化
             stageManager->Reset();
+        }
+
+        if (Window::GetWindowForeGround()) {
+            //WindowActiveなら
+            // ItemSlotのスロット更新をかける 
+            itemSlot_->Update();
         }
     }
 
@@ -160,10 +166,8 @@ void GameScene::Update() {
 
     if (Window::GetWindowForeGround()) {
         //WindowActiveなら
-        // ItemSlot 
         // MemoManager
         // UIManagerを更新する
-        itemSlot_->Update();
         uIManager_->UpdatePauseScreen();
         memoManager_->Update();
     }

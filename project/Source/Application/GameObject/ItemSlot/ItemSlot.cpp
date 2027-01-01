@@ -6,6 +6,7 @@ using namespace std;
 #include"MakeMatrix.h"
 #include<algorithm>
 #include"InputBind.h"
+#include"Sound.h"
 
 ItemSlot::ItemSlot()
 {
@@ -63,11 +64,14 @@ void ItemSlot::Init()
         }
     }
     selectIndex_ = -1;
-    isHoverSlot_ = false;
+
     handSpritePos_ = { width_ * 0.5f,height_ * 0.5f };
     handSprite_->SetPosition(handSpritePos_);
 
     frameSprite_->SetPosition(slotSprites_[0]->GetPosition());
+
+     hasSlot_ = false;
+
 }
 
 void ItemSlot::OnTriggerItemPickup(const std::shared_ptr<Item>& item)
@@ -81,49 +85,37 @@ void ItemSlot::OnTriggerItemPickup(const std::shared_ptr<Item>& item)
 
 void ItemSlot::Update()
 {
-    Vector2 speed{};
-    //コントローラー動いているとき
-    if (Input::IsControllerStickPosMove(BUTTON_LEFT, 0, &speed)) {
-        handSpritePos_.x += speed.x * kSpeed_;
-        handSpritePos_.y -= speed.y * kSpeed_;
+    const float wheel = Input::GetMouseWheel();
 
-    } else if (Input::IsMouseMove()) {
-        //マウスを動かしているとき
-        handSpritePos_ = Input::GetCursorPosition();
-    }
-
-    handSpritePos_.x = std::clamp(handSpritePos_.x, 0.0f, width_);
-    handSpritePos_.y = std::clamp(handSpritePos_.y, 0.0f, height_);
-
-    handSprite_->SetPosition(handSpritePos_);
-
-    isHoverSlot_ = false;
-
-    for (int i = 0; i < kMaxSlots_; ++i) {
-        auto& sprite = slotSprites_[i];
-        if (sprite) {
-            if (IsCollision(handSpritePos_, *sprite)) {
-                if (slots_[i]) {
-
-                    isHoverSlot_ = true;
-
-                    if (InputBind::IsClick()) {
-                        //スロットの中にアイテムがあればUseIndexを設定する。
-                        selectIndex_ = i;
-                    }
-
-                }
-            }
+    if (wheel < -0.3f||Input::IsControllerTriggerButton(XINPUT_GAMEPAD_DPAD_LEFT, 0)|| Input::IsTriggerKey(DIK_Q)) {
+        if (selectIndex_ > 0) {
+            selectIndex_--;
+        } else {
+            selectIndex_ = kMaxSlots_ - 1;
         }
-    }
+        Sound::PlaySE(SoundFactory::SWITCH_ON);
+    };
 
-    hasSelectItem_ = false;
+    if (wheel > 0.3f||Input::IsControllerTriggerButton(XINPUT_GAMEPAD_DPAD_RIGHT, 0) || Input::IsTriggerKey(DIK_E)) {
+        
+        if (selectIndex_ < kMaxSlots_-1) {
+            selectIndex_++;
+        } else {
+            selectIndex_ = 0;
+        }
+        Sound::PlaySE(SoundFactory::SWITCH_ON);
+    };
+
+    hasSlot_ = false;
 
     if (selectIndex_ < kMaxSlots_ && selectIndex_ >= 0 && slots_[selectIndex_] && slotSprites_[selectIndex_]) {
-        hasSelectItem_ = true;
+        hasSlot_ = true;
+        handSprite_->SetPosition(slotSprites_[selectIndex_]->GetPosition() + Vector2{16.0f,16.0f});
+    }
+    if (selectIndex_ >= 0 && selectIndex_ < kMaxSlots_) {
         frameSprite_->SetPosition(slotSprites_[selectIndex_]->GetPosition());
     }
-
+  
 }
 
 void ItemSlot::ToScreen()
@@ -234,14 +226,11 @@ void ItemSlot::DrawUI()
         }
     }
 
-    if (hasSelectItem_) {
-        frameSprite_->Draw();
-    }
+    frameSprite_->Draw();
 
-    if (isHoverSlot_) {
+    if (hasSlot_) {
         handSprite_->Draw();
     }
-
 
 }
 
@@ -265,7 +254,7 @@ void ItemSlot::ResetAndRemoveFromSlot(const std::shared_ptr<Item>& item)
     item->Init();
 
     for (auto& slotItem : slots_) {
-        if (slotItem== item) {
+        if (slotItem == item) {
             slotItem.reset();
             selectIndex_ = -1;
             break;
