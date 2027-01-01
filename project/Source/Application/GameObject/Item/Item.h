@@ -41,7 +41,9 @@ public:
     Vector3 GetWorldPosition() const {
         return object_->GetWorldTransform().GetWorldPosition();
     };
-
+    virtual void SetParent(const WorldTransform *parent) {
+        object_->GetWorldTransform().Parent(*parent);
+    }
     void SetGenerateTransform(const Vector3& pos) {
         if (IsGet()||IsUsed()) {
             return;
@@ -81,7 +83,9 @@ public:
     /// @brief オブジェクトIDをゲットする
     /// @return 
     const uint32_t GetObjectID();
-
+    /// @brief カラー設定
+    /// @param color 
+    void SetColor(const Vector4& color) { object_->SetColor(color); };
 protected:
     /// @brief Itemごとのコンストラクタでの初期設定
     /// @param modelName　モデルのファイル名 

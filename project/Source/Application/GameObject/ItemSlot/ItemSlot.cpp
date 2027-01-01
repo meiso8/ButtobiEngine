@@ -6,7 +6,6 @@ using namespace std;
 #include"MakeMatrix.h"
 #include<algorithm>
 #include"InputBind.h"
-#include"Sound.h"
 
 ItemSlot::ItemSlot()
 {
@@ -251,6 +250,25 @@ void ItemSlot::Draw()
     for (auto& item : slots_) {
         if (item && item->IsGet() && !item->IsUsed()) {
             item->Draw(true, *itemCamera_);
+        }
+    }
+
+}
+
+void ItemSlot::ResetAndRemoveFromSlot(const std::shared_ptr<Item>& item)
+{
+
+    if (!item) {
+        return;
+    }
+
+    item->Init();
+
+    for (auto& slotItem : slots_) {
+        if (slotItem== item) {
+            slotItem.reset();
+            selectIndex_ = -1;
+            break;
         }
     }
 

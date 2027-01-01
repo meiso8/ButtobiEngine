@@ -181,6 +181,7 @@ copy "$(ProjectDir)externals\texconv\texconv.exe" "$(TargetDir)texconv.exe"</Com
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Application\GameObject\Item\HotHeart\HotHeart.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\IHeart\IHeart.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\HeavyColdHeart\HeavyColdHeart.cpp" />
     <ClCompile Include="Source\Application\GameObject\Feather\Feather.cpp" />
@@ -662,6 +663,7 @@ copy "$(ProjectDir)externals\texconv\texconv.exe" "$(TargetDir)texconv.exe"</Com
     <ClCompile Include="Source\Application\System\VoiceSystem\VoiceSystem.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Application\GameObject\Item\HotHeart\HotHeart.h" />
     <ClInclude Include="Source\Application\GameObject\Item\IHeart\IHeart.h" />
     <ClInclude Include="Source\Application\GameObject\Item\HeavyColdHeart\HeavyColdHeart.h" />
     <ClInclude Include="Source\Application\GameObject\Feather\Feather.h" />

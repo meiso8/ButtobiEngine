@@ -61,6 +61,15 @@ void StageManager::DrawSprite()
     }
 }
 
+void StageManager::Reset()
+{
+    if (!stageNames_[currentStage_].empty()) {
+        currentStage_->ResetInitializeFlag();
+        SetNextStage(stageNames_[currentStage_], true);
+    }
+
+}
+
 void StageManager::TransitionStage()
 {
 
@@ -79,7 +88,6 @@ void StageManager::TransitionStage()
         //メモマネージャー
         memoManager_->Initialize();
 
-        
         //サウンド管理
         SoundManager::InitSound();
         //パーティクルのリセット
@@ -87,15 +95,16 @@ void StageManager::TransitionStage()
         //ステージ切り替え時にアクティブフラグを下げる
         SlidePuzzleSystem::InitStaticActiveFlag();
         currentStage_ = nextStage_;
-        //ステージのシーン遷移のみの初期化
-
-        currentStage_->StageTransitionInitialize();
-
+      
         if (!currentStage_->GetIsInitialize()) {
             //ステージ遷移に関係のない純粋な初期化
             currentStage_->Initialize();
             currentStage_->SetIsInitialize(true);
         }
+
+        //ステージのシーン遷移のみの初期化
+        currentStage_->StageTransitionInitialize();
+
   
         nextStage_ = nullptr;
         LogFile::Log("Initialize NextScene");

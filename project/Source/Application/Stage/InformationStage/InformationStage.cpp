@@ -87,11 +87,13 @@ void InformationStage::Update()
             //もし、チケットを手に入れたら
             if (FlagManager::HasFlag("GetTicket")) {
                 
+                gate_->SetCanOpen(true);
+
                 auto lightManager = GetLightManager();
 
                 if (!FlagManager::HasFlag("TurnOffInformationLight")) {
                     FlagManager::SetFlag("TurnOffInformationLight");
-                    gate_->SetCanOpen(true);
+                  
                     lightManager->SetPointLightIntensity(0.25f);
                     Sound::PlaySE(SoundFactory::LIGHT);
                 }

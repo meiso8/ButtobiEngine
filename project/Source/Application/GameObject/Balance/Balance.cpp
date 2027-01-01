@@ -10,10 +10,10 @@ namespace {
     constexpr int kFirstLeftCount = 1;
     //右天秤
     constexpr int kFirstRightCount = 1;
-    //左の重さ
-    constexpr int kFirstLeftWight = 5;
-    //右の重さ
-    constexpr int kFirstRightWight = 5;
+    //左の重さ 500g
+    constexpr int kFirstLeftWight = 500;
+    //右の重さ 500g
+    constexpr int kFirstRightWight = 500;
 }
 
 Balance::Balance()
@@ -35,6 +35,15 @@ Balance::Balance()
     SetAABB({ { -1.0f, 0.0f, -0.25f },{ 1.0f, 0.5f, 0.25f } });
     SetWorldMatrix(aniObj_->GetWorldTransform().matWorld_);
 
+    for (int i = 0; i < dishColliders_.size(); ++i) {
+        dishColliders_[i] = std::make_unique<Collider>();
+        SetCollisionAttribute(CollisionTag::GetTag("Wall")| CollisionTag::GetTag("Balance"));
+        // プレイヤーと衝突
+        SetCollisionMask(CollisionTag::GetTag("Player"));
+        dishColliders_[i]->SetAABB(AABB{ .min = { -0.5f,-0.25f,-0.5f },.max = { 0.5f,0.5f,0.5f } });
+        dishColliders_[i]->SetWorldMatrix(dishTransforms_[i].matWorld_);
+        
+    }
 }
 
 Balance::~Balance()
@@ -49,6 +58,9 @@ void Balance::Initialize()
     aniObj_->Initialize();
     aniObj_->SetTranslate({ 0.0f,0.0f,20.0f });
     aniObj_->SetRotate({ 0.0f,Math::kPi,0.0f });
+    aniObj_->SetAnimation("Idle");
+    aniObj_->Update();
+    aniObj_->UpdateAniTimer(false);
 
     //操作数
     count_ = 0;
@@ -64,6 +76,8 @@ void Balance::Initialize()
 
     isGameOver_ = false;
     isGameClear_ = false;
+    //熱い心臓を得たか
+    hasGotHotHeart_ = false;
 
     dishTransforms_[Balance::DishType::Left].Initialize();
     dishTransforms_[Balance::DishType::Right].Initialize();
@@ -88,11 +102,6 @@ void Balance::Draw()
 
 void Balance::OnCollision(Collider* collider)
 {
-}
-
-void Balance::Register()
-{
-    aniObj_->RegisterObject();
 }
 
 void Balance::Add(DishType type, const int weight)

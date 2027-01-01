@@ -11,7 +11,6 @@ void GoldHeart::Init()
 
 void GoldHeart::Update()
 {
-
     if (IsUsed()) {
         UpdateAniTimer(2.0f);
         float localTimer = GetAniTimer() * 0.5f;

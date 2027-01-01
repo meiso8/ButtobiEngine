@@ -626,6 +626,7 @@
     <ClCompile Include="Source\Application\GameObject\Item\ColdHeart\ColdHeart.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\HeavyColdHeart\HeavyColdHeart.cpp" />
     <ClCompile Include="Source\Application\GameObject\Item\IHeart\IHeart.cpp" />
+    <ClCompile Include="Source\Application\GameObject\Item\HotHeart\HotHeart.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Engine\Math\Structs\AABB.h">
@@ -1348,6 +1349,7 @@
     <ClInclude Include="Source\Application\GameObject\Item\ColdHeart\ColdHeart.h" />
     <ClInclude Include="Source\Application\GameObject\Item\HeavyColdHeart\HeavyColdHeart.h" />
     <ClInclude Include="Source\Application\GameObject\Item\IHeart\IHeart.h" />
+    <ClInclude Include="Source\Application\GameObject\Item\HotHeart\HotHeart.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">

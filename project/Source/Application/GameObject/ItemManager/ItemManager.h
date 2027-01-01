@@ -41,7 +41,12 @@ public:
     /// @param startPos 置きたい始点位置
     /// @param endPos 置きたい終点位置
     /// @param name アイテム名
-    void UseItemFromSlot(const Vector3& startPos, const Vector3& endPos, const char* name);
+    /// @param parent 親を付けたければ
+    /// @return 設定できたか
+    bool UseItemFromSlot(const Vector3& startPos, const Vector3& endPos, const char* name, const WorldTransform* parent= nullptr);
+    /// @brief アイテムをリセットする
+    /// @param itemNames アイテム名を入れる
+    void ResetItemFormSlot(const std::string& name);
 private:
     /// @brief アイテムの辞書登録
     std::unordered_map<std::string, std::shared_ptr<Item>> items_;

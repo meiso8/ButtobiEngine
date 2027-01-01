@@ -146,7 +146,7 @@ void GameScene::Update() {
         //プレイヤーが死んだら初期化する
         if (player_->IsDead()) {
             // ステージごとの初期化
-            stageManager->Initialize();
+            stageManager->Reset();
         }
     }
 
@@ -229,6 +229,13 @@ void GameScene::SetSceneChange()
 
 void GameScene::Debug()
 {
+
+    if (Input::IsTriggerKey(DIK_0)) {
+       FlagManager::SetFlag("GetSolarDisc");
+       //インフォメーションステージに設定する
+   
+       StageManager::GetInstance()->SetNextStage("BalanceStage", false);
+    }
 
 #ifdef USE_IMGUI
 

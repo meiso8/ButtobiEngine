@@ -22,7 +22,7 @@ public:
     void CombineItems(int indexA, int indexB);
     void DrawUI();
     void Draw();
-
+    void ResetAndRemoveFromSlot(const std::shared_ptr<Item>& item);
     const std::array<std::shared_ptr<Item>, kMaxSlots_>& GetItemInSlot() {return  slots_; };
     const bool IsHoverSlot() { return isHoverSlot_; };
 private:

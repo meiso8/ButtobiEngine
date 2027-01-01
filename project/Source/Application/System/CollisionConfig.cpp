@@ -91,6 +91,10 @@ void TagFactory::Set()
     CollisionTag::AddTag("StageTrigger");
     CollisionTag::AddTag("CameraUp");
 
+    //天秤
+    CollisionTag::AddTag("Balance");
+ 
+
     CollisionTag::SaveTagNames();
 
     LogFile::Log("Create Tag");
