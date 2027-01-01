@@ -28,6 +28,8 @@ public:
     void DrawModel();
     void DrawSprite();
 
+    void Reset();
+
     void TransitionScene(const std::string& sceneName);
 
     void TransitionStage();

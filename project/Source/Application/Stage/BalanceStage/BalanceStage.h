@@ -9,6 +9,7 @@ private:
     float meltTime_ = 0.0f;
     /// @brief 溶けるかどうか
     bool isMelt_ = false;
+
     /// @brief 天秤
     std::unique_ptr<Balance>balance_ = nullptr;
     /// @brief マアトの羽

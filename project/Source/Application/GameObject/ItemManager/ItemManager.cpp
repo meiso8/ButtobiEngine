@@ -15,6 +15,9 @@
 #include"../Item/Glass/Glass.h"
 #include"../Item/Scarab/Scarab.h"
 #include"../Item/Ticket/Ticket.h"
+#include"../Item/ColdHeart/ColdHeart.h"
+#include"../Item/HeavyColdHeart/HeavyColdHeart.h"
+#include"../Item/HotHeart/HotHeart.h"
 
 #include"Line.h"
 #include"FlagManager/FlagManager.h"
@@ -56,7 +59,7 @@ void ItemManager::GenerateItems(const std::vector<std::string>& itemNames)
 
         if (name == "Ticket") {
             item = std::make_shared<Ticket>();
-        }else if (name == "SunMedal") {
+        } else if (name == "SunMedal") {
             item = std::make_shared<SunMedal>();
         } else if (name == "GoldHeart") {
             item = std::make_shared<GoldHeart>();
@@ -68,6 +71,12 @@ void ItemManager::GenerateItems(const std::vector<std::string>& itemNames)
             item = std::make_shared<Glass>();
         } else if (name == "Scarab") {
             item = std::make_shared<Scarab>();
+        } else if (name == "ColdHeart") {
+            item = std::make_shared<ColdHeart>();
+        } else if (name == "HeavyColdHeart") {
+            item = std::make_shared<HeavyColdHeart>();
+        } else if (name == "HotHeart") {
+            item = std::make_shared<HotHeart>();
         }
 
         if (item) {
@@ -124,24 +133,22 @@ std::shared_ptr<Item> ItemManager::GetItem(const std::string& name) {
 }
 
 
-const std::shared_ptr<Item> ItemManager::RaycastHitItem( RaySprite& raySprite) {
+const std::shared_ptr<Item> ItemManager::RaycastHitItem(RaySprite& raySprite) {
 
     for (auto& [name, item] : items_) {
         if (!item) continue;
 
         // すでに取得済み,または使用済みアイテムはレイキャスト（クリック判定）の対象外にする
-        if (item->IsGet()||item->IsUsed()) continue;
+        if (item->IsGet() || item->IsUsed()) continue;
 
         const uint32_t id = item->GetObjectID();
 
-        if (id == 0) { continue;}
+        if (id == 0) { continue; }
 
-        if (raySprite.Intersect(item.get())|| id == ObjectManager::GetInstance()->GetHoverID()) {
+        if (id == ObjectManager::GetInstance()->GetHoverID() || raySprite.Intersect(item.get())) {
             raySprite.CanSelect(item.get());
             if (InputBind::IsClick()) {
-
                 return item;
-   
             }
         }
     }
@@ -150,13 +157,25 @@ const std::shared_ptr<Item> ItemManager::RaycastHitItem( RaySprite& raySprite) {
 
 }
 
-void ItemManager::UseItemFromSlot(const Vector3& startPos, const Vector3& endPos, const char* name)
+bool ItemManager::UseItemFromSlot(const Vector3& startPos, const Vector3& endPos, const char* name, const WorldTransform* parent)
 {
     auto item = GetItem(name);
 
     if (InputBind::IsClick()) {
         if (itemSlotPtr_->CanUseItem(item)) {
             item->SetStartEndPos(startPos, endPos);
+            if (parent) {
+                item->SetParent(parent);
+            }
+            return true;
         };
     }
+    return false;
+}
+
+void ItemManager::ResetItemFormSlot(const std::string& name)
+{
+    auto item = GetItem(name);
+    itemSlotPtr_->ResetAndRemoveFromSlot(item);
+
 }

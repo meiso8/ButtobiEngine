@@ -23,8 +23,7 @@ public:
     /// @brief 衝突判定
     /// @param collider 
     void OnCollision(Collider* collider) override;
-    /// @brief オブジェクトマネージャー絵の登録を外部から
-    void Register();
+
     /// @brief ゲームオーバーフラグ
     /// @return ゲームオーバーかどうか
     bool GetIsGameOver() { return isGameOver_; };
@@ -44,6 +43,9 @@ public:
     /// @param type 右か左かのお皿
     /// @return ワールドトランスフォーム
     const WorldTransform& GetTransform(DishType type) { return dishTransforms_[type]; };
+    /// @brief 皿のコライダー
+    /// @return 
+    const std::array<std::unique_ptr<Collider>, 2>& GetDishColliders() { return dishColliders_; };
 private:
     std::unique_ptr<AnimationObject3d> aniObj_ = nullptr;
     //操作数
@@ -57,6 +59,7 @@ private:
     //熱い心臓を得たか
     bool hasGotHotHeart_ = false;
     std::array<WorldTransform, 2>dishTransforms_{};
+    std::array<std::unique_ptr<Collider>, 2>dishColliders_{};
 private:
     void Judge();
     void UpdateAnimation();

@@ -19,7 +19,7 @@ Item::Item()
     object_->Create();
     object_->SetUseOutLine(true);
 
-    SetAABB({ .min = { -0.5f,-0.5f,-0.5f },.max = { 0.5f,0.5f,0.5f } });
+    SetAABB({ .min = { -0.25f,-0.25f,-0.25f },.max = { 0.25f,0.25f,0.25f } });
     SetCollisionAttribute(CollisionTag::GetTag("Item"));
     SetCollisionMask(!CollisionTag::GetTag("Item"));
     SetWorldMatrix(*object_);
@@ -33,9 +33,8 @@ Item::~Item()
 void Item::Init()
 {
     InitFlagsAndAniTimer();
-
     object_->Initialize();
-
+    SetParent(nullptr);
     InitStartAndEndPos();
 }
 
@@ -65,6 +64,8 @@ void Item::GetAnimRotate()
 void Item::SettingForGetAnimation()
 {
     object_->Initialize();
+    //一度親子関係を消す
+    SetParent(nullptr);
     startPos_ = { 0.0f,0.0f,1.0f };
     object_->SetTranslate(startPos_);
     object_->Update();
